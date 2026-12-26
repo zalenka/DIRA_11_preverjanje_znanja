@@ -75,7 +75,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0 40px;font
 <main id="app">
 <section id="v-start">
   <div class="hero"><div class="in">
-    <figure><img src="img/1-01a.webp" width="1200" height="327" alt="Strip: Luka in Zala pred prvo ključavnico novoletne sobe pobega, učiteljica Maja ob tabli s kodo ????"></figure>
+    <figure><img src="./1-01a.webp" width="1200" height="327" alt="Strip: Luka in Zala pred prvo ključavnico novoletne sobe pobega, učiteljica Maja ob tabli s kodo ????"></figure>
     <div>
       <span class="tag">Didaktika računalništva s prakso · za ustni izpit</span>
       <h1>Koda za izpit</h1>
@@ -240,7 +240,7 @@ textarea{min-height:120px;resize:vertical}
 .timer{font-variant-numeric:tabular-nums}
 .myth{border-left:6px solid var(--red)}
 .jig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:900px;aspect-ratio:3584/2016;background:#000;padding:4px;border-radius:8px}
-.jig button{border:0;padding:0;cursor:pointer;background-image:url(img/5-11.webp);background-size:300% 200%;border-radius:3px;outline-offset:-4px}
+.jig button{border:0;padding:0;cursor:pointer;background-image:url(./5-11.webp);background-size:300% 200%;border-radius:3px;outline-offset:-4px}
 .jig button[aria-pressed=true]{outline:4px solid var(--yel)}
 .jig.done{gap:0;padding:0}
 .jig.done button{border-radius:0;cursor:default}
@@ -1275,7 +1275,7 @@ function pan(id, opt) {
     const b = m.bubble;
     ov = `<div class="ov" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"><span class="ph">…</span></div>`;
   }
-  return `<figure class="pan" style="--a:${(m.w / m.h).toFixed(3)}" data-id="${id}"><img src="img/${src}.webp" width="${m.w}" height="${m.h}" alt="${esc(o.alt || 'Sličica iz učnega stripa')}" loading="lazy">${ov}</figure>`;
+  return `<figure class="pan" style="--a:${(m.w / m.h).toFixed(3)}" data-id="${id}"><img src="./${src}.webp" width="${m.w}" height="${m.h}" alt="${esc(o.alt || 'Sličica iz učnega stripa')}" loading="lazy">${ov}</figure>`;
 }
 function fit(span) {
   const box = span && span.parentElement;
@@ -1299,7 +1299,7 @@ function setOv(fig, html, ph) {
 }
 function speaker(who, ch) {
   const key = who === 'maja' ? ch.av : who;
-  return `<div class="say"><img src="img/${AV[key]}.webp" alt=""><p class="b"><span class="who">${esc(NAMES[who] || '')}</span>`;
+  return `<div class="say"><img src="./${AV[key]}.webp" alt=""><p class="b"><span class="who">${esc(NAMES[who] || '')}</span>`;
 }
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const fbBox = (ok, t) => `<div class="fb${ok ? ' ok' : ''}" role="status"><b>${ok ? 'Drži.' : 'Še ne.'}</b> ${cap(String(t).replace(/^(Drži|Še ne)[.,]\s*/, ''))}</div>`;
@@ -1517,8 +1517,8 @@ R.seq = {
     const I = id => st.items.find(x => x.id === id);
     return `<div class="act">${actHead(st)}
       <p style="margin:0">Kliknite sličice po vrsti. Klik na oštevilčeno jo vrne.</p>
-      <div class="thumbs seqp" aria-label="Vaš vrstni red">${seq.length ? seq.map((id, k) => `<button class="thumb sq${a.ok ? ' ok' : ''}" data-id="${id}"><img src="img/${I(id).img}.webp" alt="Sličica ${k + 1}"><span class="k">${k + 1}${a.ok ? ' · ' + esc(I(id).t) : ''}</span></button>`).join('') : '<span style="color:#aeb2ba">Še nič izbranega.</span>'}</div>
-      <div class="thumbs">${pool.map(id => `<button class="thumb pl" data-id="${id}"><img src="img/${I(id).img}.webp" alt="Sličica iz stripa"></button>`).join('')}</div>
+      <div class="thumbs seqp" aria-label="Vaš vrstni red">${seq.length ? seq.map((id, k) => `<button class="thumb sq${a.ok ? ' ok' : ''}" data-id="${id}"><img src="./${I(id).img}.webp" alt="Sličica ${k + 1}"><span class="k">${k + 1}${a.ok ? ' · ' + esc(I(id).t) : ''}</span></button>`).join('') : '<span style="color:#aeb2ba">Še nič izbranega.</span>'}</div>
+      <div class="thumbs">${pool.map(id => `<button class="thumb pl" data-id="${id}"><img src="./${I(id).img}.webp" alt="Sličica iz stripa"></button>`).join('')}</div>
       <div class="acts"><button class="btn chk1"${seq.length === st.items.length && !a.ok ? '' : ' disabled'}>Preveri</button></div>
       <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
   },
@@ -1896,7 +1896,7 @@ R.oral = {
 };
 
 /* fin */
-const piece = n => { const k = n - 1, c = k % 3, r = Math.floor(k / 3); return `background-image:url(img/5-11.webp);background-position:${c * 50}% ${r * 100}%`; };
+const piece = n => { const k = n - 1, c = k % 3, r = Math.floor(k / 3); return `background-image:url(./5-11.webp);background-position:${c * 50}% ${r * 100}%`; };
 R.fin = {
   html: (st, cs, i, ch) => {
     const nx = chap(ch.id + 1);
@@ -2164,7 +2164,7 @@ function viewMap() {
   $('#v-dyn').innerHTML = `<div class="wrap"><div class="vh"><h1>${S.name ? esc(S.name) + ', vaša' : 'Vaša'} pot skozi prakso</h1>
     <p class="muted" style="max-width:70ch">Dneve lahko rešujete po vrsti ali se vrnete k temi, ki jo morate utrditi. Vsak dan ima izzive, samovrednotenje in izpitna vprašanja.</p>
     <div class="pbar" style="max-width:420px"><b style="width:${f / 6 * 100}%"></b></div><p class="muted" style="margin:0">Opravljeni dnevi: ${f} od 6</p></div>
-    <div class="map">${CH.map(c => { const px = S.px[c.id] || { ok: {} }, pd = pflow(c).filter((s, k) => s.bl && px.ok[k]).length; return `<div class="day"><a class="dl" href="#dan-${c.id}"><div class="im"><img src="img/${c.thumb}.webp" alt="" loading="lazy"><span class="n">${esc(c.day)}</span></div>
+    <div class="map">${CH.map(c => { const px = S.px[c.id] || { ok: {} }, pd = pflow(c).filter((s, k) => s.bl && px.ok[k]).length; return `<div class="day"><a class="dl" href="#dan-${c.id}"><div class="im"><img src="./${c.thumb}.webp" alt="" loading="lazy"><span class="n">${esc(c.day)}</span></div>
       <div class="tx"><h3>${esc(c.title)}</h3><div class="st">${status(c)}<span class="muted">Strip ${esc(c.strip)}</span>${DIGITS.find(d => d.ch === c.id) ? `<span class="muted">· števka ${S.code[c.id] != null ? esc(S.code[c.id]) : '?'}</span>` : ''}</div></div></a>
       <a class="mx" href="#izzivi-${c.id}"><span class="stars">${c.plus.map((p, k) => `<i class="${px.ok[k + 1] ? 'on' : ''}"></i>`).join('')}</span>Mojstrski izzivi ${pd}/${c.plus.length}</a></div>`; }).join('')}
     <a class="gate" href="#vrata">${padlock(f === 6)}<div><h3>Vrata pred izpitom</h3><p style="margin:0">${f === 6 ? 'Vseh šest koščkov je vaših. Sestavite zemljevid in vpišite kodo.' : `Odprejo se, ko zberete vseh šest koščkov zemljevida. Manjka še ${6 - f}.`}</p></div>${piecesHtml()}</a></div></div>`;
