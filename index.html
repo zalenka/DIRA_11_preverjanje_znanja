@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 34%22%3E%3Cpath d=%22M8 15V10a7 7 0 0 1 14 0v5%22 fill=%22none%22 stroke=%22%23e03127%22 stroke-width=%224%22/%3E%3Crect x=%222%22 y=%2214%22 width=%2226%22 height=%2219%22 rx=%224%22 fill=%22%23e03127%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koda za izpit</title>
+<meta name="claude:search" content="Interaktivna stripovska igra za učenje za ustni izpit pri didaktiki računalništva. Igralec kot praktikant šest dni spremlja pouk učiteljice Maje, razvršča, ureja, dopolnjuje oblačke, sestavlja programe in rubrike ter se samovrednoti. Zbira števke kode in koščke zemljevida, brez točk in lestvice. Spominja na sobo pobega in interaktivni strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f4;--card:#fff;--ink:#1d1d1f;--mut:#5c5f66;--line:#d9d9db;--act:#22252b;--actl:#30343c;--red:#e03127;--yel:#f2a900;--blue:#0033a0;--grn:#2e9e5b;--soft:#fff7e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121316;--card:#1d1f23;--ink:#ececee;--mut:#a5a8af;--line:#34373d;--act:#0d0e10;--actl:#24272d;--blue:#9db7ff;--grn:#5ccf8c;--soft:#2a2414}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121316;--card:#1d1f23;--ink:#ececee;--mut:#a5a8af;--line:#34373d;--act:#0d0e10;--actl:#24272d;--blue:#9db7ff;--grn:#5ccf8c;--soft:#2a2414}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em;font-weight:700}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(16px,3vw);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px/1 Rubik,sans-serif;margin-right:auto}
+.brand svg{flex:none}
+.code{display:flex;gap:5px}
+.code span{width:30px;height:36px;border-radius:6px;background:var(--act);color:var(--yel);display:grid;place-items:center;font:700 20px Rubik,sans-serif}
+.code span.on{background:var(--yel);color:#1d1d1f}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
+.nav .xs{display:none}
+@media(max-width:600px){.nav{gap:2px;flex-wrap:nowrap}.nav a{padding:8px 9px;font-size:14px}.nav .xl{display:none}.nav .xs{display:inline}}
+.nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.muted{color:var(--mut)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--mut)}
+</style>
+<header class="top"><div class="in">
+  <a class="brand" href="#zemljevid" aria-label="Koda za izpit, zemljevid">
+    <svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><path d="M8 15V10a7 7 0 0 1 14 0v5" fill="none" stroke="#e03127" stroke-width="4"/><rect x="2" y="14" width="26" height="19" rx="4" fill="#e03127"/><circle cx="15" cy="22" r="3" fill="#fff"/><rect x="13.6" y="23" width="2.8" height="6" rx="1.2" fill="#fff"/></svg>
+    Koda za izpit</a>
+  <div class="code" id="code" aria-label="Koda"><span>?</span><span>?</span><span>?</span><span>?</span></div>
+  <nav class="nav" aria-label="Glavni meni">
+    <a href="#zemljevid" data-v="zemljevid">Zemljevid<span class="xl">&nbsp;poti</span></a>
+    <a href="#znanje" data-v="znanje"><span class="xl">Zemljevid&nbsp;znanja</span><span class="xs">Znanje</span></a>
+    <a href="#mapa" data-v="mapa">Mapa<span class="xl">&nbsp;dokazov</span></a>
+    <a href="#o-igri" data-v="o-igri">O igri</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{background:var(--act);color:#f3f3f3}
+.hero .in{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(16px,3vw);display:grid;gap:clamp(18px,3vw,40px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+.hero figure{margin:0;border:4px solid #000;border-radius:6px;box-shadow:8px 8px 0 var(--yel);transform:rotate(-1deg)}
+.hero h1{font-size:clamp(36px,5vw,56px)}
+.hero p{max-width:60ch}
+.hero .tag{display:inline-block;background:var(--yel);color:#1d1d1f;font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
+.hero label{display:block;font-weight:600;margin:18px 0 6px}
+.hero input{width:100%;max-width:340px;font-size:16px;padding:12px 14px;border-radius:10px;border:2px solid #4a4e57;background:#15171b;color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:28px 0}
+.rules div{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.rules b{display:block;font-family:Rubik,sans-serif;font-size:18px;margin-bottom:4px}
+</style>
+<main id="app">
+<section id="v-start">
+  <div class="hero"><div class="in">
+    <figure><img src="img/1-01a.webp" width="1200" height="327" alt="Strip: Luka in Zala pred prvo ključavnico novoletne sobe pobega, učiteljica Maja ob tabli s kodo ????"></figure>
+    <div>
+      <span class="tag">Didaktika računalništva s prakso · za ustni izpit</span>
+      <h1>Koda za izpit</h1>
+      <p>Ste študent/-ka na pedagoški praksi pri učiteljici računalništva Maji. Šest dni spremljate pouk iz učnih stripov, rešujete izzive in zbirate dokaze o svojem znanju. Vsaka ključavnica razkrije števko kode, vsak dan prinese košček zemljevida. Na koncu vas čakajo vrata pred izpitom.</p>
+      <label for="pname">Kako vam je ime? <span class="muted">(neobvezno, ostane v tem brskalniku)</span></label>
+      <input id="pname" autocomplete="given-name" maxlength="40">
+      <div class="row"><a class="btn" href="#kam-grem" id="go">Začni prakso</a><a class="btn sec" href="#zemljevid" style="color:#fff;border-color:#4a4e57">Na zemljevid</a></div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="rules">
+      <div><b>Brez točk in lestvice</b>Zbirate dokaze, ne točk. Ocene in primerjave z drugimi usmerijo pozornost na učenca, komentarji pa na nalogo (Butler, 1988).</div>
+      <div><b>»Še ne« ni kazen</b>Ob napaki dobite namig in poskusite znova. Napaka je smerokaz za naslednji korak.</div>
+      <div><b>Tri vprašanja vsak dan</b>Kam grem? Kje sem zdaj? Kako naprej? Na koncu dneva se sami umestite: začenjam, na poti ali zmorem.</div>
+      <div><b>Za ustni izpit</b>Vsak dan se konča z izpitnimi vprašanji in ključnimi točkami. Napredek se shrani v tem brskalniku.</div>
+    </div>
+  </div>
+</section>
+<section id="v-dyn" hidden></section>
+</main>
+
+<style>
+.vh{padding:28px 0 8px}
+.vh h1{font-size:clamp(32px,4.4vw,48px)}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line)}
+.chip.y{background:var(--yel);color:#1d1d1f;border-color:var(--yel)}
+.chip.g{background:var(--grn);color:#fff;border-color:var(--grn)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none;border:2px solid var(--mut)}
+.dot.r{background:var(--red);border-color:var(--red)}.dot.y{background:var(--yel);border-color:var(--yel)}.dot.g{background:var(--grn);border-color:var(--grn)}
+.goals{display:grid;gap:10px;margin:14px 0}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+@media(max-width:640px){.goal{grid-template-columns:1fr}}
+.sem{display:flex;gap:6px;flex-wrap:wrap}
+.sem button{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.sem button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin:18px 0}
+.day{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:transform .15s}
+.day:hover{transform:translateY(-3px)}
+.day .im{aspect-ratio:16/8;overflow:hidden;border-bottom:3px solid #111;position:relative}
+.day .im img{width:100%;height:100%;object-fit:cover}
+.day .im .n{position:absolute;left:10px;top:10px;background:var(--yel);color:#1d1d1f;font:700 15px Rubik,sans-serif;border-radius:8px;padding:3px 9px}
+.day .tx{padding:12px 14px 16px;display:grid;gap:8px}
+.day h3{font-size:21px;margin:0}
+.day .st{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.gate{grid-column:1/-1;background:var(--act);color:#f3f3f3;border-radius:14px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;text-decoration:none}
+.gate h3{font-size:24px;margin:0}
+@media(max-width:640px){.gate{grid-template-columns:1fr}}
+.pcs{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(2,22px);gap:3px}
+.pcs i{border-radius:3px;background:#3a3e46;background-size:300% 200%}
+.pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0}
+.pbar b{display:block;height:100%;background:var(--red)}
+</style>
+
+<style>
+.chh{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:20px 0 6px}
+.chh h1{font-size:clamp(28px,3.6vw,40px);margin:0}
+.chh .day-n{background:var(--yel);color:#1d1d1f;font:700 16px Rubik,sans-serif;border-radius:8px;padding:4px 10px}
+.steps{display:flex;gap:3px;margin:6px 0 18px}
+.steps i{flex:1;height:7px;border-radius:9px;background:var(--line)}
+.steps i.d{background:var(--grn)}.steps i.c{background:var(--red)}
+.stage{display:grid;gap:16px;max-width:1040px;margin:0 auto}
+.strip{display:flex;gap:12px;flex-wrap:wrap}
+.pan{margin:0;flex:var(--a) 1 0;border:3px solid #111;border-radius:5px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 rgba(0,0,0,.18);position:relative}
+.pan img{width:100%;height:auto}
+@media(max-width:640px){.pan{flex-basis:100%}}
+.nar{background:var(--yel);color:#1d1d1f;border:3px solid #111;border-radius:4px;padding:10px 14px;margin:0;font-weight:600;max-width:70ch;box-shadow:3px 3px 0 rgba(0,0,0,.18)}
+.say{display:flex;gap:12px;align-items:flex-start}
+.say img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #111;flex:none;background:#fff}
+.say .b{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:10px 15px;max-width:66ch}
+.say .b::before{content:"";position:absolute;left:-10px;top:20px;border:8px solid transparent;border-right-color:var(--ink);border-left:0}
+.say .who{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ov{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;padding:2.5% 4%;pointer-events:none}
+.ov span{font-family:"Patrick Hand","Comic Sans MS",cursive;color:#1d1d1f;line-height:1.12;overflow-wrap:anywhere}
+.ov span.ph{color:#9a9a9a}
+.navb{display:flex;justify-content:space-between;gap:10px;margin:22px auto 0;max-width:1040px;flex-wrap:wrap}
+</style>
+
+<style>
+.act{background:var(--act);color:#f2f2f4;border-radius:16px;padding:clamp(16px,2.6vw,26px);display:grid;gap:14px}
+.act .tag{justify-self:start;background:var(--yel);color:#1d1d1f;font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px}
+.act h2{font-size:clamp(21px,2.4vw,26px);margin:0;font-family:Inter,sans-serif;font-weight:600;line-height:1.35}
+.act .sub{color:#c9ccd3;margin:-6px 0 0}
+.act .pan{max-width:min(560px,calc(400px * var(--a)))}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:48px;padding:12px 16px;border-radius:12px;border:2px solid #4a4e57;background:var(--actl);color:#f2f2f4;cursor:pointer;line-height:1.4}
+.opt:hover{border-color:#8a8f99}
+.opt[aria-pressed=true]{border-color:var(--yel);background:#3b3626}
+.opt.ok{border-color:var(--grn);background:#173823}
+.opt.no{border-color:#7a6320;opacity:.8}
+.fb{border-radius:12px;padding:12px 15px;font-weight:500;background:#2f2a17;border-left:6px solid var(--yel);color:#f6eed4}
+.fb.ok{background:#16301f;border-left-color:var(--grn);color:#dcf5e5}
+.fb b{font-family:Rubik,sans-serif}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.items{display:grid;gap:10px}
+.it{background:var(--actl);border-radius:12px;padding:12px 14px;border-left:6px solid transparent;display:grid;gap:9px}
+.it.ok{border-left-color:var(--grn)}.it.no{border-left-color:var(--yel)}
+.it p{margin:0}
+.it .h{color:#f6dd8c;font-size:15px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cat{min-height:40px;padding:6px 12px;border-radius:9px;border:2px solid #555a64;background:transparent;color:#f2f2f4;cursor:pointer;font-size:15px}
+.cat[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1d1d1f;font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.act .btn.sec{color:#f2f2f4;border-color:#555a64}
+.rub{width:100%;border-collapse:collapse;font-size:14px;margin-top:2px}
+.rub td{border:1px solid #4a4e57;padding:6px 8px;vertical-align:top;background:#1a1c20}
+.tblw{overflow-x:auto}
+.bp{border-collapse:collapse;font-size:14px;min-width:560px;width:100%}
+.bp th,.bp td{border:1px solid #4a4e57;padding:7px 8px;text-align:center}
+.bp th{background:#2b2f36;font-weight:600}
+.bp td:first-child{text-align:left;font-weight:600}
+.bp td.e3{background:#3a1d1b}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cases div{background:var(--actl);border-radius:12px;padding:12px;display:grid;gap:8px}
+.cases .pan{max-width:none}
+.code-b{background:#111317;border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;color:#e8e8e8;margin:0}
+.seqp{display:flex;gap:8px;flex-wrap:wrap;min-height:56px;padding:10px;border:2px dashed #555a64;border-radius:12px}
+.seqp.prog{display:grid;gap:6px}
+.blk{text-align:left;font:15px/1.3 ui-monospace,Menlo,Consolas,monospace;min-height:42px;padding:9px 12px;border-radius:8px;border:0;cursor:pointer;color:#1d1d1f;background:#ffbf3c;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.blk.c{background:#ffab19}
+.blk.a{background:#7aa7ff}
+.ord{display:grid;gap:8px}
+.ord .opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.ord .opt .k{font:700 15px Rubik,sans-serif;background:#555a64;border-radius:6px;padding:1px 8px;color:#fff}
+.ord .opt.ok .k{background:var(--grn)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.thumb{padding:0;border:3px solid #555a64;border-radius:8px;overflow:hidden;cursor:pointer;background:#000;position:relative}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.thumb .k{position:absolute;left:6px;top:6px;background:var(--yel);color:#1d1d1f;font:700 15px Rubik,sans-serif;border-radius:6px;padding:0 8px}
+.thumb.ok{border-color:var(--grn)}
+.lock{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:600px){.lock{grid-template-columns:1fr}}
+.lock input{width:84px;height:64px;font:700 34px Rubik,sans-serif;text-align:center;border-radius:12px;border:3px solid var(--yel);background:#111317;color:var(--yel)}
+.padl{width:120px;transition:transform .5s}
+.padl.open .shk{transform:translateY(-14px)}
+.shk{transition:transform .5s}
+.bulbs{display:flex;gap:14px;margin:4px 0}
+.bulbs span{width:34px;height:34px;border-radius:50%;background:var(--yel);box-shadow:0 0 18px var(--yel);display:grid;place-items:center;color:#1d1d1f;font:700 16px Rubik,sans-serif}
+textarea,.fld input{width:100%;font:16px/1.45 Inter,sans-serif;padding:11px 13px;border-radius:10px;border:2px solid #555a64;background:#111317;color:#f2f2f4}
+textarea{min-height:120px;resize:vertical}
+.fld{display:grid;gap:5px}
+.fld label{font-weight:600;font-size:15px}
+.chk{display:grid;gap:8px}
+.chk label{display:flex;gap:10px;align-items:flex-start;background:var(--actl);border-radius:10px;padding:10px 12px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--grn)}
+.model{background:#f5f1e3;color:#1d1d1f;border-radius:12px;padding:12px 16px}
+.model ul{margin:4px 0;padding-left:20px}
+.lvl{display:flex;align-items:center;gap:10px;font-weight:600}
+</style>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:24px}
+.crit{margin:6px 0 0;padding-left:20px}
+.crit li{margin:3px 0}
+.rfl{display:grid;gap:12px}
+.rfl .card{display:grid;gap:10px}
+.ns{background:var(--soft);border-left:5px solid var(--yel);border-radius:8px;padding:9px 12px}
+.oral{display:grid;gap:12px}
+.oq{display:grid;gap:10px}
+.oq h3{font-size:19px;font-family:Inter,sans-serif;font-weight:600;line-height:1.4;margin:0}
+.oq ul{margin:0;padding-left:20px}
+.timer{font-variant-numeric:tabular-nums}
+.myth{border-left:6px solid var(--red)}
+.jig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:900px;aspect-ratio:3584/2016;background:#000;padding:4px;border-radius:8px}
+.jig button{border:0;padding:0;cursor:pointer;background-image:url(img/5-11.webp);background-size:300% 200%;border-radius:3px;outline-offset:-4px}
+.jig button[aria-pressed=true]{outline:4px solid var(--yel)}
+.jig.done{gap:0;padding:0}
+.jig.done button{border-radius:0;cursor:default}
+.cmp{display:grid;gap:8px}
+.cmp .goal{grid-template-columns:minmax(0,1fr) auto auto}
+.plan{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:340px;overflow:auto}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:16px 0}
+.ev .card{display:grid;gap:8px;align-content:start}
+.ev ol{margin:0;padding-left:20px}
+.ev li{margin:4px 0}
+.about{max-width:760px}
+.about li{margin:6px 0}
+</style>
+
+
+<style>
+.hsw{line-height:2.3}
+.hs{text-align:left;background:transparent;border:2px dashed #5b606b;border-radius:8px;padding:6px 10px;margin:2px 0;color:#f2f2f4;cursor:pointer;line-height:1.45;font-size:16px}
+.hs[aria-pressed=true]{border-style:solid;border-color:#ff6a5e;background:rgba(224,49,39,.18)}
+.hs.hit{border-style:solid;border-color:var(--grn);background:rgba(46,158,91,.22)}
+.hs.fa{border-style:solid;border-color:var(--yel);background:rgba(242,169,0,.16)}
+.rub.hot th{background:#2b2f36;padding:7px 8px;text-align:left;font-size:14px;border:1px solid #4a4e57}
+.rub.hot td{padding:5px}
+.rub.hot .hs{display:block;width:100%;font-size:14px;margin:0;min-height:44px}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:10px;border:2px dashed #555a64;border-radius:12px;min-height:60px}
+.boardw{overflow-x:auto;padding-bottom:4px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:8px;min-width:880px}
+.gcol{background:#2b2f36;border-radius:10px;padding:8px;display:grid;gap:6px;align-content:start;min-height:170px}
+.gh{min-height:44px;border-radius:8px;border:2px solid #555a64;background:#1a1c20;color:#f6d27a;font-weight:600;cursor:pointer;font-size:14px}
+.gh:not([disabled]){border-color:var(--yel);background:#3b3626}
+.gh[disabled]{cursor:default}
+.gc{text-align:left;font-size:14px;line-height:1.35;padding:8px 10px;border-radius:8px;border:2px solid #555a64;background:#1a1c20;color:#f2f2f4;cursor:pointer;min-height:44px}
+.gc.sel{border-color:var(--yel);box-shadow:0 0 0 3px rgba(242,169,0,.25)}
+.gc.ok{border-color:var(--grn)}.gc.no{border-color:#a07f22}
+.gc .h{display:block;color:#f6dd8c;font-size:13px;margin-top:4px}
+.slot{display:grid;gap:8px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.role{display:flex;gap:12px;align-items:center;background:var(--actl);border-radius:12px;padding:12px}
+.rb{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yel);color:#1d1d1f;font:700 18px Rubik,sans-serif;flex:none}
+.lnk{background:none;border:0;padding:6px 0;color:var(--blue);text-decoration:underline;cursor:pointer;text-align:left;min-height:32px}
+.rec{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rec .btn{margin-left:auto}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--red);animation:pl 1.2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(224,49,39,.6)}100%{box-shadow:0 0 0 12px rgba(224,49,39,0)}}
+.live{min-height:110px;background:var(--bg);border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.5}
+.live .int{color:var(--mut)}
+.er{color:var(--red);margin:0;font-size:15px}
+.er:empty{display:none}
+.chkp{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.chk.light label{background:var(--bg)}
+.chk.light input{accent-color:var(--grn)}
+.auto{display:block;font-size:13px;color:var(--grn);margin-top:3px;font-weight:600}
+.auto.no{color:var(--mut);font-weight:400}
+.hl{background:var(--bg);border-radius:10px;padding:10px 12px;margin:8px 0 0}
+.hl mark{background:rgba(242,169,0,.35);color:inherit;border-radius:3px;padding:0 2px}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+.day .dl{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;flex:1}
+.mx{display:flex;align-items:center;gap:8px;margin:0 14px 14px;padding:8px 12px;border-radius:10px;background:var(--act);color:#f2f2f4;text-decoration:none;font-weight:600;font-size:14px;min-height:44px}
+.stars{display:flex;gap:4px}
+.stars i{width:12px;height:12px;border-radius:50%;border:2px solid #8a8f99}
+.stars i.on{background:var(--yel);border-color:var(--yel);box-shadow:0 0 8px var(--yel)}
+</style>
+<style>
+.kband{background:#121317;color:#f2f2f4}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center;padding-block:clamp(16px,3vw,36px)}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+.kmap{width:100%;height:auto;display:block}
+.kmap .nd{cursor:pointer;outline:none}
+.kmap .nd:focus-visible circle:last-child,.kmap .nd.on circle:last-child{stroke:#f2a900;stroke-width:3}
+@media(max-width:600px){.kmap .rl{display:none}}
+.kside h1{font-size:clamp(32px,4.2vw,46px);color:#fff}
+.kside p{color:#d5d7dc}
+.kleg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#d5d7dc;margin:6px 0 14px}
+.kleg span{display:flex;align-items:center;gap:7px}
+.kleg i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.kleg i.o{border:2px solid #8a8f99}
+.kstat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kstat div{background:#1d2027;border-radius:12px;padding:12px 14px}
+.kstat b{display:block;font:700 38px/1 Rubik,sans-serif;color:#f2a900}
+.kstat span{font-size:14px;color:#c9ccd3}
+.kd{background:#1d2027;border-radius:12px;padding:14px;border-left:5px solid #f2a900}
+.kdays{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:22px 0}
+.kday{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kn{width:34px;height:34px;border-radius:50%;background:var(--act);color:#f2a900;display:grid;place-items:center;font:700 17px Rubik,sans-serif;flex:none}
+.kday>div{flex:1;display:grid;gap:6px}
+.kbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line)}
+.kbar i{display:block}
+.kbar i.o{background:var(--line)}
+.ksug{margin-bottom:14px;border-left:6px solid var(--yel)}
+.kw{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.kw li{display:flex;align-items:center;gap:10px}
+</style>
+
+<footer><div class="wrap">Didaktika računalništva s prakso · UL PEF · doc. dr. Alenka Žerovnik · CC BY-NC-SA<br>Vsebina: predavanji P11 in P12 ter učni stripi 1A–5A (ilustracije izdelane z NotebookLM, besedilo strokovno popravljeno). Napredek se shranjuje le v tem brskalniku.</div></footer>
+
+<script>
+/* Vsebina igre »Koda za izpit« – Didaktika računalništva s prakso.
+   Viri: P11 »Kako vemo, da učenci napredujejo?«, P12 »Koliko je vreden ta program?«, učni stripi 1A–5A. */
+const LV = [
+  { id: 'r', t: 'začenjam' },
+  { id: 'y', t: 'na poti' },
+  { id: 'g', t: 'zmorem' }
+];
+
+const GOALS = [
+  { id: 'g1', ch: 1, t: 'Ločim preverjanje od ocenjevanja in razložim, kaj je formativna raba dokazov.' },
+  { id: 'g2', ch: 2, t: 'Za en cilj sestavim naloge na več ravneh in razložim, zakaj raven ni v glagolu.' },
+  { id: 'g3', ch: 3, t: 'Kriterije uspešnosti zapišem v jeziku učenca in rubriko presodim s šestimi pravili.' },
+  { id: 'g4', ch: 4, t: 'Zapišem vrstico rubrike s tremi ravnmi in naslednjim korakom ter jo preverim kot kritični prijatelj.' },
+  { id: 'g5', ch: 5, t: 'Povratno informacijo oblikujem tako, da odgovori na tri vprašanja učenca.' },
+  { id: 'g6', ch: 6, t: 'Razložim, kako iz dokazov po standardih znanja nastane veljavna, zanesljiva in pravična ocena.' }
+];
+
+const DIGITS = [
+  { ch: 1, d: '2', m: 'Dve fazi vrednotenja: najprej preverjanje s povratno informacijo, nato ocenjevanje.' },
+  { ch: 2, d: '0', m: 'Noben cilj brez naloge: vsak cilj preverimo z nalogami na več ravneh.' },
+  { ch: 3, d: '2', m: 'Dva kontrastna primera: iz njune primerjave izpeljemo kriterije uspešnosti.' },
+  { ch: 4, d: '7', m: 'Tri ravni, tri lučke: 111 = 7. Ravni v jeziku učenca, z dejavnim glagolom.' }
+];
+
+const CH = [
+/* ------------------------------------------------------------------ DAN 1 */
+{
+  id: 1, day: 'Dan 1', title: 'Preverjanje ali ocenjevanje?', strip: '1A', cls: '8. razred',
+  thumb: '1-01a', av: 'maja1',
+  kam: 'Danes ločite preverjanje od ocenjevanja in pokažete, da o tem odloča raba dokaza, ne oblika naloge.',
+  crit: [
+    { t: 'situacijo uvrstim med preverjanje ali ocenjevanje in povem, po čem sem se odločil/-a,',
+      ns: ['Pri vsaki situaciji A–F se vprašajte: kaj učitelj naredi z rezultatom? Zapišite odgovor ob črko.',
+           'Za vsako situacijo na glas povejte utemeljitev v enem stavku, kot na izpitu.',
+           'Sestavite sedmo situacijo, ki je lahko oboje, in razložite, kaj odloči.'] },
+    { t: 'razložim, kdaj je isti preizkus formativen,',
+      ns: ['Ponovno preberite prosojnici 6 in 7 v P11 (dve fazi vrednotenja).',
+           'Razložite primer: isti pisni preizkus enkrat kot preverjanje, enkrat kot ocenjevanje.',
+           'Pojasnite, zakaj ocena ob komentarju zmanjša njegov učinek (Butler, 1988).'] },
+    { t: 'ločim povratno informacijo z malo in z veliko informacije.',
+      ns: ['Prepišite »7/10. Dobro, le tako naprej!« v povratno informacijo o nalogi.',
+           'Za tri svoje primere povratne informacije preverite: kaj je dobro, kaj izboljšati, kako?',
+           'Navedite podatek iz metaanalize (d = 0,48, 435 raziskav) in povejte, kaj pomeni razpršenost.'] }
+  ],
+  steps: [
+    { t: 'story', img: ['1-01a'], nar: 'Zadnji teden pred počitnicami. V računalniški učilnici osmošolca Luka in Zala odpirata prvo ključavnico novoletne sobe pobega. Vi ste na praksi in sedite zadaj.' },
+    { t: 'story', img: ['1-01b', '1-01c'], nar: 'Luka je prepričan, da so trije listki tri ocene. Zala dvomi.' },
+    { t: 'story', img: ['1-01d'], who: 'maja', say: 'Dobrodošli na praksi! Pomagajte jima. Na mizi je šest kartic – vsaka opisuje eno situacijo iz pouka.' },
+    { t: 'sort', bl: 2, tag: 'Ključavnica 1', q: 'Vsako situacijo uvrstite med preverjanje (P) ali ocenjevanje (O).', img: '1-04a',
+      cats: ['P · preverjanje', 'O · ocenjevanje'],
+      items: [
+        { t: 'A  Pred novim sklopom učenci odgovorijo na tri vprašanja o senzorjih. Učitelj nato prilagodi uro.', c: [0],
+          h: 'Kaj učitelj naredi z odgovori? Gredo v redovalnico?', e: 'A – preverjanje pred učenjem (diagnostično): učitelj prilagodi uro.' },
+        { t: 'B  Učitelj igro v Scratchu ovrednoti po kriterijih in merilih ter oceno vpiše v redovalnico.', c: [1],
+          h: 'Poiščite, kam gre rezultat.', e: 'B – ocenjevanje: ocena gre v redovalnico.' },
+        { t: 'C  Ob koncu ure vsak na izhodno kartico zapiše, kaj je prag senzorja.', c: [0],
+          h: 'Izhodna kartica ne prinese ocene. Čemu služi učitelju?', e: 'C – preverjanje: izhodna kartica pokaže, kje so učenci.' },
+        { t: 'D  Učenci s karticami A–D napovejo izpis programa. Učitelj se odloči, ali nadaljuje.', c: [0],
+          h: 'Rezultat vpliva na potek ure, ne na oceno.', e: 'D – preverjanje med učenjem: odločitev o poteku ure.' },
+        { t: 'E  Ob koncu sklopa učenci pišejo pisni preizkus, ki se oceni.', c: [1],
+          h: 'Preberite zadnjo besedo.', e: 'E – ocenjevanje. A isti preizkus bi bil lahko tudi preverjanje.' },
+        { t: 'F  Učenec z rubriko presodi svoj projekt in zapiše svoj naslednji korak.', c: [0],
+          h: 'Kdo presoja in čemu služi zapis?', e: 'F – preverjanje: samovrednotenje z naslednjim korakom.' }
+      ],
+      done: 'Dve ocenjevanji (B in E) in štiri preverjanja.' },
+    { t: 'story', img: ['1-04b', '1-04c', '1-04d'], nar: 'Luka in Zala sta prišla do enakega razporeda.' },
+    { t: 'unlock', n: 1, img: '1-05b', q: 'Koliko od šestih situacij je ocenjevanje? To je prva števka kode.', a: '2' },
+    { t: 'story', img: ['1-02a'], who: 'maja', say: 'Ne odloča oblika testa, ampak raba dokaza: kaj z rezultatom naredimo.' },
+    { t: 'choice', bl: 2, tag: 'Izziv', q: 'Učiteljica napiše pisni preizkus o zankah. Rezultate pregleda, vsakemu učencu zapiše, kaj mu še ne gre, naslednjo uro pa ta del razloži drugače. Ocen ne vpiše. Kaj je to?',
+      opts: [
+        { t: 'Ocenjevanje, ker je pisni preizkus vedno ocenjevanje.', f: 'Še ne. Oblika ne odloči. Poglejte, kaj učiteljica naredi z rezultati.' },
+        { t: 'Preverjanje: rezultate uporabi za povratno informacijo in prilagoditev pouka.', ok: 1, f: 'Drži. Raba je formativna: rezultat usmeri naslednji korak učenca in učitelja (Wiliam, 2011).' },
+        { t: 'Ne eno ne drugo, ker ni ocene.', f: 'Še ne. Tudi brez ocene zbiramo dokaze o učenju – to je preverjanje, 1. faza vrednotenja.' }
+      ] },
+    { t: 'story', img: ['1-02b', '1-02c'], nar: 'Dve fazi vrednotenja (UN z DP Računalništvo, 2025, str. 12–13).' },
+    { t: 'choice', bl: 1, tag: 'Izziv', q: 'Kdaj je čas za ocenjevanje znanja?',
+      opts: [
+        { t: 'Ko je učenec imel dovolj priložnosti za učenje in povratno informacijo.', ok: 1, f: 'Drži. Takrat ugotovimo, v kolikšni meri dosega standarde znanja, in vpišemo oceno.' },
+        { t: 'Takoj po razlagi nove snovi, da učitelj vidi, kdo je poslušal.', f: 'Še ne. Takrat je čas za preverjanje: kaj učenec že zna in kako mu gre.' },
+        { t: 'Kadar koli, saj vsaka ocena pove, koliko učenec zna.', f: 'Še ne. Ocena pred učenjem bi merila, česa se učenec še ni mogel naučiti.' }
+      ] },
+    { t: 'story', img: ['1-03a'], nar: 'Zala se vpraša, kdaj preverjanje učencu zares pomaga.' },
+    { t: 'story', img: ['1-03b', '1-03c'], nar: 'Malo informacije ali veliko informacije?' },
+    { t: 'sort', bl: 2, tag: 'Izziv', q: 'Razvrstite povratne informacije: koliko informacije dobi učenec?',
+      cats: ['malo informacije', 'veliko informacije'],
+      items: [
+        { t: '»7/10. Dobro, le tako naprej!«', c: [0], h: 'Ali učenec iz tega ve, kaj popraviti?', e: 'Točke in pohvala brez napotka.' },
+        { t: '»Bravo, ti si pravi programer!«', c: [0], h: 'O kom govori sporočilo – o nalogi ali o osebi?', e: 'Pohvala osebe: nič o nalogi.' },
+        { t: '»Narobe.«', c: [0], h: 'Pove, kaj in kako?', e: 'Le prav/narobe.' },
+        { t: '»Zanka se pravilno ponavlja. Pogoj preveri le prvi senzor – dodaj še drugega in program preizkusi v temi.«', c: [1], h: 'Ali pove, kaj je dobro, kaj izboljšati in kako?', e: 'Kaj je dobro, kaj izboljšati in kako.' },
+        { t: '»Pri vrstici C si na ravni 2. Za raven 3 še razloži, kdaj se zanka ustavi.«', c: [1], h: 'Ali učenec ve, kje je in kaj naredi naprej?', e: 'Kje je in naslednji korak.' },
+        { t: '»Lučka utripa, ker je prag preblizu sobni svetlobi. Izmeri odčitke v temi in pri luči ter izberi prag med njimi.«', c: [1], h: 'Ali učenec dobi konkreten postopek?', e: 'Vzrok in postopek.' }
+      ],
+      done: 'Povratna informacija o nalogi in postopku ima večji učinek kot točke in pohvala (Hattie in Timperley, 2007).' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni oblaček', img: '1-03d', q: 'Kaj Zala zdaj razume? Dopolnite njen oblaček.',
+      pre: 'Zdaj razumem! Prava povratna informacija pokaže, ', post: '.',
+      opts: [
+        { t: 'kje sem in kaj je moj naslednji korak', ok: 1, f: 'Drži. Tako se glasi tudi Zalin oblaček.' },
+        { t: 'koliko točk sem dobila', f: 'Še ne. Točke povedo malo: ne vemo, kaj in kako izboljšati.' },
+        { t: 'kdo v razredu je najboljši', f: 'Še ne. Primerjava z drugimi usmeri pozornost na učenca, ne na nalogo (Butler, 1988).' }
+      ] },
+    { t: 'write', bl: 3, tag: 'Bonus s kartončka 1', q: 'Situacija E je ocenjevanje. Kaj bi moral učitelj narediti z rezultati, da bi bil isti preizkus tudi formativen?',
+      crit: ['odgovor pove, kako rezultati spremenijo nadaljnje učenje,',
+             'navede vsaj eno: povratno informacijo z naslednjim korakom, prilagoditev pouka ali novo priložnost,',
+             'ne gre le za pregled, kdo je dobil katero oceno.'],
+      no: '»Učitelj z učenci pregleda, kdo je dobil katero oceno.«',
+      model: ['Vsakemu učencu vrne komentar po kriterijih: kaj že zmore, kaj še ne in kakšen je njegov naslednji korak.',
+              'Iz rezultatov razbere, kateri cilj je večini spodletel, in ga pri naslednji uri obravnava drugače.',
+              'Učencem omogoči, da napake popravijo in znanje pokažejo še enkrat.',
+              'Učenci svoje odgovore primerjajo s kriteriji in si sami zapišejo naslednji korak.'],
+      note: 'Raba odloča: preizkus je formativen, ko z rezultati spremenimo nadaljnje učenje. Ob oceni komentar izgubi učinek (Butler, 1988).' },
+    { t: 'story', img: ['1-05a', '1-05c'], nar: 'Prva ključavnica je odprta. Raba dokaza loči preverjanje od ocenjevanja.' }
+  ],
+  oral: [
+    { q: 'Po čem ločite preverjanje od ocenjevanja? Navedite nalogo, ki je lahko oboje.',
+      p: ['Preverjanje: sproti zbiramo dokaze; rezultat je povratna informacija in naslednji korak, ne ocena (1. faza).',
+          'Ocenjevanje: ugotavljamo, v kolikšni meri učenec dosega standarde znanja; rezultat je ocena (2. faza; Pravilnik, 2025, 2. člen).',
+          'Odloča raba, ne oblika: pisni preizkus je formativen, če z rezultati prilagodimo pouk ali učenje (Wiliam, 2011).'] },
+    { q: 'Katere od situacij A–F s ključavnice 1 so ocenjevanje in zakaj?',
+      p: ['B in E: rezultat je ocena v redovalnici.',
+          'A (pred učenjem), C (izhodna kartica), D (odločitev o poteku ure) in F (samovrednotenje) so preverjanje.',
+          'Utemeljitev vedno izhaja iz rabe rezultata.'] },
+    { q: 'Zakaj zapis »7/10. Dobro, le tako naprej!« učencu ne pomaga naprej? Zapišite boljšega.',
+      p: ['Malo informacije: točke in pohvala ne povedo, kaj je dobro, kaj izboljšati in kako.',
+          'Boljši: »Zanka se pravilno ponavlja. Pogoj preveri le prvi senzor – dodaj še drugega in program preizkusi v temi.«',
+          'Povratna informacija ni samodejno koristna: d = 0,48 iz 435 raziskav, z veliko razpršenostjo (Wisniewski idr., 2020).'] },
+    { q: 'Kaj se zgodi, če učitelj rezultate preverjanja na skrivaj upošteva pri oceni?',
+      p: ['Učenec ni vedel, da gre za ocenjevanje: kriteriji in namen morajo biti znani vnaprej (načelo javnosti).',
+          'Napaka postane kazen, zato učenci nehajo kazati, česa še ne znajo – preverjanje izgubi namen.',
+          'Ocenjujemo šele, ko je učenec pripravljen, po istih kriterijih, ki jih je poznal med učenjem.'] }
+  ],
+  myth: '»Pisni preizkus je vedno ocenjevanje, izhodna kartica vedno preverjanje.« O tem odloča, kaj z rezultatom naredimo.',
+  ref: 'P11, prosojnice 5–11 · P12, prosojnica 2'
+},
+/* ------------------------------------------------------------------ DAN 2 */
+{
+  id: 2, day: 'Dan 2', title: 'Raven naloge ni v glagolu', strip: '2A', cls: '8. razred',
+  thumb: '2-01a', av: 'maja2',
+  kam: 'Danes za en cilj razvrstite naloge po ravneh revidirane Bloomove taksonomije in pokažete, da raven določa, kaj je za učenca novo.',
+  crit: [
+    { t: 'nalogo uvrstim na raven in povem, kaj je v njej za učenca novo,',
+      ns: ['Ponovite šest ravni (Anderson in Krathwohl, 2001) z zgledom za vsako s prosojnic 15–16.',
+           'Pri treh scenarijih s Tino povejte, kaj je bilo za Tino novo.',
+           'Poiščite nalogo, ki jo učitelji razvrstijo različno, in razložite zakaj (Gluga idr., 2012).'] },
+    { t: 'naloge za isti cilj uredim od priklica do ustvarjanja,',
+      ns: ['Ponovno uredite naloge D–O–K–A–Z–I in pri vsaki povejte glagol in dokaz.',
+           'Za cilj z nočno lučko zapišite nalogo na vsaki od šestih ravni.',
+           'Za cilj iz svojega sklopa zapišite naloge na štirih ravneh, med njimi vsaj eno višjo.'] },
+    { t: 'v preglednici specifikacij poiščem cilj brez nalog ali brez višjih ravni.',
+      ns: ['Narišite preglednico: vrstice so cilji, stolpci ravni, v celicah oznake nalog.',
+           'Preverite svojo preglednico: ima vsak cilj vsaj dve ravni?',
+           'Pojasnite, kako preglednica podpira konstruktivno poravnavo (Biggs, 1996).'] }
+  ],
+  steps: [
+    { t: 'story', img: ['2-01a'], nar: 'Drugi dan. Ob vas hospitira še en praktikant, Luka – ne zamenjajte ga z učencem Luko iz včerajšnje ure. Osmošolci programirajo nočno lučko.' },
+    { t: 'story', img: ['2-01b', '2-01c'], nar: 'Program ima napako. Maja vpraša, kam bi uvrstili nalogo »Poišči napako in jo popravi«.' },
+    { t: 'parsons', bl: 4, tag: 'Sestavljanka', q: 'Preden razvrščate: popravite program sami. Sestavite program za nočno lučko, ki se prižge, ko je temno. Dva bloka sta odveč.',
+      blocks: [
+        { id: 'a', t: 'ponavljaj', in: 0 },
+        { id: 'b', t: 'če svetloba < 30', in: 1 },
+        { id: 'c', t: 'prižgi lučko', in: 2 },
+        { id: 'd', t: 'sicer', in: 1 },
+        { id: 'e', t: 'ugasni lučko', in: 2 },
+        { id: 'x', t: 'če svetloba > 30', in: 1, f: 'Ta pogoj je resničen podnevi: lučka bi svetila, ko je svetlo.' },
+        { id: 'y', t: 'ponovi 30-krat', in: 0, f: 'Nočna lučka mora delovati ves čas, ne le 30 ponovitev.' }
+      ],
+      sol: ['a', 'b', 'c', 'd', 'e'],
+      done: 'Program deluje: v temi je odčitek manjši od 30, zato se lučka prižge.' },
+    { t: 'choice', bl: 2, tag: 'Razmislek', q: 'Na kateri ravni je bila ta sestavljanka za vas?',
+      opts: [
+        { t: 'Na ravni analizirati, saj je to Parsonsov problem.', f: 'Oblika naloge ne določi ravni.' },
+        { t: 'Odvisno od tega, kaj je bilo za vas novo.', ok: 1, f: 'Drži. Če ste tak program že razčlenjevali, ste ga le priklicali ali uporabili. Če je bil nov in ste ločevali bistvene bloke od odvečnih, je bila analiza.' },
+        { t: 'Na ravni zapomniti, saj so bili vsi bloki dani.', f: 'Dani bloki še ne pomenijo priklica: odvečne je bilo treba prepoznati z razčlenitvijo.' }
+      ] },
+    { t: 'story', img: ['2-02a', '2-02b'], nar: 'Praktikant Luka je prepričan, da je »Poišči napako« vedno analiza. Maja ga vpraša, ali nalogo rešuje papir ali učenec.' },
+    { t: 'story', img: ['2-03a'], nar: 'Revidirana Bloomova taksonomija: šest ravni miselne zahtevnosti (Anderson in Krathwohl, 2001).' },
+    { t: 'sort', bl: 2, tag: 'Izziv', q: 'Osmošolka Tina dobi nalogo »Poišči napako in jo popravi« v treh različnih okoliščinah. Na kateri ravni je naloga?', img: '2-03c',
+      cats: ['zapomniti', 'razumeti', 'uporabiti', 'analizirati', 'vrednotiti', 'ustvariti'],
+      items: [
+        { t: 'Včeraj so pri pouku točno takšno napako (obrnjen znak) že rešili na tabli. Tina jo prepozna iz zvezka.', c: [0],
+          h: 'Je bilo za Tino kaj novega?', e: 'Zapomniti: napako je že videla, zato jo le prepozna.' },
+        { t: 'Tina take napake še ni videla. Program razčleni na vhod, odločitev in izhod ter pogoj primerja z namenom.', c: [3],
+          h: 'Tina program razstavi na dele.', e: 'Analizirati: razčleni nov program.' },
+        { t: 'Tina napravo preizkusi podnevi in ponoči, presodi, ali rešitev ustreza namenu, in odločitev utemelji.', c: [4],
+          h: 'Tina presoja po merilu (namen naprave).', e: 'Vrednotiti: presodi in utemelji.' }
+      ],
+      done: 'En glagol, tri ravni. Odloča, kaj je za učenca novo.' },
+    { t: 'story', img: ['2-05c', '2-07d', '2-09b'], nar: 'Prepoznava iz spomina, razčlenitev in primerjava z namenom, presoja z utemeljitvijo.' },
+    { t: 'order', bl: 4, tag: 'Ključavnica 2', q: 'Šest nalog za isti cilj uredite od najnižje do najvišje ravni. Nobene od nalog učenci pri vajah še niso reševali.',
+      sub: 'Cilj (8. r., povzeto po UN 2025): učenec vrednost senzorja shrani v spremenljivko in jo z vejitvijo poveže z odzivom naprave.',
+      items: [
+        { id: 'Z', t: 'Z  Ana je za nočno lučko izbrala prag 30, Bor prag 60. Na podlagi izmerjenih odčitkov presodi, kateri prag je boljši, in utemelji.' },
+        { id: 'K', t: 'K  Dopolni program, da se lučka prižge, ko je odčitek svetlobe manjši od 30.' },
+        { id: 'I', t: 'I  Načrtuj in izdelaj napravo, ki opozori, ko je zemlja v lončku presuha. Sam izberi senzor, prag in odziv.' },
+        { id: 'D', t: 'D  Obkroži, kaj od naštetega je senzor: lučka, motor, senzor svetlobe, zaslon.' },
+        { id: 'A', t: 'A  V danem programu označi, kateri del bere senzor, kateri odloča in kateri krmili lučko.' },
+        { id: 'O', t: 'O  Z lastnimi besedami razloži, zakaj program za nočno lučko potrebuje prag.' }
+      ],
+      sol: ['D', 'O', 'K', 'A', 'Z', 'I'],
+      lv: ['zapomniti', 'razumeti', 'uporabiti', 'analizirati', 'vrednotiti', 'ustvariti'],
+      done: 'Geslo: DOKAZI. Šest nalog, šest dokazov o istem cilju.' },
+    { t: 'multi', bl: 4, tag: 'Preglednica specifikacij', q: 'Praktikant je za sklop pripravil to preverjanje. Kaj je narobe? Izberite vse, kar drži.',
+      table: { head: ['Cilj', 'Zapomniti', 'Razumeti', 'Uporabiti', 'Analizirati', 'Vrednotiti', 'Ustvariti'],
+               rows: [['Cilj 1', '1a', '1b', '1c', '', '', ''], ['Cilj 2', '2a 2b 2c', '', '', '', '', ''], ['Cilj 3', '', '', '', '', '', '']] },
+      opts: [
+        { t: 'Cilj 3 nima nobene naloge, zato ne vemo, ali ga učenci dosegajo.', ok: 1 },
+        { t: 'Cilj 2 je preverjen le na eni ravni: trikrat priklic.', ok: 1 },
+        { t: 'Nobena naloga ni na ravni analizirati, vrednotiti ali ustvariti.', ok: 1 },
+        { t: 'Cilj 1 je preverjen na treh ravneh, kar je preveč.', f: 'Tri ravni za en cilj so v redu: zahteva je vsaj dve.' }
+      ],
+      done: 'Preglednica pokaže, ali je vsak cilj preverjen na vsaj dveh ravneh in ali so zastopane tudi višje ravni.' },
+    { t: 'unlock', n: 2, q: 'Koliko nalog preverja cilj 3? To je druga števka kode.', a: '0' },
+    { t: 'story', img: ['2-11a'], who: 'luka2', say: 'Tale bližnjica gre v koš! Glagol sam po sebi ne pove ničesar.' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni napis', img: '2-11b', q: 'Luka na tablo zapiše novo pravilo. Dopolnite ga.',
+      pre: 'Novo pravilo: Raven ni v glagolu, ampak ', post: '.',
+      opts: [
+        { t: 'v tem, kaj je za učenca novo', ok: 1, f: 'Drži. Zato pri pripravi preverjanja najprej preverimo, kaj so učenci že reševali pri vajah.' },
+        { t: 'v številu točk, ki jih naloga prinese', f: 'Še ne. Točke ne povedo, kateri miselni proces naloga zahteva.' },
+        { t: 'v dolžini navodila', f: 'Še ne. Dolgo navodilo je lahko le priklic.' }
+      ] },
+    { t: 'choice', bl: 1, tag: 'Raziskave', q: 'Kaj je pokazala raziskava Gluga idr. (2012) o razvrščanju nalog iz programiranja po Bloomu?',
+      opts: [
+        { t: 'Tudi izkušeni učitelji se pri razvrščanju pogosto ne strinjajo.', ok: 1, f: 'Drži. Pomagajo zgledi nalog po ravneh (Thompson idr., 2008) in poznavanje pouka.' },
+        { t: 'Učitelji razvrščajo enako, če uporabljajo sezname glagolov.', f: 'Še ne. Raziskava je pokazala nasprotno: razvrščanje je zahtevno tudi za izkušene učitelje, glagol pa ravni ne določi.' },
+        { t: 'Taksonomija se pri programiranju ne uporablja.', f: 'Še ne. Uporablja se, a je razvrščanje zahtevno.' }
+      ] },
+    { t: 'write', bl: 6, tag: 'Bonus s kartončka 2', q: 'Za isti cilj (senzor, spremenljivka, vejitev) zapišite še eno nalogo na ravni analizirati. Kaj je v njej za učenca novo?',
+      crit: ['naloga zahteva razčlenjevanje (ločevanje ali urejanje delov), ne le prepoznavanja ali dopolnjevanja,',
+             'ostane pri istem cilju,',
+             'odgovor pove, kaj je za učenca novo.'],
+      no: 'naloga A z drugimi besedami ali le glagol »analiziraj«.',
+      model: ['Zgled 1: »Program za nočno lučko ima tudi bloke, ki z lučko nimajo zveze. Označi, kateri bloki so nujni, da lučka deluje, in pojasni, zakaj.«',
+              'Zgled 2: »Pomešane bloke programa uredi v delujoč program. Dva bloka sta odveč.«',
+              'Novo: program je neznan in naloga ne pove, katere dele iskati – učenec sam loči bistveno od nebistvenega.'],
+      note: 'Naloga je analiza le, če učenec takega programa še ni razčlenil pri vaji.' },
+    { t: 'story', img: ['2-12a', '2-12c'], nar: 'Lučka sveti, ko mora. Ena naloga na papirju, tri možne poti v glavi.' }
+  ],
+  oral: [
+    { q: 'Zakaj glagol v navodilu ne zadošča za določitev ravni naloge?',
+      p: ['Raven je odvisna od miselnega procesa, ki ga naloga zahteva od konkretnega učenca.',
+          '»Poišči napako« je priklic, če je učenec napako že videl, analiza, če razčleni nov program, in vrednotenje, če presodi ustreznost namenu in utemelji.',
+          'Zato moramo poznati pouk: kaj so učenci že reševali pri vajah.'] },
+    { q: 'Za cilj z nočno lučko zapišite nalogo na ravni zapomniti, analizirati in ustvariti.',
+      p: ['Zapomniti: »Obkroži, kaj od naštetega je senzor.«',
+          'Analizirati: »V danem programu označi, kateri del bere senzor, kateri odloča in kateri krmili lučko.«',
+          'Ustvariti: »Načrtuj in izdelaj napravo, ki opozori, ko je zemlja v lončku presuha.«'] },
+    { q: 'Kaj morate vedeti o pouku, preden nalogo vpišete v preglednico specifikacij?',
+      p: ['Katere naloge in primere so učenci že reševali pri vajah – kaj je zanje novo.',
+          'Katere cilje in standarde sklop pokriva: to so vrstice preglednice.',
+          'Ali ima vsak cilj vsaj dve ravni in ali so zastopane tudi višje ravni.'] },
+    { q: 'Kako bi napako »svetloba > 30« uporabili v nalogi na ravni vrednotiti?',
+      p: ['Učenec napravo preizkusi v različnih pogojih, podnevi in ponoči.',
+          'Presodi, ali program ustreza namenu (sveti, ko je temno), in odločitev utemelji z odčitki.',
+          'Primer: »Ana je izbrala prag 30, Bor 60. Na podlagi odčitkov presodi, kateri prag je boljši, in utemelji.«'] }
+  ],
+  myth: '»Poišči napako je vedno analiza.« Če je učenec enako napako že videl, jo le prepozna – to je raven zapomniti.',
+  ref: 'P11, prosojnice 12–19'
+},
+/* ------------------------------------------------------------------ DAN 3 */
+{
+  id: 3, day: 'Dan 3', title: 'Kriteriji uspešnosti in dobra rubrika', strip: '3A', cls: '7. razred',
+  thumb: '3-01a', av: 'maja3',
+  kam: 'Danes pokažete, kako iz cilja nastanejo kriteriji uspešnosti, in popravite pokvarjeno rubriko po šestih pravilih.',
+  crit: [
+    { t: 'ločim kontrolni seznam, analitično in enotočkovno rubriko in povem, kdaj katero uporabim,',
+      ns: ['Ponovite prosojnici 22 in 23 v P11 (orodja in njihove meje).',
+           'Za vsako orodje povejte en primer iz pouka računalništva.',
+           'Utemeljite, zakaj rubrika pomaga učenju, ko jo učenci uporabljajo med delom (Panadero in Jonsson, 2013).'] },
+    { t: 'pri vsaki vrstici rubrike povem, katero od šestih pravil krši,',
+      ns: ['Napišite šest pravil na kartico: tri za »kaj opisujemo«, tri za »kako zapišemo«.',
+           'Pri vrsticah A–E pokvarjene rubrike povejte pravilo in popravek.',
+           'Poiščite rubriko z interneta in jo presodite s šestimi pravili.'] },
+    { t: 'slab opis ravni prepišem v opaznega, v jeziku učenca.',
+      ns: ['Prepišite »Razumem zanke« v opis z dejavnim glagolom.',
+           'Za vrstico A zapišite kriterij iz cilja in raven »zmorem«.',
+           'Izpeljite kriterije uspešnosti iz dveh kontrastnih primerov za cilj iz svojega sklopa.'] }
+  ],
+  steps: [
+    { t: 'story', img: ['3-01a'], nar: 'Tretji dan, sedmi razred. Luka (učenec) ne ve, kako naj popravi svojo igro v Scratchu.' },
+    { t: 'story', img: ['3-01b', '3-01c'], who: 'maja', say: 'Kriteriji uspešnosti niso ocena, ampak jasni opisi v jeziku učenca, po katerih že med delom vidi, kako je videti uspeh.' },
+    { t: 'sort', bl: 2, tag: 'Izziv', q: 'Kdaj katero orodje?', cats: ['kontrolni seznam', 'analitična rubrika', 'enotočkovna rubrika'],
+      items: [
+        { t: 'Učenec pred oddajo hitro preveri, ali se program zažene in ali imajo spremenljivke smiselna imena.', c: [0], h: 'Zadošča da/ne?', e: 'Kontrolni seznam: pregled pred oddajo – a ne pove, kako dobro.' },
+        { t: 'Pri projektu igre učenec za vsak kriterij vidi tri ravni kakovosti in med delom ugotovi, kje je.', c: [1], h: 'Kriteriji × ravni z opisi.', e: 'Analitična rubrika: projekti, izdelki, samovrednotenje.' },
+        { t: 'Opisana je le ciljna raven. Levo učenec zapiše, kaj mu še manjka, desno, kje presega.', c: [2], h: 'Koliko ravni je opisanih?', e: 'Enotočkovna rubrika (Fluckiger, 2010).' },
+        { t: 'Učiteljica želi z enim pogledom videti, ali je vsak oddal vse dele naloge.', c: [0], h: 'Gre za kakovost ali le za prisotnost delov?', e: 'Kontrolni seznam: da/ne.' }
+      ],
+      done: 'Kontrolni seznam za pregled, analitična rubrika za ravni kakovosti, enotočkovna za samovrednotenje in komentarje (Brookhart, 2013).' },
+    { t: 'story', img: ['3-02b', '3-02c'], nar: 'Kljukica da ali ne še ne pove, kako dobro program deluje.' },
+    { t: 'multi', bl: 4, tag: 'Dva primera', q: 'Primerjajte izdelka dveh sedmošolcev. Kaj loči B od A? Izberite opise, ki bi jih zapisali kot kriterije uspešnosti.',
+      cases: [
+        { h: 'Primer A', t: 'Igra ima pet spremenljivk: točke, x1, x2, test, nič. Štiri ostanejo prazne, točke se med igro ne spreminjajo.', img: '3-05b' },
+        { h: 'Primer B', t: 'Igra ima eno spremenljivko točke. Ob začetku se nastavi na 0, ob vsakem ujetem predmetu se poveča za 1. Učenec razloži, kdaj se vrednost spremeni.', img: '3-10d' }
+      ],
+      opts: [
+        { t: 'Spremenljivko uporabim za točke ali čas.', ok: 1 },
+        { t: 'Razložim, kdaj se vrednost spremenljivke spremeni.', ok: 1 },
+        { t: 'Uporabim vsaj pet spremenljivk.', f: 'A ima pet spremenljivk, pa je slabši: to je količina, ne kakovost.' },
+        { t: 'Igra je lepa in barvita.', f: 'To ni iz cilja in je sodba.' }
+      ],
+      done: 'Iz kontrastnih primerov učenci sami izpeljejo kriterije uspešnosti (Holcar Brunauer idr., 2016).' },
+    { t: 'unlock', n: 3, q: 'Iz koliko primerov ste izpeljali kriterije? To je tretja števka kode.', a: '2' },
+    { t: 'story', img: ['3-03'], who: 'maja', say: 'Pred vama je rubrika za igro v Scratchu. Ena vrstica je odlična, štiri pa učenca zavedejo.' },
+    { t: 'rubfix', bl: 4, tag: 'Pokvarjena rubrika', q: 'Za vsako vrstico izberite, kaj je z njo.',
+      cols: ['1 · začenjam', '2 · na poti', '3 · zmorem'],
+      rows: [
+        { k: 'A  Videz igre', l: ['Igra ni lepa.', 'Igra je kar lepa.', 'Igra je lepa in barvita.'], c: [1], e: 'A: kriterij ni iz cilja, ravni so sodbe (»lepa«) – pravili 1 in 4.' },
+        { k: 'B  Spremenljivke', l: ['Uporabim 1 spremenljivko.', 'Uporabim 3 spremenljivke.', 'Uporabim vsaj 5 spremenljivk.'], c: [2], e: 'B: šteje količino – pravilo 2.' },
+        { k: 'C  Zanke', l: ['Ne razumem zank.', 'Delno razumem zanke.', 'Razumem zanke.'], c: [3], e: 'C: ni opazno – pravilo 3.' },
+        { k: 'D  Pogoji', l: ['Učenec neustrezno implementira pogojne stavke.', 'Učenec delno ustrezno implementira pogojne stavke.', 'Učenec ustrezno implementira pogojne stavke.'], c: [4], e: 'D: jezik učitelja, »ustrezno« ne pove, kaj narediti – pravilo 5.' },
+        { k: 'E  Iskanje napak', l: ['Napako najdem, ko mi učitelj pokaže, kje je.', 'Napako najdem sam, a je še ne popravim.', 'Napako najdem, popravim in razložim, zakaj je nastala.'], c: [0], e: 'E: dobra – opazna, stopnjevana, nakaže naslednji korak.' }
+      ],
+      cats: ['dobra vrstica', 'ni iz cilja, sodba', 'šteje količino', 'ni opazno', 'jezik učitelja'],
+      done: 'Dobra je vrstica E.' },
+    { t: 'story', img: ['3-04a'], nar: 'Vrstica A: »lepo« je za vsakega nekaj drugega.' },
+    { t: 'story', img: ['3-05a'], nar: 'Vrstica B: Luka je v igro dal pet spremenljivk. Naja pogleda pobližje: štiri so prazne.' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni oblaček', img: '3-05c', q: 'Kaj reče Maja? Dopolnite drugo pravilo.',
+      pre: 'Drugo pravilo: ', post: '. Pet spremenljivk še ne pomeni dobre rabe.',
+      opts: [
+        { t: 'kakovost, ne količina', ok: 1, f: 'Drži. Ne štejemo, ampak opišemo, kaj izdelek naredi.' },
+        { t: 'več je bolje', f: 'Še ne. Pet praznih spremenljivk ni dokaz dobre rabe.' },
+        { t: 'najprej videz, nato delovanje', f: 'Še ne. Videz je kriterij le, če ga zahteva cilj.' }
+      ] },
+    { t: 'story', img: ['3-06a', '3-06b'], nar: 'Vrstica C: kako naj učenka ve, kdaj zanke »razume«?' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni oblaček', img: '3-06c', q: 'Dopolnite tretje pravilo.',
+      pre: 'Tretje pravilo: opis mora biti ', post: '. Zapišemo dejanje namesto nevidnega »razumem«!',
+      opts: [
+        { t: 'opazen', ok: 1, f: 'Drži. »Pokažem«, »razložim« namesto »razumem«.' },
+        { t: 'kratek', f: 'Še ne. Kratki stavki sodijo k petemu pravilu (jezik učenca).' },
+        { t: 'pohvalen', f: 'Še ne. Pohvala ni opis; četrto pravilo zahteva opis namesto sodbe.' }
+      ] },
+    { t: 'sort', bl: 2, tag: 'Šest pravil', q: 'Vsak primer »NE« s prosojnic 24 in 25 uvrstite k pravilu, ki ga krši.',
+      cats: ['1 iz ciljev', '2 kakovost, ne količina', '3 opazno', '4 opis namesto sodbe', '5 jezik učenca', '6 naslednji korak'],
+      items: [
+        { t: '»Moj plakat o računalniku je lep in pregleden.« (cilj: s strokovno terminologijo opisuje zgradbo računalnika)', c: [0, 3], h: 'Kaj zahteva cilj?', e: 'Pravilo 1 (in sodba): DA – »S pravimi izrazi opišem, iz katerih delov je računalnik.«' },
+        { t: '»Naredim vsaj tri grafe.«', c: [1], h: 'Kaj se tu šteje?', e: 'Pravilo 2: DA – »Izberem graf, ki najbolje pokaže, kar želim povedati.«' },
+        { t: '»Razumem pakete.«', c: [2], h: 'Ali se razumevanje vidi?', e: 'Pravilo 3: DA – »Pokažem, kako se daljše sporočilo razdeli na pakete.«' },
+        { t: '»Moj seznam vplivov je odličen.«', c: [3], h: '»Odličen« je ocena, ne opis.', e: 'Pravilo 4: DA – »Za telefon navedem en dober in en slab vpliv na okolje.«' },
+        { t: '»Učenec kodira in dekodira besedilo v dvojiškem zapisu.«', c: [4], h: 'Kdo govori – učitelj ali učenec?', e: 'Pravilo 5: DA – »Svoje ime zapišem z ničlami in enicami ter ga preberem nazaj.«' },
+        { t: '»Raven 1: še ne znam.«', c: [5], h: 'Kaj naj učenec naredi naprej?', e: 'Pravilo 6: DA – »Naslednji korak: program preizkusim na napravi.«' }
+      ],
+      done: 'Kaj opisujemo: iz ciljev, kakovost, opazno. Kako zapišemo: opis namesto sodbe, jezik učenca, naslednji korak.' },
+    { t: 'story', img: ['3-08a', '3-08b'], nar: 'Vrstica E je opazna in stopnjevana, vsaka raven pa nakaže naslednji korak.' },
+    { t: 'story', img: ['3-09a', '3-09b'], who: 'naja', say: 'Kot kritična prijateljica preverim vseh šest pravil. Zadnji preizkus: bi rubriko učenec razumel in uporabil brez učiteljice?' },
+    { t: 'story', img: ['3-10a', '3-10b'], nar: 'Luka najde svojo raven in si zapiše naslednji korak.' },
+    { t: 'write', bl: 6, tag: 'Bonus s kartončka 3', q: 'Popravite vrstico A: zapišite kriterij, ki izhaja iz cilja, in opis ravni »zmorem«, ki pove, kaj učenec naredi.',
+      crit: ['kriterij poimenuje znanje iz cilja, ne videza izdelka,',
+             'opis je v prvi osebi in z dejavnim glagolom,',
+             'opis je opazen, brez sodb in brez štetja.'],
+      no: '»Igra je zelo lepa in ima veliko barv.«',
+      model: ['Zgled 1 · kriterij: navodila za igralca – »Na začetni zaslon zapišem navodila in preverim, ali sošolec iz njih brez moje pomoči ve, kako se igra.«',
+              'Zgled 2 · kriterij: odziv na igralca – »Sprogramiram, da se lik ob pritisku tipk premika, in preverim, da se odzove na vsako tipko.«'],
+      note: 'Kriterij izberite iz cilja, ki ga igra preverja. Videz je kriterij le, če ga zahteva cilj.' },
+    { t: 'story', img: ['3-11'], nar: 'Šest pravil dobre rubrike (po Brookhart, 2013).' },
+    { t: 'story', img: ['3-12b'], who: 'maja', say: 'Ko veš, kako je videti uspeh, pot do njega zmoreš prehoditi sam.' }
+  ],
+  oral: [
+    { q: 'Kdaj uporabite kontrolni seznam in kdaj analitično rubriko?',
+      p: ['Kontrolni seznam (da/ne): hiter pregled pred oddajo; ne pove, kako dobro.',
+          'Analitična rubrika: projekti, izdelki, samovrednotenje; za vsak kriterij opisi ravni kakovosti (Brookhart, 2013).',
+          'Enotočkovna rubrika: opisana le ciljna raven; za samovrednotenje in komentarje (Fluckiger, 2010).'] },
+    { q: 'Katero pravilo krši vsaka od vrstic A–D pokvarjene rubrike? Popravite eno od njih.',
+      p: ['A: ni iz cilja, ravni so sodbe (»lepa«) – pravili 1 in 4. B: šteje količino – pravilo 2.',
+          'C: ni opazno (»razumem«) – pravilo 3. D: jezik učitelja, »ustrezno« ne pove, kaj narediti – pravilo 5.',
+          'Popravek B: »Spremenljivko uporabim za točke ali čas in razložim, kdaj se njena vrednost spremeni.«'] },
+    { q: 'Zakaj »Razumem zanke« ni dober opis ravni? Zapišite opaznega.',
+      p: ['Razumevanja ne vidimo; ne učenec ne učitelj ne vesta, kdaj je raven dosežena.',
+          'Opazno: »Z zanko skrajšam ukaze, ki se ponavljajo, in razložim, kdaj se zanka ustavi.«'] },
+    { q: 'Kako preverite, ali bi učenec rubriko razumel in uporabil brez vas?',
+      p: ['Preizkus s prosojnice 25: bi jo učenec razumel in uporabil brez učitelja?',
+          'Kritični prijatelj (vrstnik) vrstico preveri s šestimi pravili.',
+          'Učenec s svojimi besedami pove, kaj mora narediti za višjo raven, ali z rubriko presodi zgled izdelka.'] }
+  ],
+  myth: '»Za raven zmorem štejemo, koliko česa je v izdelku.« Pet spremenljivk še ne pomeni dobre rabe: opišemo kakovost.',
+  ref: 'P11, prosojnice 20–27 (ključavnica 3)'
+},
+/* ------------------------------------------------------------------ DAN 4 */
+{
+  id: 4, day: 'Dan 4', title: 'Rubrika, ki pokaže naslednji korak', strip: '4A', cls: '7. razred',
+  thumb: '4-12a', av: 'maja4',
+  kam: 'Danes zapišete svojo vrstico rubrike – tri ravni v jeziku učenca in naslednji korak – in jo preverite kot kritični prijatelj.',
+  crit: [
+    { t: 'povem, kako rubrika odgovori na tri vprašanja učenca,',
+      ns: ['Ponovite prosojnico 8 v P11: Kam grem? Kje sem zdaj? Kako naprej?',
+           'Za svojo vrstico rubrike pokažite, kje odgovori na vsako od treh vprašanj.',
+           'Povežite tri vprašanja s feed up, feed back in feed forward (Hattie in Timperley, 2007).'] },
+    { t: 'zapišem vrstico s tremi ravnmi v prvi osebi z dejavnim glagolom,',
+      ns: ['Uporabite predlogo: »S pomočjo …« · »Sam/-a …, a …« · »Sam/-a … in preverim.«',
+           'Zapišite vrstico še za drugo temo in jo primerjajte z zgledom.',
+           'Zapišite vrstico za cilj iz svojega sklopa v nalogi.'] },
+    { t: 'vrstico preverim s šestimi pravili in zapišem konkreten naslednji korak.',
+      ns: ['Vrstico preberite pravilo za pravilom in pri vsakem odkljukajte.',
+           'Prosite sošolca, naj bo kritični prijatelj, in popravite, kar opazi.',
+           'Pojasnite, zakaj točke in lestvice v sobi pobega niso bile del igre (Butler, 1988).'] }
+  ],
+  steps: [
+    { t: 'story', img: ['4-01a', '4-01b'], nar: 'Četrti dan. Luka je za igro dobil »7/10. Dobro, le tako naprej!« in ne ve, kaj naj popravi.' },
+    { t: 'story', img: ['4-01c'], nar: 'Učenec med delom potrebuje odgovore na tri vprašanja.' },
+    { t: 'sort', bl: 2, tag: 'Tri vprašanja', q: 'Kateri del rubrike odgovori na katero vprašanje učenca?', cats: ['Kam grem?', 'Kje sem zdaj?', 'Kako naprej?'],
+      items: [
+        { t: 'kriterij iz cilja in opisi ravni, ki jih učenec pozna, še preden začne', c: [0], h: 'Kaj učenec potrebuje pred delom?', e: 'Kam grem? – nameni učenja in kriteriji uspešnosti.' },
+        { t: 'raven, ki jo učenec obkroži po preizkusu svojega programa', c: [1], h: 'Kaj pokaže dokaz?', e: 'Kje sem zdaj? – dokaz o učenju.' },
+        { t: 'opis višje ravni in zapis »Moj naslednji korak«', c: [2], h: 'Kaj učenec naredi potem?', e: 'Kako naprej? – naslednji korak.' },
+        { t: 'angl. feed up', c: [0], h: 'Navzgor – proti cilju.', e: 'feed up = Kam grem?' },
+        { t: 'angl. feed back', c: [1], h: 'Pogled nazaj na opravljeno.', e: 'feed back = Kje sem zdaj?' },
+        { t: 'angl. feed forward', c: [2], h: 'Pogled naprej.', e: 'feed forward = Kako naprej?' }
+      ],
+      done: 'Tri vprašanja učenca (Sadler, 1989; Hattie in Timperley, 2007).' },
+    { t: 'story', img: ['4-02a', '4-02b', '4-02c'], who: 'maja', say: 'Ocena pride na koncu, ko je delo že oddano – za učenje je prepozno. Kriteriji uspešnosti delujejo med delom.' },
+    { t: 'story', img: ['4-04a', '4-04b'], nar: 'Vrstica E: opazno, v prvi osebi in stopnjevano.' },
+    { t: 'choice', bl: 5, tag: 'Izziv', q: 'Luka je za vrstico C zapisal: »3 · zmorem: Razumem zanke.« Kateri opis je najboljši?',
+      opts: [
+        { t: 'Zanke znam zelo dobro.', f: 'Še ne. »Znam« ni opazno – ne vemo, kaj učenec naredi.' },
+        { t: 'Z zanko skrajšam ukaze, ki se ponavljajo, in razložim, kdaj se zanka ustavi.', ok: 1, f: 'Drži. Dejavni glagol in dokaz, ki ga učenec lahko pokaže.' },
+        { t: 'Učenec ustrezno uporablja zanke.', f: 'Še ne. Jezik učitelja; »ustrezno« ne pove, kaj narediti.' },
+        { t: 'Uporabim vsaj pet zank.', f: 'Še ne. Količina ni kakovost.' }
+      ] },
+    { t: 'story', img: ['4-08a', '4-08b', '4-08c'], nar: 'Vrstica D zveni kot navodilo za inšpekcijo. Maja in Luka jo prepišeta v jezik učenca.' },
+    { t: 'story', img: ['4-09c'], nar: 'Vsaka višja stopnica je že napisan načrt za izboljšavo.' },
+    { t: 'rubric', bl: 6, tag: 'Ključavnica 4', q: 'Izberite temo in zapišite svojo vrstico rubrike: en kriterij, tri ravni v prvi osebi z dejavnim glagolom in naslednji korak.',
+      themes: [
+        { id: 'A', t: 'dvojiški zapis števila',
+          model: { k: 'zapišem število v dvojiškem sistemu', l: ['Število zapišem v dvojiškem sistemu s pomočjo preglednice potenc števila 2.', 'Število do 255 zapišem sam/-a, včasih pa se zmotim pri kakšnem bitu.', 'Število do 255 zapišem sam/-a in zapis preverim s pretvorbo nazaj v desetiški sistem.'], n: 'Zapišem še število, večje od 255, in povem, koliko bitov potrebujem.' } },
+        { id: 'B', t: 'močno geslo',
+          model: { k: 'sestavim močno geslo', l: ['Močno geslo sestavim s pomočjo navodil na listu.', 'Dolgo geslo iz več besed sestavim sam/-a, a vanj včasih vključim kaj osebnega.', 'Sam/-a sestavim dolgo geslo iz več besed, ki si ga zapomnim, in preverim, da v njem ni mojih osebnih podatkov.'], n: 'Za vsak račun uporabim drugo geslo.' } },
+        { id: 'C', t: 'zanka v Scratchu',
+          model: { k: 'z zanko skrajšam program', l: ['Zanko vstavim s pomočjo zgleda.', 'Z zanko sam/-a skrajšam ukaze, ki se ponavljajo, a ne vem, kdaj se ustavi.', 'Sam/-a z zanko skrajšam ukaze, ki se ponavljajo, in preverim, da program deluje enako kot prej.'], n: 'Uporabim zanko »ponavljaj, dokler« in razložim, kdaj se ustavi.' } }
+      ] },
+    { t: 'unlock', n: 4, q: 'Tri ravni so tri lučke. Ko svetijo vse tri, je to dvojiško 111. Koliko je to desetiško? To je zadnja števka kode.', a: '7', bits: 1 },
+    { t: 'story', img: ['4-10a', '4-10b'], nar: 'Luka preveri vrstico C: ukaze je že skrajšal, manjka mu še razlaga, kdaj se zanka ustavi.' },
+    { t: 'story', img: ['4-11c', '4-11b'], nar: 'Tukaj ne tekmuje z drugimi, ampak točno vidi svoj naslednji korak.' },
+    { t: 'choice', bl: 2, tag: 'Razprava o igri', q: 'Zakaj v sobi pobega (in v tej igri) ni lestvice najboljših?',
+      opts: [
+        { t: 'Ocene in primerjave z drugimi usmerijo pozornost na učenca, komentarji pa na nalogo.', ok: 1, f: 'Tako je pokazala raziskava (Butler, 1988). Točke, značke in lestvice so embalaža; dokaz o učenju je odgovor.' },
+        { t: 'Ker bi bila lestvica pretežka za izdelavo.', f: 'Še ne. Razlog je didaktičen, ne tehničen.' },
+        { t: 'Ker tekmovanje vsem učencem vedno zmanjša motivacijo.', f: 'Še ne, trditev je preostra. Raziskava pokaže, da komentarji brez ocen bolj podprejo zanimanje in dosežek kot ocene (Butler, 1988).' }
+      ] },
+    { t: 'write', bl: 6, tag: 'Bonus s kartončka 4', q: 'Zapišite vrstico rubrike še za drugo temo z delovnega lista: samo raven »zmorem« in naslednji korak.',
+      crit: ['tema je druga kot pri ključavnici 4,',
+             'opis je v prvi osebi z dejavnim glagolom in preverjanjem, brez »znam« in »razumem«,',
+             'naslednji korak je konkreten.'],
+      no: '»Znam narediti močno geslo.«',
+      model: ['B · močno geslo – Zmorem: »Sam/-a sestavim dolgo geslo iz več besed, ki si ga zapomnim, in preverim, da v njem ni mojih osebnih podatkov.« Naslednji korak: »Za vsak račun uporabim drugo geslo.«',
+              'C · zanka v Scratchu – Zmorem: »Sam/-a z zanko skrajšam ukaze, ki se ponavljajo, in preverim, da program deluje enako kot prej.« Naslednji korak: »Uporabim zanko ›ponavljaj, dokler‹ in razložim, kdaj se ustavi.«'],
+      note: 'Preizkus: bi učenec iz vrstice sam vedel, kaj mora narediti in kako naprej?' },
+    { t: 'story', img: ['4-12a', '4-12b'], nar: 'Izdelek deluje, ker je imel Luka med delom jasen zemljevid.' }
+  ],
+  oral: [
+    { q: 'Kako dobra rubrika odgovori na vsa tri vprašanja učenca?',
+      p: ['Kam grem? – kriterij iz cilja in opisi ravni, znani vnaprej (feed up).',
+          'Kje sem zdaj? – učenec z dokazom (preizkusom izdelka) prepozna svojo raven (feed back).',
+          'Kako naprej? – opis višje ravni in zapisan naslednji korak (feed forward) (Sadler, 1989; Hattie in Timperley, 2007).'] },
+    { q: 'Zapišite vrstico rubrike za cilj iz svojega sklopa: tri ravni in naslednji korak.',
+      p: ['Kriterij izhaja iz cilja UN.',
+          '1 · začenjam: »S pomočjo …« · 2 · na poti: »Sam/-a …, a …« · 3 · zmorem: »Sam/-a … in preverim.«',
+          'Prva oseba, dejavni glagoli, opazno, brez štetja in sodb; konkreten naslednji korak.'] },
+    { q: 'Zakaj se v opisih ravni izogibamo glagoloma »znam« in »razumem«?',
+      p: ['Nista opazna: ne učenec ne učitelj ne vidita, kdaj je raven dosežena.',
+          'Dejavni glagol (zapišem, razložim, preverim) opiše dokaz, ki ga učenec lahko pokaže.',
+          'Tako učenec sam prepozna svojo raven in naslednji korak.'] },
+    { q: 'Kakšno vlogo ima kritični prijatelj in kako ga pripravite?',
+      p: ['Vrstnik vrstico rubrike ali izdelek preveri s šestimi pravili in predlaga popravek.',
+          'Pripravimo ga z jasnimi kriteriji (šest pravil) in zgledi dobrih in slabih vrstic.',
+          'Zadnji preizkus: bi učenec rubriko razumel in uporabil brez učitelja?'] }
+  ],
+  myth: '»Kriterije in opise učenci dobijo šele ob oceni.« Poznati jih morajo vnaprej (načelo javnosti, Pravilnik, 2025).',
+  ref: 'P11, prosojnici 8 in 24–30 · naloga »Preverjanje znanja za izbrani sklop«'
+},
+/* ------------------------------------------------------------------ DAN 5 */
+{
+  id: 5, day: 'Dan 5', title: 'Preverjanje brez ocene', strip: '5A', cls: '8. razred',
+  thumb: '5-01a', av: 'maja5',
+  kam: 'Danes oblikujete povratno informacijo, ki odgovori na tri vprašanja učenca, in razložite pot od preverjanja do ocene.',
+  crit: [
+    { t: 'ločim ravni povratne informacije in povem, katera najbolj pomaga,',
+      ns: ['Ponovite štiri ravni: o nalogi, o postopku, o samouravnavanju, o osebi.',
+           'Za vsako raven zapišite en primer za nočno lučko.',
+           'Razložite, kaj pomeni d = 0,48 in zakaj je pomembna razpršenost učinkov.'] },
+    { t: 'povratno informacijo zapišem tako, da učenec ve, kaj je dobro, kaj izboljšati in kako,',
+      ns: ['Prepišite »7/10. Dobro, le tako naprej!« v tri stavke: kaj je dobro, kaj izboljšati, kako.',
+           'Zapišite povratno informacijo za Zalin program, ki utripa.',
+           'Svojo povratno informacijo preverite: ali bi učenec iz nje sam naredil naslednji korak?'] },
+    { t: 'razložim pot od preverjanja do ocenjevanja.',
+      ns: ['Ponovno uredite sličice poti: Kam grem → Kje sem → Kako naprej → preizkus → ocenjevanje.',
+           'Povejte, zakaj se sproti preverjan učenec manj boji ocene.',
+           'Povežite 1. fazo s P12: ocena pride po istih kriterijih.'] }
+  ],
+  steps: [
+    { t: 'story', img: ['5-01a'], nar: 'Peti dan, novoletna nočna lučka. Luka je dobil 7 od 10, lučka pa v temi ne zasveti.' },
+    { t: 'story', img: ['5-01b', '5-01c'], nar: 'Zala meni, da je 7 od 10 čisto v redu ocena.' },
+    { t: 'story', img: ['5-02a'], who: 'maja', say: 'To sploh ni ocena! Najprej poglejmo, v kateri fazi smo.' },
+    { t: 'story', img: ['5-03a', '5-03b', '5-03c'], nar: 'Isti preizkus je lahko oboje. Odloča to, kaj naredimo z rezultatom.' },
+    { t: 'story', img: ['5-04'], nar: 'Prvo vprašanje: Kam grem? Kriteriji uspešnosti v jeziku učenca pokažejo cilj, še preden začneš.' },
+    { t: 'story', img: ['5-05'], nar: 'Drugo vprašanje: Kje sem zdaj? Zanka deluje, pogoj pa je obrnjen.' },
+    { t: 'bubble', bl: 3, tag: 'Vi ste Maja', img: '5-07c', q: 'Zdaj vi odgovorite na tretje vprašanje: Kako naprej? Lukova zanka deluje, pogoj »svetloba > 30« pa je obrnjen. Zapišite mu povratno informacijo v oblaček.',
+      crit: ['pove, kaj že deluje,',
+             'pove, kaj izboljšati,',
+             'pove, kako – konkreten korak, ki ga Luka lahko naredi in preizkusi,',
+             'ne vsebuje ocene ali pohvale osebe.'],
+      model: ['Majin oblaček: »Zanka se pravilno ponavlja. Obrni znak v pogoju, da lučka sveti v temi, in jo preizkusi.«'],
+      note: 'Povratna informacija o nalogi in postopku: kaj je dobro, kaj izboljšati in kako.' },
+    { t: 'story', img: ['5-06a', '5-06b'], nar: 'Zala vpraša, zakaj ni dovolj napisati 7 od 10 in pohvaliti truda.' },
+    { t: 'story', img: ['5-06c', '5-06d'], who: 'maja', say: 'Ocena ali pohvala sama po sebi ne pove, kaj točno popraviti.' },
+    { t: 'sort', bl: 2, tag: 'Ravni povratne informacije', q: 'Na kateri ravni je povratna informacija?', cats: ['o nalogi', 'o postopku', 'o samouravnavanju', 'o osebi'],
+      items: [
+        { t: '»Lučka se v temi ne prižge – pogoj je obrnjen.«', c: [0], h: 'Govori o izdelku in njegovi pravilnosti.', e: 'O nalogi: kaj je (ne)pravilno.' },
+        { t: '»Preden spremeniš prag, izmeri odčitke v temi in pri luči.«', c: [1], h: 'Pove, kako se lotiti.', e: 'O postopku: strategija dela.' },
+        { t: '»Kako boš sam/-a preveril/-a, ali program deluje v vseh pogojih?«', c: [2], h: 'Spodbudi učenca, da sam vodi svoje delo.', e: 'O samouravnavanju: učenec sam preverja.' },
+        { t: '»Bravo, res si pameten!«', c: [3], h: 'O kom govori?', e: 'O osebi: najmanj pomaga.' },
+        { t: '»Napako poišči s preizkusom: vpiši odčitek 10 in odčitek 80.«', c: [1], h: 'Ali pove strategijo?', e: 'O postopku: preizkusni primeri.' },
+        { t: '»Primerjaj program s kriteriji uspešnosti in si zapiši naslednji korak.«', c: [2], h: 'Kdo bo presodil?', e: 'O samouravnavanju.' }
+      ],
+      done: 'Pohvala osebe najmanj pomaga; največ informacija o nalogi, postopku in samouravnavanju (Hattie in Timperley, 2007; Wisniewski idr., 2020).' },
+    { t: 'story', img: ['5-08a', '5-08d'], nar: 'Luka obrne pogoj in ga preizkusi v temi. Dela!' },
+    { t: 'cloze', bl: 5, tag: 'Dopolni oblaček', img: '5-09', q: 'Zala preveri svoje delo s kriteriji: prag 45 je preblizu sobni svetlobi, zato lučka stalno preklaplja. Kateri naslednji korak je najbolj konkreten?',
+      pre: 'Moj naslednji korak: ', post: '',
+      opts: [
+        { t: 'znižam prag na 25 in znova preizkusim.', ok: 1, f: 'Drži. Korak je konkreten in ga Zala sama preizkusi.' },
+        { t: 'bolj se potrudim.', f: 'Še ne. Ne pove, kaj in kako.' },
+        { t: 'prosim učiteljico za oceno.', f: 'Še ne. Ocena ne pove, kaj popraviti.' },
+        { t: 'program napišem čisto na novo.', f: 'Še ne. Napaka je le v pragu – korak naj bo natančen.' }
+      ] },
+    { t: 'seq', bl: 2, tag: 'Sestavljanka zgodbe', q: 'Uredite sličice v vrstni red, po katerem je Maja vodila Luko od cilja do ocene.',
+      items: [
+        { id: 'k', img: '5-04', t: 'Kam grem?' },
+        { id: 's', img: '5-05', t: 'Kje sem zdaj?' },
+        { id: 'n', img: '5-07c', t: 'Kako naprej?' },
+        { id: 'p', img: '5-08a', t: 'Popravim in preizkusim' },
+        { id: 'o', img: '5-10b', t: 'Sledi ocenjevanje' }
+      ],
+      sol: ['k', 's', 'n', 'p', 'o'],
+      done: 'Kam grem → Kje sem zdaj → Kako naprej → popravek in preizkus → šele nato ocenjevanje.' },
+    { t: 'story', img: ['5-10c'], nar: '»Prvič me ni strah ocene, ker natančno vem, kje sem.«' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni napis', img: '5-12k', q: 'Dopolnite zadnji napis stripa.',
+      pre: 'Preverjanje brez ocene ni sodba, ampak ', post: ' za naslednji korak.',
+      opts: [
+        { t: 'kompas', ok: 1, f: 'Drži. Pokaže cilj, kje si in kaj popraviti, preden pride ocena.' },
+        { t: 'kazen', f: 'Še ne. Napaka med preverjanjem učenca ne kaznuje.' },
+        { t: 'skrita ocena', f: 'Še ne. Rezultati preverjanja ne gredo na skrivaj v oceno.' }
+      ] },
+    { t: 'story', img: ['5-12'], nar: 'Zadnji preizkus pred počitnicami: lučke svetijo.' }
+  ],
+  oral: [
+    { q: 'Opišite dve fazi vrednotenja. Kdaj je učenec pripravljen na ocenjevanje?',
+      p: ['1. faza – preverjanje: pred učenjem, med njim in ob koncu sklopa zbiramo dokaze in dajemo povratno informacijo, brez ocene.',
+          '2. faza – ocenjevanje: ugotovimo, koliko učenec dosega standarde znanja, in vpišemo oceno.',
+          'Pripravljen je, ko je imel dovolj priložnosti za učenje in povratno informacijo (UN z DP, 2025).'] },
+    { q: 'Na primeru nočne lučke razložite tri vprašanja učenca.',
+      p: ['Kam grem? »Uspešen sem, ko izmerim prag, zapišem pogoj in razložim, zakaj zasveti.«',
+          'Kje sem zdaj? Zanka deluje, pogoj pa je obrnjen: lučka sveti podnevi in v temi ugasne.',
+          'Kako naprej? »Obrni znak v pogoju, da lučka sveti v temi, in jo preizkusi.«'] },
+    { q: 'Katere ravni povratne informacije poznate? Katera najmanj pomaga in zakaj?',
+      p: ['O nalogi, o postopku, o samouravnavanju in o osebi (Hattie in Timperley, 2007).',
+          'Pohvala osebe najmanj pomaga: usmeri pozornost na učenca, ne na nalogo.',
+          'Povratna informacija ni samodejno koristna: d = 0,48 iz 435 raziskav, z veliko razpršenostjo (Wisniewski idr., 2020).'] },
+    { q: 'Zakaj se učenec, ki je bil sproti preverjan, manj boji ocenjevanja?',
+      p: ['Kriterije pozna vnaprej, ocena sledi po istih kriterijih.',
+          'Napake je med preverjanjem že našel in popravil – niso ga kaznovale.',
+          'Ve, kje je: ocena ni presenečenje.'] }
+  ],
+  myth: '»Preverjanje brez ocene je izguba časa.« Pokaže cilj, kje je učenec in kaj popraviti, preden pride ocena.',
+  ref: 'P11, prosojnice 5–11 in 38 · P12, prosojnici 2 in 10'
+},
+/* ------------------------------------------------------------------ DAN 6 */
+{
+  id: 6, day: 'Dan 6', title: 'Sodniški stolp: 2. faza', strip: 'P12', cls: '7. razred',
+  thumb: '5-10a', av: 'maja5',
+  kam: 'Pokažete, kako iz dokazov po standardih znanja nastane ocena, in presodite, kaj sodi v oceno znanja.',
+  crit: [
+    { t: 'ločim cilj od standarda ter kriterij od merila,',
+      ns: ['Ponovite verigo s prosojnice 17 v P12: standard → kriteriji → opisniki → ocena.',
+           'Za standard »Sestavi program, v katerem smiselno uporabi zanke in pogojne stavke« zapišite tri kriterije.',
+           'Razložite terminološki dogovor: kriterij = KAJ, merilo = KAKO DOBRO.'] },
+    { t: 'program ocenim po opisnikih in oceno utemeljim s standardom ali opisnikom,',
+      ns: ['Ponovno ocenite Evin program in utemeljitev zapišite v enem stavku.',
+           'Ocenite še Nikov program in navedite preizkusni primer, ki ne uspe.',
+           'Pojasnite, zakaj pri izdelku ne seštevamo točk, ampak celostno presodimo po opisnikih.'] },
+    { t: 'presodim veljavnost, zanesljivost in pravičnost ter kaj sodi v oceno znanja.',
+      ns: ['Za vsako značilnost povejte en primer iz smučarskih skokov in enega iz pouka.',
+           'Naštejte štiri načine, kako zmanjšamo razpršenost ocen (opisniki, zgledi, pogovor, brez imen).',
+           'Za vsako trditev s premice stališč navedite predpis ali raziskavo.'] }
+  ],
+  steps: [
+    { t: 'story', img: ['5-10a'], nar: 'Čez nekaj dni: vsi so imeli čas za vajo in popravke.' },
+    { t: 'cloze', bl: 1, tag: 'Dopolni oblaček', img: '5-10b', q: 'Kaj reče Maja? Dopolnite njen oblaček.',
+      pre: 'Zdaj ste pripravljeni. Sledi ocenjevanje: koliko dosegate ', post: '.',
+      opts: [
+        { t: 'standarde znanja', ok: 1, f: 'Drži. Ocenjevanje je ugotavljanje in vrednotenje, v kolikšni meri učenec dosega standarde znanja (Pravilnik, 2025, 2. člen).' },
+        { t: 'povprečje razreda', f: 'Še ne. Primerjava z drugimi ni podlaga za oceno znanja.' },
+        { t: 'pričakovanja glede truda', f: 'Še ne. Trud in napredek spremljamo in o njih poročamo ločeno (Guskey in Bailey, 2010).' }
+      ] },
+    { t: 'sort', bl: 2, tag: 'Cilj ali standard?', q: 'Razvrstite zapise iz predloga učnega načrta (IDT, 7. r., delovna različica).',
+      cats: ['cilj – kam gremo', 'standard – kaj bo učenec pokazal'],
+      items: [
+        { t: '»uporablja zaporedje, ponavljanje in pogojnost pri oblikovanju algoritmov«', c: [0], h: 'Usmerja pouk ali opisuje dokaz?', e: 'Cilj (Algoritmi in programiranje).' },
+        { t: '»Sestavi program, v katerem smiselno uporabi zanke in pogojne stavke.«', c: [1], h: 'Kakšen dokaz pričakujemo?', e: 'Standard: to ocenimo.' },
+        { t: '»podatke analizira in obdeluje ter prikazuje in interpretira«', c: [0], h: 'Splošna smer ali dokaz?', e: 'Cilj (Podatki in analiza).' },
+        { t: '»izračuna osnovne zbirne vrednosti (število zapisov, minimum, maksimum, aritmetična sredina …)«', c: [1], h: 'Ali opiše, kaj učenec pokaže?', e: 'Standard.' }
+      ],
+      done: 'Cilj usmerja pouk. Standard pove, kakšen dokaz pričakujemo – to ocenimo.' },
+    { t: 'sort', bl: 2, tag: 'Kriterij ali merilo?', q: 'Kaj je kriterij (KAJ presojamo) in kaj merilo (KAKO DOBRO)?',
+      cats: ['kriterij – KAJ', 'merilo – KAKO DOBRO'],
+      items: [
+        { t: 'K1  Program reši problem.', c: [0], h: 'Vidik ali raven?', e: 'Kriterij.' },
+        { t: 'K2  Zanka in pogoj sta smiselna.', c: [0], h: 'Vidik ali raven?', e: 'Kriterij.' },
+        { t: 'K3  Namen zna razložiti.', c: [0], h: 'Vidik ali raven?', e: 'Kriterij.' },
+        { t: 'Za oceno 5: program reši vse tri primere, zanka se konča, ko ni več potrebna, namen razloži in utemelji izbiro.', c: [1], h: 'Ali opisuje, kako dobro mora biti?', e: 'Merilo (opisnik za oceno).' },
+        { t: 'Za oceno 2: zanko ali pogoj uporabi v preprostem primeru po zgledu, program deluje le delno.', c: [1], h: 'Opis ravni?', e: 'Merilo (opisnik).' }
+      ],
+      done: 'Standard → kriteriji (KAJ) → opisniki oziroma merila (KAKO DOBRO) → ocena.' },
+    { t: 'choice', bl: 4, tag: 'Skok 1', q: 'Nikov program naj bi uporabniku dal tri poskuse za geslo. Ob pravem geslu reče »Dobrodošel!«, po treh napačnih »Dostop zavrnjen.«. Kaj je z njim narobe?',
+      code: 'ko kliknemo zastavico\nponovi 3-krat\n   vprašaj »Geslo?« in počakaj\n   če odgovor = mačka, potem\n      reci »Dobrodošel!«\n   sicer\n      reci »Napačno geslo.«',
+      opts: [
+        { t: 'Po trikrat napačnem geslu nikoli ne reče »Dostop zavrnjen.«, po pravem geslu pa še naprej sprašuje.', ok: 1, f: 'Drži. Zanka se ne konča, ko ni več potrebna, in tretji primer ne uspe. Program reši le del primerov.' },
+        { t: 'Nič, saj vsebuje zanko in pogoj.', f: 'Še ne. Preizkusite vse tri primere: pravo geslo v 1. poskusu, v 3. poskusu in trikrat napačno.' },
+        { t: 'Le to, da je geslo »mačka« prešibko.', f: 'Še ne. Moč gesla ni del standarda, ki ga ocenjujemo (veljavnost).' }
+      ] },
+    { t: 'judge', bl: 5, tag: 'Skok 3', q: 'Ocenite Evin program po opisnikih.',
+      code: 'ko kliknemo zastavico\nvprašaj »Geslo?« in počakaj\nče odgovor = mačka, potem\n   reci »Dobrodošel!«\nsicer\n   vprašaj »Geslo?« in počakaj\n   če odgovor = mačka, potem\n      reci »Dobrodošel!«\n   sicer\n      vprašaj »Geslo?« in počakaj\n      če odgovor = mačka, potem\n         reci »Dobrodošel!«\n      sicer\n         reci »Dostop zavrnjen.«',
+      tests: ['pravo geslo v 1. poskusu → »Dobrodošel!« ✓', 'pravo geslo v 3. poskusu → »Dobrodošel!« ✓', 'trikrat napačno geslo → »Dostop zavrnjen.« ✓'],
+      desc: [
+        { g: 5, t: 'Program reši vse tri primere. Zanka se konča, ko ni več potrebna. Namen zanke in pogoja razloži in utemelji svojo izbiro.' },
+        { g: 4, t: 'Program reši vse tri primere. Zanko in pogoj uporabi pravilno, a z odvečnimi koraki. Namen razloži.' },
+        { g: 3, t: 'Program reši le del primerov ALI problem reši brez zanke, kjer bi bila smiselna. Namen razloži delno.' },
+        { g: 2, t: 'Zanko ali pogoj uporabi v preprostem primeru po zgledu. Program deluje le delno.' },
+        { g: 1, t: 'Tudi ob pomoči ne sestavi programa, ki bi smiselno uporabil zanko ali pogoj.' }
+      ],
+      ok: 3,
+      f: { 5: 'Še ne. Program deluje, a v njem ni zanke – opisnik za 5 zahteva zanko, ki se konča, ko ni več potrebna.',
+           4: 'Še ne. Opisnik za 4 zahteva pravilno rabo zanke; Eva je ponavljanje zapisala z gnezdenimi pogoji.',
+           3: 'Drži, po opisnikih je to 3: »problem reši brez zanke, kjer bi bila smiselna«. O izdelku se še pogovorimo – razlaga namena je tudi dokaz.',
+           2: 'Še ne. Program deluje v vseh treh primerih, ne le delno.',
+           1: 'Še ne. Eva je program sestavila sama in ta deluje.' } },
+    { t: 'sort', bl: 2, tag: 'Kakovost ocenjevanja', q: 'Na katero značilnost kakovostnega ocenjevanja se nanaša primer?', cats: ['veljavnost', 'zanesljivost', 'pravičnost'],
+      items: [
+        { t: 'Učiteljica pri programu oceni zanko in pogoj, ne barv, hitrosti ali truda.', c: [0], h: 'Ali ocenjujemo, kar določa standard?', e: 'Veljavnost.' },
+        { t: 'Ocenimo lahko le tisto, za kar ima naloga dokaz.', c: [0], h: 'Kaj naloga izzove?', e: 'Veljavnost: naloga mora izzvati dokaz.' },
+        { t: 'Dve učiteljici isti program neodvisno ocenita enako, ker uporabljata iste opisnike in sidrne zglede.', c: [1], h: 'Bi drug ocenjevalec dal enako oceno?', e: 'Zanesljivost.' },
+        { t: 'Ocenjevalci primerjajo ocene in utemeljitve na istih izdelkih.', c: [1], h: 'Kalibracija (Sadler, 2013).', e: 'Zanesljivost: kalibracija.' },
+        { t: 'Učenci kriterije poznajo vnaprej, učenec s posebnimi potrebami ima prilagoditve.', c: [2], h: 'Ima vsak enake možnosti?', e: 'Pravičnost (Pravilnik, 3. in 8. člen).' },
+        { t: 'Učitelj ocenjuje brez imen, nalogo za nalogo pri vseh učencih.', c: [2, 1], h: 'Kaj s tem zmanjšamo?', e: 'Brez pristranskosti – pravičnost, hkrati tudi večja zanesljivost (Malouff in Thorsteinsson, 2016).' }
+      ],
+      done: 'Veljavno, zanesljivo, pravično (Brookhart idr., 2016).' },
+    { t: 'agree', tag: 'Premica stališč', q: 'Postavite se na premico: za vsako trditev izberite svoje stališče. Nato preberite, kaj pravijo predpisi in raziskave.',
+      items: [
+        { t: 'Za zamujeno oddajo izdelka se ocena zniža za 10 %.', a: 'Ocenjevanje ne more biti kaznovalni ukrep. Zamudo obravnavamo vzgojno; ocena izraža znanje (MVI, 2026).' },
+        { t: 'Trud in napredek morata vplivati na oceno.', a: 'Ločimo dosežek, proces (trud, odnos) in napredek ter o njih poročamo ločeno. Ocena znanja izraža dosežek (Guskey in Bailey, 2010).' },
+        { t: 'Pri skupinskem projektu dobijo vsi člani enako oceno.', a: 'Ocena izraža, v kolikšni meri posamezni učenec dosega standarde. Vsak pokaže svoj delež in razumevanje (Pravilnik, 2. člen).' },
+        { t: 'Če učenec standard doseže šele na koncu, prejšnje nizke ocene ne bi smele šteti.', a: 'Zaključna ocena ni le aritmetična sredina. Učitelj presodi, katere ocene najbolje kažejo doseženo znanje (Pravilnik, 16. člen).' }
+      ] },
+    { t: 'choice', bl: 5, tag: 'Timov program', q: 'Timov program je brezhiben. Na vprašanje »Kaj naredi spremenljivka poskusi?« odgovori: »Ne vem. Tako je bilo, ko je delovalo.« Kaj je skladno s P12?',
+      opts: [
+        { t: 'Ocenimo znanje, ne le izdelek: ob izdelku postavimo vprašanja in ocena temelji na tem, kar Tim pokaže.', ok: 1, f: 'Drži. Ob izdelku lahko učitelj postavi vprašanja (MVI, 2025); dokaz o razumevanju je tudi napoved izpisa, sprememba programa ali razlaga vrstice.' },
+        { t: 'Dobi 5, ker program deluje v vseh primerih.', f: 'Še ne. Kriterij K3 (namen zna razložiti) ni pokazan; izdelek sam ni dovolj dokaz znanja.' },
+        { t: 'Dobi 1, ker je program verjetno prepisal.', f: 'Še ne. Sum ni dokaz. Najprej pogovor ob izdelku; za oceno je vedno odgovoren učitelj.' }
+      ] },
+    { t: 'story', img: ['4-02b', '5-10c'], nar: 'Ocena pride na koncu. Zato 1. faza pripravi učence na 2. fazo po istih kriterijih.' }
+  ],
+  oral: [
+    { q: 'Zakaj so standardi znanja izhodišče ocenjevanja? Kako se standard razlikuje od cilja?',
+      p: ['Ocenjevanje je ugotavljanje in vrednotenje, v kolikšni meri učenec dosega standarde znanja (Pravilnik, 2025, 2. člen).',
+          'Cilj pove, kam gremo, in usmerja pouk; standard pove, kakšen dokaz pričakujemo – to ocenimo.',
+          'Kar ni v standardu znanja, ne sodi v oceno znanja.'] },
+    { q: 'Kako iz standarda nastane ocena? Ločite kriterij in merilo.',
+      p: ['Standard → kriteriji (KAJ presojamo, npr. K1–K3) → opisniki oziroma merila (KAKO DOBRO za posamezno oceno) → ocena 1–5.',
+          'Pri izdelku celostno presodimo po opisnikih, ne seštevamo točk.',
+          'Kar lahko preizkusimo (preizkusni primeri), preizkusimo; kar moramo presoditi, presodimo po opisnikih.'] },
+    { q: 'Kaj pomenijo veljavnost, zanesljivost in pravičnost? Kako povečate zanesljivost?',
+      p: ['Veljavnost: ocenjujemo, kar določa standard; naloga mora izzvati dokaz.',
+          'Zanesljivost: drug ocenjevalec bi dal enako oceno; pomagajo opisniki, sidrni zgledi in pogovor – kalibracija (Sadler, 2013; Jonsson in Svingby, 2007).',
+          'Pravičnost: kriteriji vnaprej znani, prilagoditve, brez pristranskosti (ocenjevanje brez imen, nalogo za nalogo).'] },
+    { q: 'Kaj sodi v oceno znanja in kaj ne? Navedite primer.',
+      p: ['Sodi: dosežek glede na standard – tudi razlaga, ki jo učenec pokaže ob izdelku.',
+          'Ne sodi: zamuda (ocena ni kazen), trud in odnos (o njih poročamo ločeno); pri skupinskem delu vsak pokaže svoj delež.',
+          'Zaključna ocena ni le aritmetična sredina (Pravilnik, 16. člen).'] }
+  ],
+  myth: '»Kar je učenec oddal, to ocenimo.« Ocenjujemo znanje: izdelek, narejen doma, ne more prinesti ocene, ob izdelku pa lahko postavimo vprašanja (MVI, 2025).',
+  ref: 'P12, prosojnice 2–29'
+}
+];
+
+const AV = { maja1: 'av-maja1', maja2: 'av-maja2', maja3: 'av-maja3', maja4: 'av-maja4', maja5: 'av-maja5', naja: 'av-naja', luka2: 'av-luka2', zala: 'av-zala' };
+const NAMES = { maja: 'Maja, mentorica', naja: 'Naja, kritična prijateljica', luka2: 'Luka, praktikant', zala: 'Zala' };
+
+/* Mojstrski izzivi: novi primeri na višjih ravneh (analizirati, vrednotiti, ustvariti). */
+const ROLES = {
+  4: { r: 'Detektiv', t: 'analizirati', d: 'razčleni nov primer in poišče, kar ne drži' },
+  5: { r: 'Sodnik', t: 'vrednotiti', d: 'presodi rešitve in odločitev utemelji' },
+  6: { r: 'Arhitekt', t: 'ustvariti', d: 'sam oblikuje nalogo, rubriko ali povratno informacijo' }
+};
+const BLOOM = ['zapomniti', 'razumeti', 'uporabiti', 'analizirati', 'vrednotiti', 'ustvariti'];
+
+const PLUS = {
+1: [
+  { t: 'hot', bl: 4, tag: 'Detektiv · analizirati', q: 'Praktikantka Eva je za sklop Kodiranje podatkov (9. r.) zapisala načrt vrednotenja. Kliknite stavke, ki so v nasprotju z dvema fazama vrednotenja.',
+    segs: [
+      { t: 'Na začetku sklopa učenci rešijo kratek kviz o dvojiškem zapisu.' },
+      { t: 'Kviz ocenim, da bodo učenci resno sodelovali.', bad: 1, e: 'Kviz pred učenjem je preverjanje: ocena bi merila, česa se učenci še niso mogli naučiti.' },
+      { t: 'Po vsaki uri učenci oddajo izhodno kartico.' },
+      { t: 'Točke z izhodnih kartic na koncu seštejem in jih upoštevam pri oceni.', bad: 1, e: 'Rezultati preverjanja na skrivaj postanejo ocena – napaka postane kazen.' },
+      { t: 'Na podlagi kartic naslednjo uro ponovim, kar je večini spodletelo.' },
+      { t: 'Kriterije ocenjevanja učenci dobijo na dan pisnega preizkusa.', bad: 1, e: 'Kriteriji morajo biti znani vnaprej, že med učenjem (načelo javnosti).' },
+      { t: 'Pisni preizkus napišemo, ko so učenci imeli dovolj vaj in povratnih informacij.' }
+    ],
+    done: 'Preverjanje ostane brez ocene, ocenjevanje pride, ko je učenec pripravljen, po vnaprej znanih kriterijih.' },
+  { t: 'multi', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Dve izhodni kartici za cilj (7. r., Omrežja in zasebnost): pojasnjuje deljenje daljših sporočil na pakete. Katera da učitelju boljši dokaz za naslednji korak? Izberite vse trditve, ki držijo.',
+    cases: [
+      { h: 'Kartica A', t: '»Kako dobro si danes razumel pakete? Obkroži od 1 do 5 zvezdic.«' },
+      { h: 'Kartica B', t: '»Sporočilo ŽIVJO SVET razdeli na pakete po štiri znake in jih oštevilči. Kaj se zgodi, če se en paket izgubi?«' }
+    ],
+    opts: [
+      { t: 'Boljša je kartica B.', ok: 1 },
+      { t: 'B izzove dokaz, ki ga učitelj vidi: učenec pokaže, kako razdeli sporočilo.', ok: 1 },
+      { t: 'Iz odgovorov na B učitelj ve, kaj naslednjo uro ponoviti.', ok: 1 },
+      { t: 'Boljša je kartica A, ker jo učenci hitreje izpolnijo.', f: 'Hitrost ni merilo: A pove le, kako se učenec počuti, ne pa, kaj zna pokazati.' },
+      { t: 'B je boljša, ker jo lahko učitelj oceni.', f: 'Izhodna kartica je preverjanje: njen namen je naslednji korak, ne ocena.' }
+    ],
+    done: 'Dober dokaz je opazen in pokaže, kje je učenec. Samoocena občutka je lahko dodatek, ne pa nadomestilo za dokaz.' },
+  { t: 'write', bl: 6, tag: 'Arhitekt · ustvariti', q: 'Pisni preizkus iz Kodiranja podatkov (9. r.) želite enkrat uporabiti formativno, šele nato za oceno. Zapišite, kako bi ga izvedli in kaj bi naredili z rezultati.',
+    crit: ['rezultat ne gre v redovalnico,',
+           'učenec dobi povratno informacijo o nalogi z naslednjim korakom,',
+           'rezultate uporabim za prilagoditev pouka,',
+           'učenec dobi novo priložnost, preden ga ocenim.'],
+    no: '»Preizkus napišejo dvakrat, šteje boljša ocena.«',
+    model: ['Preizkus izvedem teden pred ocenjevanjem kot vajo, brez ocene.',
+            'Ob vsaki nalogi zapišem komentar po kriterijih: kaj je pravilno, kaj popraviti in kako.',
+            'Pogledam, katera naloga je večini spodletela (npr. pretvorba iz dvojiškega zapisa), in jo naslednjo uro obravnavam drugače.',
+            'Učenci popravijo napake, si zapišejo naslednji korak in čez teden pišejo ocenjevanje po istih kriterijih.'],
+    note: 'Formativna raba: rezultat usmeri naslednji korak učenca in učitelja, ocena pride pozneje (Wiliam, 2011).' }
+],
+2: [
+  { t: 'grid', bl: 4, tag: 'Detektiv · analizirati', q: 'Cilj (9. r., Podatki in analiza): obdeluje podatke in jih prikazuje na različne načine. Postavite šest nalog v preglednico specifikacij, vsako v stolpec njene ravni. Nobene od nalog učenci pri vajah še niso reševali.',
+    cards: [
+      { t: 'V preglednici izračunaj povprečno temperaturo tedna.', c: 2, h: 'Učenec izvede znan postopek.' },
+      { t: 'Presodi, ali je tortni diagram primeren za prikaz temperatur skozi teden, in utemelji.', c: 4, h: 'Presoja z utemeljitvijo.' },
+      { t: 'Naštej tri vrste grafov.', c: 0, h: 'Priklic.' },
+      { t: 'Zberi podatke o tem, kako sošolci pridejo v šolo, in pripravi prikaz, ki odgovori na izbrano vprašanje.', c: 5, h: 'Učenec sam načrtuje celoten izdelek.' },
+      { t: 'Z lastnimi besedami pojasni, kaj prikazuje stolpčni graf temperatur.', c: 1, h: 'Razlaga s svojimi besedami.' },
+      { t: 'Primerjaj dva grafa istih podatkov in ugotovi, zakaj dajeta različen vtis.', c: 3, h: 'Razčlenitev in primerjava.' }
+    ],
+    done: 'En cilj, šest ravni. Tako je videti cilj, preverjen na več ravneh.' },
+  { t: 'sort', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Praktikant je naloge razvrstil po glagolih. Presodite, ali ima prav.', cats: ['ima prav', 'nima prav'],
+    items: [
+      { t: '»Analiziraj, kaj naredi ta program.« Pri vaji so enak program že razčlenili korak za korakom. Praktikant: analizirati.', c: [1], h: 'Kaj je za učenca novo?', e: 'Nima prav: program so že razčlenili, zato ga le prikličejo.' },
+      { t: '»Izdelaj kviz v Scratchu.« Učenci sledijo učiteljevim navodilom korak za korakom. Praktikant: ustvariti.', c: [1], h: 'Ali učenec sam načrtuje izdelek?', e: 'Nima prav: sledijo postopku, kar je uporabiti.' },
+      { t: '»Katero od dveh rešitev bi izbral za šolsko spletno stran? Utemelji z merili.« Praktikant: vrednotiti.', c: [0], h: 'Ali učenec presoja po merilih?', e: 'Ima prav: presoja z utemeljitvijo.' },
+      { t: '»Naštej dele računalnika.« Praktikant: zapomniti.', c: [0], h: 'Priklic?', e: 'Ima prav: priklic.' }
+    ],
+    done: 'Glagol v navodilu ni dovolj: odloča, kaj učenec pri nalogi zares počne in kaj je zanj novo.' },
+  { t: 'write', bl: 6, tag: 'Arhitekt · ustvariti', q: 'Za cilj (7. r., Omrežja in zasebnost): pojasnjuje deljenje daljših sporočil na pakete zapišite eno nalogo na ravni vrednotiti in eno na ravni ustvariti. Pri vsaki povejte, kaj je za učenca novo.',
+    crit: ['naloga za vrednotenje zahteva presojo po merilih in utemeljitev,',
+           'naloga za ustvarjanje zahteva, da učenec sam načrtuje in izdela nekaj novega,',
+           'obe nalogi ostaneta pri istem cilju,',
+           'pri vsaki je jasno, kaj je za učenca novo.'],
+    no: '»Oceni pakete.« ali »Ustvari nekaj o paketih.«',
+    model: ['Vrednotiti: »Ana pravi, da je bolje pošiljati velike pakete, Bor, da majhne. Presodi, kdo ima prav, kadar se paketi pogosto izgubljajo, in utemelji.« Novo: presoja dveh rešitev v okoliščini, ki je pri pouku niso obravnavali.',
+            'Ustvariti: »Načrtuj igro vlog, v kateri sošolci kot usmerjevalniki prenesejo sporočilo po paketih, in zapiši pravila za izgubljen paket.« Novo: sam načrtuje celoten postopek in pravila.'],
+    note: 'Raven ni v glagolu, ampak v tem, kaj je za učenca novo.' }
+],
+3: [
+  { t: 'hot', bl: 4, tag: 'Detektiv · analizirati', q: 'Rubrika za prikaz podatkov (9. r.). Kliknite vse celice, ki kršijo pravila dobre rubrike.',
+    cols: ['1 · začenjam', '2 · na poti', '3 · zmorem'],
+    rows: [
+      { k: 'Izbira grafa', cells: [{ t: 'S pomočjo zgleda izberem vrsto grafa.' }, { t: 'Graf izberem sam/-a, a izbire še ne utemeljim.' }, { t: 'Izberem graf, ki najbolje pokaže, kar želim povedati, in izbiro utemeljim.' }] },
+      { k: 'Število grafov', cells: [{ t: 'Naredim 1 graf.', bad: 1 }, { t: 'Naredim 2 grafa.', bad: 1 }, { t: 'Naredim vsaj 3 grafe.', bad: 1 }], e: 'Število grafov: štetje namesto kakovosti (pravilo 2).' },
+      { k: 'Videz', cells: [{ t: 'Graf je grd.', bad: 1 }, { t: 'Graf je kar lep.', bad: 1 }, { t: 'Graf je čudovit.', bad: 1 }], e: 'Videz: sodbe, kriterij ni iz cilja (pravili 1 in 4).' },
+      { k: 'Branje grafa', cells: [{ t: 'Učenec ne razume grafa.', bad: 1 }, { t: 'Iz grafa preberem najvišjo vrednost, a je ne primerjam z drugimi.' }, { t: 'Iz grafa preberem in primerjam vrednosti ter povem, kaj iz tega sklepam.' }], e: '»Učenec ne razume«: ni opazno in je jezik učitelja (pravili 3 in 5).' }
+    ],
+    done: 'Vrstici »Izbira grafa« in »Branje grafa« (razen prve celice) sta opazni in stopnjevani.' },
+  { t: 'multi', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Dva praktikanta sta za cilj (8. r., Vpliv RIN: navaja pozitivne in negativne vplive digitalnih tehnologij na posameznika, družbo in okolje) zapisala kriterije uspešnosti. Izberite vse trditve, ki držijo.',
+    cases: [
+      { h: 'Nabor A', t: 'Plakat je lep. Uporabim vsaj pet slik. Delam pridno.' },
+      { h: 'Nabor B', t: 'Za izbrano napravo navedem en pozitiven in en negativen vpliv na posameznika, družbo in okolje. Vsak vpliv ponazorim s primerom. Predlagam, kako bi zmanjšal/-a en negativen vpliv.' }
+    ],
+    opts: [
+      { t: 'Boljši je nabor B.', ok: 1 },
+      { t: 'B izhaja iz cilja, A opisuje obliko in vedenje.', ok: 1 },
+      { t: 'B je opazen: učenec ve, kaj mora pokazati.', ok: 1 },
+      { t: 'A je boljši, ker je krajši in zato bolj razumljiv.', f: 'Kratkost ne pomaga, če kriterij ne pove, kako je videti uspeh pri cilju.' },
+      { t: '»Delam pridno« je dober kriterij, ker spodbuja trud.', f: 'Trud ni kriterij uspešnosti za cilj; spremljamo ga ločeno.' }
+    ],
+    done: 'Kriteriji uspešnosti izhajajo iz cilja, so opazni in v jeziku učenca.' },
+  { t: 'write', bl: 6, lint: 1, tag: 'Arhitekt · ustvariti', q: 'Sedmošolca sta temperature tedna prikazala: Ana s tortnim diagramom brez naslova, Bor s črtnim grafom z naslovom in enotami, ob katerem je zapisal, kateri dan je bil najtoplejši. Iz tega kontrasta zapišite tri kriterije uspešnosti v jeziku učenca.',
+    crit: ['kriteriji izhajajo iz cilja (izbira in prikaz podatkov), ne iz okusa,',
+           'so v prvi osebi z dejavnim glagolom,',
+           'opisujejo kakovost, ne količine,',
+           'učenec jih lahko sam preveri.'],
+    no: '»Graf je lep in pregleden.«',
+    model: ['Izberem graf, ki pokaže spreminjanje skozi čas.',
+            'Graf opremim z naslovom, oznakami osi in enotami.',
+            'Iz grafa preberem, kaj se je dogajalo, in to zapišem v enem stavku.'],
+    note: 'Kontrastna primera pomagata učencem, da sami opazijo, kaj loči dober izdelek (Holcar Brunauer idr., 2016).' }
+],
+4: [
+  { t: 'sort', bl: 4, tag: 'Detektiv · analizirati', q: 'Pogovor ob delu (9. r., dvojiški zapis). Na katero vprašanje učenca odgovori vsaka učiteljičina izjava?', cats: ['Kam grem?', 'Kje sem zdaj?', 'Kako naprej?'],
+    items: [
+      { t: '»Danes se učiš zapisati število v dvojiškem sistemu.«', c: [0], h: 'Namen učenja.', e: 'Kam grem? – namen učenja.' },
+      { t: '»Uspešen si, ko zapis sam preveriš s pretvorbo nazaj.«', c: [0], h: 'Kako je videti uspeh?', e: 'Kam grem? – kriterij uspešnosti.' },
+      { t: '»Pokaži, kako si zapisal 13.«', c: [1], h: 'Učiteljica zbira dokaz.', e: 'Kje sem zdaj? – dokaz.' },
+      { t: '»Pri 13 si zamenjal zadnja dva bita.«', c: [1], h: 'Kaj pove o trenutnem stanju?', e: 'Kje sem zdaj? – povratna informacija o nalogi.' },
+      { t: '»Preveri zapis s pretvorbo nazaj, nato poskusi še število 200.«', c: [2], h: 'Kaj naj učenec naredi?', e: 'Kako naprej? – naslednji korak.' }
+    ],
+    done: 'V dobrem pogovoru ob delu učenec dobi odgovore na vsa tri vprašanja.' },
+  { t: 'order', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Štirje učenci so si zapisali naslednji korak pri zankah. Uredite jih od najbolj do najmanj uporabnega.',
+    items: [
+      { id: 'C', t: 'C  Bolj se potrudim pri zankah.' },
+      { id: 'A', t: 'A  Uporabim zanko »ponavljaj, dokler« in razložim, kdaj se ustavi.' },
+      { id: 'D', t: 'D  Dobim boljšo oceno.' },
+      { id: 'B', t: 'B  Rešim še dve nalogi z zankami iz zbirke.' }
+    ],
+    sol: ['A', 'B', 'C', 'D'], lv: ['konkreten in preverljiv', 'konkreten', 'premalo določen', 'ni naslednji korak'],
+    hint: 'Kateri korak pove, kaj točno narediti in kako to preveriti?',
+    done: 'Dober naslednji korak je konkreten, izvedljiv in ga učenec lahko sam preveri.' },
+  { t: 'rubric', bl: 6, tag: 'Arhitekt · ustvariti', q: 'Nova tema iz drugega sklopa: zapišite vrstico rubrike – kriterij, tri ravni v prvi osebi z dejavnim glagolom in naslednji korak.',
+    themes: [
+      { id: 'G', t: 'graf (9. r., Podatki in analiza)',
+        model: { k: 'izberem in pripravim graf', l: ['S pomočjo zgleda izberem vrsto grafa za svoje podatke.', 'Sam/-a izberem graf, a izbire še ne utemeljim.', 'Sam/-a izberem graf, ki najbolje pokaže, kar želim povedati, in s sošolcem preverim, ali ga pravilno prebere.'], n: 'Graf opremim z naslovom in enotami ter izbiro utemeljim v enem stavku.' } },
+      { id: 'P', t: 'paketi (7. r., Omrežja in zasebnost)',
+        model: { k: 'pokažem, kako se sporočilo razdeli na pakete', l: ['S pomočjo slike pokažem, kako se sporočilo razdeli na pakete.', 'Sam/-a razdelim sporočilo na pakete, a pozabim na vrstni red.', 'Sam/-a razdelim sporočilo na oštevilčene pakete in preverim, da ga lahko sestavim nazaj.'], n: 'Razložim, kaj se zgodi, če en paket izgubimo.' } },
+      { id: 'V', t: 'vplivi (8. r., Vpliv RIN)',
+        model: { k: 'navedem vplive digitalne naprave', l: ['S pomočjo seznama navedem en vpliv telefona.', 'Sam/-a navedem dober in slab vpliv telefona, a le na posameznika.', 'Sam/-a za telefon navedem dober in slab vpliv na posameznika, družbo in okolje ter preverim, da sem vsakega ponazoril/-a s primerom.'], n: 'Predlagam, kako bi zmanjšal/-a en slab vpliv.' } }
+    ] }
+],
+5: [
+  { t: 'hot', bl: 4, tag: 'Detektiv · analizirati', q: 'Učiteljica je Tinetu (9. r.) napisala komentar h grafu temperatur. Kliknite dele, ki Tinetu ne pomagajo naprej.',
+    segs: [
+      { t: 'Bravo, ti si naš mali genij!', bad: 1, e: 'Pohvala osebe ne pove nič o nalogi.' },
+      { t: 'Graf ima naslov in enote.' },
+      { t: 'Tortni diagram ne pokaže spreminjanja skozi teden – izberi črtni graf.' },
+      { t: '4/5.', bad: 1, e: 'Ocena brez informacije, kaj izboljšati.' },
+      { t: 'Preden oddaš, preveri, ali sošolec iz grafa razbere najtoplejši dan.' },
+      { t: 'Le tako naprej!', bad: 1, e: 'Splošna spodbuda brez napotka.' }
+    ],
+    done: 'Ostali deli so o nalogi, o postopku in o samouravnavanju – ti pomagajo naprej.' },
+  { t: 'order', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Zalina lučka utripa, ker je prag preblizu sobni svetlobi. Uredite povratne informacije od najbolj do najmanj uporabne.',
+    items: [
+      { id: 'B', t: 'B  Lučka utripa – poišči vzrok v pogoju.' },
+      { id: 'C', t: 'C  Dobro, 8/10. Super si!' },
+      { id: 'A', t: 'A  Prag je preblizu sobni svetlobi. Izmeri odčitke v temi in pri luči, izberi prag vmes in lučko preizkusi.' }
+    ],
+    sol: ['A', 'B', 'C'], lv: ['o nalogi in postopku', 'o nalogi, brez napotka', 'ocena in pohvala'],
+    hint: 'Katera pove, kaj je narobe in kako to popraviti?',
+    done: 'Največ pomaga povratna informacija o nalogi in postopku (Hattie in Timperley, 2007).' },
+  { t: 'compose', bl: 6, tag: 'Arhitekt · ustvariti', q: 'Tine je temperature tedna prikazal s tortnim diagramom brez naslova. Sestavite mu povratno informacijo iz treh delov.',
+    slots: [
+      { h: 'Kaj je dobro', opts: [
+        { t: 'Podatke si pravilno vnesel v preglednico.', ok: 1 },
+        { t: 'Ti si res priden učenec.', f: 'Pohvala osebe ne pove nič o nalogi.' },
+        { t: 'Lepo si se potrudil.', f: 'Trud ni informacija o tem, kaj je v izdelku dobro.' } ] },
+      { h: 'Kaj izboljšati', opts: [
+        { t: 'Graf ni dober.', f: 'Ne pove, kaj točno ni dobro.' },
+        { t: 'Tortni diagram ne pokaže, kako se temperatura spreminja skozi teden, graf pa nima naslova.', ok: 1 },
+        { t: 'Dobiš 3.', f: 'Ocena ne pove, kaj izboljšati.' } ] },
+      { h: 'Kako naprej', opts: [
+        { t: 'Poglej, kako je naredila Zala.', f: 'Primerjava z drugimi ne pove, kaj je cilj.' },
+        { t: 'Naslednjič se bolj potrudi.', f: 'Ne pove, kaj narediti.' },
+        { t: 'Nariši črtni graf z naslovom in enotami ter preveri, ali sošolec iz njega razbere najtoplejši dan.', ok: 1 } ] }
+    ],
+    done: 'Kaj je dobro, kaj izboljšati in kako – povratna informacija o nalogi in postopku.' }
+],
+6: [
+  { t: 'sort', bl: 4, tag: 'Detektiv · analizirati', q: 'Ana je pri pouku sestavila program z zanko »ponavljaj, dokler« in pogojem; deluje v vseh treh primerih. Med delom je napako v pogoju sama našla in popravila, učiteljica je to videla. Algoritma z besedami ni zapisala. Za katere standarde je to dokaz?',
+    cats: ['da', 'delno', 'ne'],
+    items: [
+      { t: 'A  V naravnem jeziku strukturirano zapiše rešitev problema z zaporedjem korakov.', c: [2], h: 'Je Ana kaj zapisala z besedami?', e: 'A – ne: zapisa z besedami ni, potrebna je druga naloga.' },
+      { t: 'B  Z uporabo zaporedja ukazov, ponavljanja in pogojev sestavi algoritem za rešitev problema.', c: [1], h: 'Kje je algoritem?', e: 'B – delno: algoritem je skrit v programu.' },
+      { t: 'C  Sestavi program, v katerem smiselno uporabi zanke in pogojne stavke.', c: [0], h: 'Kaj je Ana sestavila?', e: 'C – da: glavni dokaz.' },
+      { t: 'D  Prepozna in odpravi napake v programu.', c: [0], h: 'Kaj je učiteljica videla?', e: 'D – da: napako je sama našla in popravila pri pouku.' }
+    ],
+    done: 'Veljavnost: ocenimo lahko le tisto, za kar ima naloga dokaz.' },
+  { t: 'judge', bl: 5, tag: 'Sodnik · vrednotiti', q: 'Ocenite Tilnov program po opisnikih.',
+    code: 'ko kliknemo zastavico\nnastavi poskusi na 0\nponavljaj, dokler ni (odgovor = mačka ali poskusi = 3)\n   vprašaj »Geslo?« in počakaj\n   spremeni poskusi za 1\nče odgovor = mačka, potem\n   reci »Dobrodošel!«\nče ne (odgovor = mačka), potem\n   reci »Dostop zavrnjen.«',
+    tests: ['pravo geslo v 1. poskusu → »Dobrodošel!« ✓', 'pravo geslo v 3. poskusu → »Dobrodošel!« ✓', 'trikrat napačno geslo → »Dostop zavrnjen.« ✓'],
+    extra: 'Pogovor ob izdelku: Tilen razloži, da se zanka konča, ko vpiše pravo geslo ali po treh poskusih. Zakaj je uporabil dva ločena pogoja namesto »če … sicer«, ne zna utemeljiti.',
+    desc: [
+      { g: 5, t: 'Program reši vse tri primere. Zanka se konča, ko ni več potrebna. Namen zanke in pogoja razloži in utemelji svojo izbiro.' },
+      { g: 4, t: 'Program reši vse tri primere. Zanko in pogoj uporabi pravilno, a z odvečnimi koraki. Namen razloži.' },
+      { g: 3, t: 'Program reši le del primerov ALI problem reši brez zanke, kjer bi bila smiselna. Namen razloži delno.' },
+      { g: 2, t: 'Zanko ali pogoj uporabi v preprostem primeru po zgledu. Program deluje le delno.' },
+      { g: 1, t: 'Tudi ob pomoči ne sestavi programa, ki bi smiselno uporabil zanko ali pogoj.' }
+    ],
+    ok: 4,
+    f: { 5: 'Še ne. Zanka se res konča, ko ni več potrebna, a drugi pogoj je odveč in Tilen izbire ne utemelji.',
+         4: 'Drži: vsi trije primeri delujejo, zanka in pogoj sta pravilna, drugi pogoj je odvečen korak; namen razloži, izbire ne utemelji.',
+         3: 'Še ne. Program reši vse primere in smiselno uporabi zanko.',
+         2: 'Še ne. Program deluje v vseh treh primerih.',
+         1: 'Še ne. Tilen je program sestavil sam in ta deluje.' } },
+  { t: 'write', bl: 6, tag: 'Arhitekt · ustvariti', q: 'Standard (predlog UN IDT, 7. r., Podatki in analiza): »izračuna osnovne zbirne vrednosti (število zapisov, minimum, maksimum, aritmetična sredina …)«. Zapišite kriterije (KAJ presojamo) ter opisnika za oceni 5 in 3.',
+    crit: ['kriteriji izhajajo iz standarda,',
+           'opisnika opisujeta, kaj učenec pokaže,',
+           'ravni se razlikujeta po kakovosti, ne po trudu, zamudi ali vedenju,',
+           'drug učitelj bi po opisnikih ocenil enako.'],
+    no: '»5 – zelo dobro izračuna, 3 – srednje dobro.«',
+    model: ['Kriteriji: K1 pravilno izračuna zbirne vrednosti; K2 izbere vrednost, ki odgovori na vprašanje; K3 razloži, kaj vrednost pove o podatkih.',
+            'Opisnik za 5: pravilno izračuna vse zahtevane vrednosti, izbere tisto, ki odgovori na vprašanje, in razloži, kaj pove o podatkih.',
+            'Opisnik za 3: pravilno izračuna večino vrednosti ALI izračuna vse, a ne pove, katera odgovori na vprašanje; razlaga je delna.'],
+    note: 'Zgled je pripravljen za vajo in ni del učnega načrta. Opisniki so učencem znani vnaprej (načelo javnosti).' }
+]
+};
+CH.forEach(c => { c.plus = PLUS[c.id] || []; });
+
+const IMG = {"1-01a":{"w":1200,"h":327},"1-01b":{"w":1200,"h":849},"1-01c":{"w":788,"h":938},"1-01d":{"w":1200,"h":926},"1-02a":{"w":711,"h":1000},"1-02b":{"w":1200,"h":561},"1-02c":{"w":1200,"h":561},"1-03a":{"w":1200,"h":284},"1-03b":{"w":1200,"h":480},"1-03c":{"w":1200,"h":882},"1-03d":{"w":1200,"h":463,"bubble":[7.53,9.24,48.22,66.89]},"1-04a":{"w":722,"h":1000},"1-04b":{"w":1200,"h":379},"1-04c":{"w":1200,"h":355},"1-04d":{"w":1200,"h":355},"1-05a":{"w":1200,"h":756},"1-05b":{"w":1200,"h":723},"1-05c":{"w":989,"h":1000},"2-01a":{"w":1200,"h":334},"2-01b":{"w":1200,"h":662},"2-01c":{"w":1200,"h":675},"2-02a":{"w":861,"h":1000},"2-02b":{"w":1200,"h":633},"2-03a":{"w":1200,"h":334},"2-03c":{"w":1200,"h":675},"2-05c":{"w":860,"h":1000},"2-07d":{"w":1200,"h":423},"2-09b":{"w":1200,"h":863},"2-11a":{"w":689,"h":1000},"2-11b":{"w":1016,"h":1000,"bubble":[14.3,7.59,33.88,14.83]},"2-12a":{"w":1200,"h":580},"2-12c":{"w":1200,"h":418},"3-01a":{"w":1200,"h":341},"3-01b":{"w":1200,"h":724},"3-01c":{"w":1200,"h":572},"3-02b":{"w":1200,"h":662},"3-02c":{"w":1200,"h":612},"3-03":{"w":1200,"h":675},"3-04a":{"w":1200,"h":441},"3-05a":{"w":1200,"h":704},"3-05b":{"w":1200,"h":688},"3-05c":{"w":1200,"h":610,"bubble":[8.37,6.43,41.58,35.44]},"3-06a":{"w":1200,"h":675},"3-06b":{"w":1200,"h":662},"3-06c":{"w":880,"h":1000,"bubble":[11.16,10.12,37.76,18.39]},"3-08a":{"w":1200,"h":430},"3-08b":{"w":1200,"h":253},"3-09a":{"w":862,"h":1000},"3-09b":{"w":1200,"h":521},"3-10a":{"w":1200,"h":551},"3-10b":{"w":1200,"h":894},"3-10d":{"w":1200,"h":900},"3-11":{"w":1200,"h":675},"3-12b":{"w":1200,"h":271},"4-01a":{"w":952,"h":1000},"4-01b":{"w":1200,"h":788},"4-01c":{"w":1200,"h":690},"4-02a":{"w":898,"h":1000},"4-02b":{"w":1200,"h":689},"4-02c":{"w":1200,"h":689},"4-04a":{"w":934,"h":1000},"4-04b":{"w":1200,"h":578},"4-08a":{"w":1200,"h":324},"4-08b":{"w":1200,"h":476},"4-08c":{"w":1200,"h":476},"4-09c":{"w":1200,"h":675},"4-10a":{"w":1200,"h":551},"4-10b":{"w":1200,"h":848},"4-11b":{"w":1200,"h":378},"4-11c":{"w":1200,"h":405},"4-12a":{"w":1200,"h":338},"4-12b":{"w":1200,"h":334},"5-01a":{"w":1200,"h":345},"5-01b":{"w":1200,"h":649},"5-01c":{"w":1200,"h":788},"5-02a":{"w":870,"h":1000},"5-03a":{"w":1200,"h":720},"5-03b":{"w":969,"h":1000},"5-03c":{"w":1200,"h":675},"5-05":{"w":1200,"h":675},"5-06a":{"w":1200,"h":737},"5-06b":{"w":1200,"h":612},"5-06c":{"w":1200,"h":612},"5-06d":{"w":1200,"h":737},"5-07c":{"w":889,"h":1000,"bubble":[8.37,16.35,42.6,15.23]},"5-08a":{"w":754,"h":1000},"5-08d":{"w":1200,"h":591},"5-09":{"w":1200,"h":675,"bubble":[71.29,18.65,14.62,14.29]},"5-10a":{"w":1200,"h":624},"5-10b":{"w":1200,"h":737,"bubble":[9.13,14.57,45.15,38.74]},"5-10c":{"w":1200,"h":334},"5-11":{"w":1200,"h":675},"5-12":{"w":1200,"h":675,"bubble":[2.29,35.52,14.54,9.67]},"5-04":{"w":1200,"h":675},"av-maja1":{"w":502,"h":484},"av-maja2":{"w":502,"h":444},"av-maja3":{"w":537,"h":484},"av-maja4":{"w":502,"h":484},"av-maja5":{"w":501,"h":484},"av-naja":{"w":502,"h":484},"av-luka2":{"w":716,"h":686},"av-zala":{"w":573,"h":565},"5-12k":{"w":1200,"h":511,"bubble":[5.87,8.57,37.27,32.77]}};
+
+</script>
+<script>
+{
+const KEY = 'dira-koda-izpit-v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const blank = () => ({ v: 1, name: '', pre: {}, post: {}, ch: {}, px: {}, code: {}, jig: null, gate: {} });
+let S = blank();
+function load() {
+  try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.v === 1) return Object.assign(blank(), o); } } catch (e) {}
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+const chs = id => { if (!S.ch[id]) S.ch[id] = { i: 0, ok: {}, a: {}, lv: {}, w: {}, oral: {}, fin: false }; return S.ch[id]; };
+const chap = id => CH.find(c => c.id === +id);
+const flow = c => [{ t: 'kam' }].concat(c.steps, [{ t: 'reflect' }, { t: 'oral' }, { t: 'fin' }]);
+const pflow = c => [{ t: 'plusintro' }].concat(c.plus, [{ t: 'plusfin' }]);
+const pxs = id => { if (!S.px[id]) S.px[id] = { i: 0, ok: {}, a: {}, lv: {}, w: {}, oral: {}, fin: false }; return S.px[id]; };
+const PASSIVE = { story: 1, kam: 1, oral: 1, fin: 1, plusintro: 1, plusfin: 1 };
+const HINTS = { 1: 'Preštejte situacije, pri katerih gre rezultat v redovalnico.', 2: 'Poglejte vrstico Cilj 3 v preglednici.', 3: 'Primerjali ste primer A in primer B.', 4: 'Dvojiško 111 = 4 + 2 + 1.' };
+const LVTXT = { r: 'začenjam', y: 'na poti', g: 'zmorem' };
+
+/* ---------- slike ---------- */
+function pan(id, opt) {
+  const m = IMG[id] || { w: 16, h: 9 };
+  const o = opt || {};
+  const src = o.blank ? id + '_b' : id;
+  let ov = '';
+  if (o.blank && m.bubble) {
+    const b = m.bubble;
+    ov = `<div class="ov" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"><span class="ph">…</span></div>`;
+  }
+  return `<figure class="pan" style="--a:${(m.w / m.h).toFixed(3)}" data-id="${id}"><img src="img/${src}.webp" width="${m.w}" height="${m.h}" alt="${esc(o.alt || 'Sličica iz učnega stripa')}" loading="lazy">${ov}</figure>`;
+}
+function fit(span) {
+  const box = span && span.parentElement;
+  if (!box || !box.clientWidth) return;
+  let lo = 7, hi = 34;
+  while (lo < hi) {
+    const m = Math.ceil((lo + hi) / 2);
+    span.style.fontSize = m + 'px';
+    if (span.scrollHeight <= box.clientHeight * 0.96 && span.scrollWidth <= box.clientWidth * 0.98) lo = m; else hi = m - 1;
+  }
+  span.style.fontSize = lo + 'px';
+}
+const fitRO = new ResizeObserver(es => es.forEach(e => fit(e.target.querySelector('.ov span'))));
+function setOv(fig, html, ph) {
+  const sp = fig && fig.querySelector('.ov span');
+  if (!sp) return;
+  sp.innerHTML = html;
+  sp.classList.toggle('ph', !!ph);
+  fit(sp);
+  fitRO.observe(fig);
+}
+function speaker(who, ch) {
+  const key = who === 'maja' ? ch.av : who;
+  return `<div class="say"><img src="img/${AV[key]}.webp" alt=""><p class="b"><span class="who">${esc(NAMES[who] || '')}</span>`;
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const fbBox = (ok, t) => `<div class="fb${ok ? ' ok' : ''}" role="status"><b>${ok ? 'Drži.' : 'Še ne.'}</b> ${cap(String(t).replace(/^(Drži|Še ne)[.,]\s*/, ''))}</div>`;
+
+/* ---------- koda v glavi ---------- */
+function drawCode() {
+  $$('#code span').forEach((s, i) => { const d = S.code[i + 1]; s.textContent = d != null ? d : '?'; s.classList.toggle('on', d != null); });
+}
+
+/* ---------- koraki ---------- */
+const R = {};
+
+R.story = {
+  html: (st, cs, i, ch) => `<div class="strip">${st.img.map(x => pan(x)).join('')}</div>` +
+    (st.nar ? `<p class="nar">${esc(st.nar)}</p>` : '') +
+    (st.who ? `${speaker(st.who, ch)}${esc(st.say)}</p></div>` : '')
+};
+
+R.kam = {
+  html: (st, cs, i, ch) => `<div class="strip">${pan(ch.thumb)}</div>
+    <div class="card"><h2>Kam grem?</h2><p>${esc(ch.kam)}</p>
+    <p><b>Uspešen/-na sem, ko:</b></p><ul class="crit">${ch.crit.map(c => `<li>${esc(c.t)}</li>`).join('')}</ul>
+    <p class="muted">Strip ${esc(ch.strip)} · ${esc(ch.cls)} · ${ch.steps.length} korakov. Na koncu dneva se sami umestite, izpitna vprašanja povete na glas, nato pa vas čakajo še mojstrski izzivi na novih primerih.</p></div>`
+};
+
+function actHead(st) {
+  return `<span class="tag">${esc(st.tag || 'Izziv')}</span><h2>${esc(st.q)}</h2>${st.sub ? `<p class="sub">${esc(st.sub)}</p>` : ''}`;
+}
+
+/* choice */
+R.choice = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {};
+    return `<div class="act">${actHead(st)}${st.code ? `<pre class="code-b">${esc(st.code)}</pre>` : ''}
+      <div class="opts">${st.opts.map((o, k) => `<button class="opt${(a.tried || []).includes(k) ? (o.ok ? ' ok' : ' no') : ''}" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+      <div class="fbw" aria-live="polite">${a.last != null ? fbBox(!!st.opts[a.last].ok, esc(st.opts[a.last].f)) : ''}</div></div>`;
+  },
+  bind: (el, st, cs, i, done) => {
+    $$('.opt', el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k, a = cs.a[i] || (cs.a[i] = { tried: [] });
+      if (!a.tried.includes(k)) a.tried.push(k);
+      a.last = k;
+      b.classList.add(st.opts[k].ok ? 'ok' : 'no');
+      $('.fbw', el).innerHTML = fbBox(!!st.opts[k].ok, esc(st.opts[k].f));
+      if (st.opts[k].ok) done();
+      save();
+    });
+  }
+};
+
+/* multi */
+R.multi = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {};
+    const sel = a.sel || [];
+    let extra = '';
+    if (st.table) extra += `<div class="tblw"><table class="bp"><thead><tr>${st.table.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${st.table.rows.map(r => `<tr>${r.map((c, k) => `<td${r[0] === 'Cilj 3' && k ? ' class="e3"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (st.cases) extra += `<div class="cases">${st.cases.map(c => `<div><b>${esc(c.h)}</b>${c.img ? pan(c.img) : ''}<p style="margin:0">${esc(c.t)}</p></div>`).join('')}</div>`;
+    return `<div class="act">${actHead(st)}${extra}
+      <div class="opts">${st.opts.map((o, k) => `<button class="opt" role="checkbox" aria-checked="${!!sel[k]}" aria-pressed="${!!sel[k]}" data-k="${k}">${sel[k] ? '☑' : '☐'} ${esc(o.t)}</button>`).join('')}</div>
+      <div class="acts"><button class="btn chk1">Preveri</button></div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : ''}</div></div>`;
+  },
+  bind: (el, st, cs, i, done) => {
+    const a = cs.a[i] || (cs.a[i] = { sel: [], tries: 0 });
+    if (!a.sel) a.sel = [];
+    $$('.opt', el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; a.sel[k] = !a.sel[k];
+      b.setAttribute('aria-pressed', !!a.sel[k]); b.setAttribute('aria-checked', !!a.sel[k]);
+      b.textContent = (a.sel[k] ? '☑ ' : '☐ ') + st.opts[k].t; save();
+    });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      const wrong = st.opts.filter((o, k) => a.sel[k] && !o.ok);
+      const miss = st.opts.filter((o, k) => !a.sel[k] && o.ok).length;
+      $$('.opt', el).forEach((b, k) => { b.classList.remove('ok', 'no'); if (a.sel[k]) b.classList.add(st.opts[k].ok ? 'ok' : 'no'); });
+      let h;
+      if (!wrong.length && !miss) { a.ok = 1; h = fbBox(1, esc(st.done)); done(); }
+      else h = `<div class="fb" role="status"><b>Še ne.</b> ${wrong.map(o => esc(o.f)).join(' ')} ${miss ? ['', 'Manjka še ena pravilna trditev.', 'Manjkata še dve pravilni trditvi.', 'Manjkajo še tri pravilne trditve.'][Math.min(miss, 3)] : ''}</div>`;
+      $('.fbw', el).innerHTML = h; save();
+    };
+  }
+};
+
+/* sort + rubfix */
+function sortItems(st) {
+  if (st.rows) return st.rows.map(r => ({ html: `<p><b>${esc(r.k)}</b></p><div class="tblw"><table class="rub"><tr>${r.l.map((x, k) => `<td><span class="muted" style="color:#aeb2ba">${esc(st.cols[k])}</span><br>${esc(x)}</td>`).join('')}</tr></table></div>`, c: r.c, h: 'Preverite vrstico s šestimi pravili.', e: r.e }));
+  return st.items.map(it => ({ html: `<p>${esc(it.t)}</p>`, c: it.c, h: it.h, e: it.e }));
+}
+R.sort = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, sel = a.sel || {}, mk = a.mk || {};
+    const items = sortItems(st);
+    return `<div class="act">${actHead(st)}${st.img ? `<div class="strip">${pan(st.img)}</div>` : ''}
+      <div class="items">${items.map((it, k) => `<div class="it${mk[k] ? ' ' + mk[k] : ''}" data-k="${k}">${it.html}
+        <div class="cats" role="group">${st.cats.map((c, ci) => `<button class="cat" data-c="${ci}" aria-pressed="${sel[k] === ci}">${esc(c)}</button>`).join('')}</div>
+        <p class="h">${mk[k] === 'no' ? 'Še ne: ' + esc(it.h) : ''}</p></div>`).join('')}</div>
+      <div class="acts"><button class="btn chk1">Preveri</button>${(a.tries || 0) >= 2 && !a.ok ? '<button class="btn sec shw">Pokaži rešitev</button>' : ''}</div>
+      <div class="fbw" aria-live="polite">${a.ok ? R.sort.win(st, items) : ''}</div></div>`;
+  },
+  win: (st, items) => `<div class="fb ok" role="status"><b>Drži.</b> ${esc(st.done || '')}<ul>${items.map(it => `<li>${esc(it.e)}</li>`).join('')}</ul></div>`,
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { sel: {}, mk: {}, tries: 0 });
+    a.sel = a.sel || {}; a.mk = a.mk || {};
+    const items = sortItems(st);
+    $$('.it', el).forEach(row => {
+      const k = +row.dataset.k;
+      $$('.cat', row).forEach(b => b.onclick = () => {
+        if (a.mk[k] === 'ok') return;
+        a.sel[k] = +b.dataset.c;
+        $$('.cat', row).forEach(x => x.setAttribute('aria-pressed', x === b));
+        if (a.mk[k] === 'no') { a.mk[k] = ''; row.classList.remove('no'); $('.h', row).textContent = ''; }
+        save();
+      });
+    });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      let good = 0, empty = 0;
+      items.forEach((it, k) => {
+        const row = $(`.it[data-k="${k}"]`, el);
+        if (a.sel[k] == null) { empty++; a.mk[k] = ''; }
+        else if (it.c.includes(a.sel[k])) { good++; a.mk[k] = 'ok'; }
+        else a.mk[k] = 'no';
+        row.classList.remove('ok', 'no'); if (a.mk[k]) row.classList.add(a.mk[k]);
+        $('.h', row).textContent = a.mk[k] === 'no' ? 'Še ne: ' + it.h : '';
+      });
+      if (good === items.length) { a.ok = 1; done(); $('.fbw', el).innerHTML = R.sort.win(st, items); }
+      else {
+        $('.fbw', el).innerHTML = `<div class="fb" role="status"><b>Še ne.</b> Pravilno uvrščenih: ${good} od ${items.length}.${empty ? ` Neuvrščenih: ${empty}.` : ''} Pri označenih preberite namig.</div>`;
+        if (a.tries >= 2 && !$('.shw', el)) { const b = document.createElement('button'); b.className = 'btn sec shw'; b.textContent = 'Pokaži rešitev'; $('.acts', el).append(b); b.onclick = show; }
+      }
+      save();
+    };
+    const show = () => { items.forEach((it, k) => { a.sel[k] = it.c[0]; a.mk[k] = 'ok'; }); a.ok = 1; a.help = 1; save(); done(); rerender(); };
+    const sb = $('.shw', el); if (sb) sb.onclick = show;
+  }
+};
+R.rubfix = R.sort;
+
+/* order */
+R.order = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, seq = a.seq || [];
+    const pool = st.items.filter(it => !seq.includes(it.id));
+    const byId = id => st.items.find(x => x.id === id);
+    return `<div class="act">${actHead(st)}
+      <p style="margin:0">Kliknite naloge po vrsti, od najnižje ravni navzgor. Klik na izbrano jo vrne.</p>
+      <div class="ord seqp prog" aria-label="Vaš vrstni red">${seq.length ? seq.map((id, k) => `<button class="opt sq${a.ok ? ' ok' : ''}" data-id="${id}"><span class="k">${k + 1}${a.ok ? ' · ' + esc(st.lv[k]) : ''}</span><span>${esc(byId(id).t)}</span></button>`).join('') : '<span class="muted" style="color:#aeb2ba">Še nič izbranega.</span>'}</div>
+      <div class="ord">${pool.map(it => `<button class="opt pl" data-id="${it.id}"><span class="k">${it.id}</span><span>${esc(it.t.slice(3))}</span></button>`).join('')}</div>
+      <div class="acts"><button class="btn chk1"${seq.length === st.items.length && !a.ok ? '' : ' disabled'}>Preveri</button></div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { seq: [], tries: 0 });
+    a.seq = a.seq || [];
+    if (a.ok) return;
+    $$('.pl', el).forEach(b => b.onclick = () => { a.seq.push(b.dataset.id); a.msg = ''; save(); rerender(); });
+    $$('.sq', el).forEach(b => b.onclick = () => { a.seq = a.seq.filter(x => x !== b.dataset.id); a.msg = ''; save(); rerender(); });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      const pos = a.seq.filter((id, k) => st.sol[k] === id).length;
+      if (pos === st.sol.length) { a.ok = 1; done(); }
+      else {
+        let pre = 0; while (st.sol[pre] === a.seq[pre]) pre++;
+        a.msg = `<div class="fb" role="status"><b>Še ne.</b> Na pravem mestu: ${pos} od ${st.sol.length}.` +
+          (a.tries >= 2 ? ` Namig: na mestu ${pre + 1} je naloga ${esc(st.sol[pre])} (${esc(st.lv[pre])}).` : ' ' + esc(st.hint || 'Pri vsaki nalogi se vprašajte, katera miselna dejavnost je za učenca nova.')) + '</div>';
+      }
+      save(); rerender();
+    };
+  }
+};
+
+/* parsons */
+const POOLORD = ['d', 'x', 'c', 'a', 'e', 'y', 'b'];
+R.parsons = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, seq = a.seq || [];
+    const B = id => st.blocks.find(b => b.id === id);
+    const order = POOLORD.filter(id => B(id));
+    const pool = order.filter(id => !seq.includes(id));
+    const cls = b => b.t.startsWith('če') || b.t === 'sicer' ? 'c' : (b.t.includes('lučko') ? 'a' : '');
+    return `<div class="act">${actHead(st)}
+      <p style="margin:0">Kliknite bloke v pravem vrstnem redu. Zamik se uredi sam. Klik na blok v programu ga vrne.</p>
+      <div class="seqp prog" aria-label="Program">${seq.length ? seq.map(id => { const b = B(id); return `<button class="blk ${cls(b)} sq" data-id="${id}" style="margin-left:${b.in * 1.6}em">${esc(b.t)}</button>`; }).join('') : '<span style="color:#aeb2ba">Program je prazen.</span>'}</div>
+      <div class="seqp">${pool.map(id => { const b = B(id); return `<button class="blk ${cls(b)} pl" data-id="${id}">${esc(b.t)}</button>`; }).join('')}</div>
+      <div class="acts"><button class="btn chk1"${seq.length && !a.ok ? '' : ' disabled'}>Preveri program</button></div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { seq: [], tries: 0 });
+    a.seq = a.seq || [];
+    if (a.ok) return;
+    $$('.pl', el).forEach(b => b.onclick = () => { a.seq.push(b.dataset.id); a.msg = ''; save(); rerender(); });
+    $$('.sq', el).forEach(b => b.onclick = () => { a.seq = a.seq.filter(x => x !== b.dataset.id); a.msg = ''; save(); rerender(); });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      const bad = a.seq.map(id => st.blocks.find(b => b.id === id)).filter(b => b.f);
+      if (bad.length) a.msg = `<div class="fb" role="status"><b>Še ne.</b> ${bad.map(b => `»${esc(b.t)}«: ${esc(b.f)}`).join(' ')}</div>`;
+      else if (a.seq.join() === st.sol.join()) { a.ok = 1; done(); }
+      else {
+        const pos = a.seq.filter((id, k) => st.sol[k] === id).length;
+        a.msg = `<div class="fb" role="status"><b>Še ne.</b> Na pravem mestu: ${pos} od ${st.sol.length} blokov${a.seq.length < st.sol.length ? '; program še ni cel' : ''}. ${a.tries >= 2 ? 'Namig: najprej zanka, v njej pogoj, pod pogojem prižig, nato »sicer« in ugašanje.' : 'Kaj se zgodi, ko je temno?'}</div>`;
+      }
+      save(); rerender();
+    };
+  }
+};
+
+/* seq (sestavljanka zgodbe) */
+R.seq = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, seq = a.seq || [];
+    const shuffled = ['n', 'o', 'k', 'p', 's'].filter(id => st.items.find(x => x.id === id));
+    const pool = shuffled.filter(id => !seq.includes(id));
+    const I = id => st.items.find(x => x.id === id);
+    return `<div class="act">${actHead(st)}
+      <p style="margin:0">Kliknite sličice po vrsti. Klik na oštevilčeno jo vrne.</p>
+      <div class="thumbs seqp" aria-label="Vaš vrstni red">${seq.length ? seq.map((id, k) => `<button class="thumb sq${a.ok ? ' ok' : ''}" data-id="${id}"><img src="img/${I(id).img}.webp" alt="Sličica ${k + 1}"><span class="k">${k + 1}${a.ok ? ' · ' + esc(I(id).t) : ''}</span></button>`).join('') : '<span style="color:#aeb2ba">Še nič izbranega.</span>'}</div>
+      <div class="thumbs">${pool.map(id => `<button class="thumb pl" data-id="${id}"><img src="img/${I(id).img}.webp" alt="Sličica iz stripa"></button>`).join('')}</div>
+      <div class="acts"><button class="btn chk1"${seq.length === st.items.length && !a.ok ? '' : ' disabled'}>Preveri</button></div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => R.order.bind(el, Object.assign({}, st, { lv: st.sol.map(id => st.items.find(x => x.id === id).t) }), cs, i, done, () => {
+    const a = cs.a[i];
+    if (a && a.msg && a.msg.includes('Namig: na mestu')) {
+      let pre = 0; while (st.sol[pre] === a.seq[pre]) pre++;
+      a.msg = `<div class="fb" role="status"><b>Še ne.</b> Na pravem mestu: ${a.seq.filter((id, k) => st.sol[k] === id).length} od ${st.sol.length}. Namig: na mestu ${pre + 1} je »${esc(st.items.find(x => x.id === st.sol[pre]).t)}«.</div>`;
+    } else if (a && a.msg) a.msg = a.msg.replace('Pri vsaki nalogi se vprašajte, katera miselna dejavnost je za učenca nova.', 'Začnite pri cilju: kaj mora Luka vedeti, preden začne?');
+    save(); rerender();
+  })
+};
+
+/* cloze */
+R.cloze = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {};
+    return `<div class="act">${actHead(st)}
+      <div class="strip">${pan(st.img, { blank: !a.orig, alt: 'Sličica s praznim oblačkom' })}</div>
+      <p style="margin:0">»${esc(st.pre)}<b>…</b>${esc(st.post)}«</p>
+      <div class="opts">${st.opts.map((o, k) => `<button class="opt${(a.tried || []).includes(k) ? (o.ok ? ' ok' : ' no') : ''}" data-k="${k}">${esc(o.t)}</button>`).join('')}</div>
+      <div class="fbw" aria-live="polite">${a.last != null ? fbBox(!!st.opts[a.last].ok, esc(st.opts[a.last].f)) : ''}</div>
+      ${a.ok ? `<div class="acts"><button class="btn sec tog">${a.orig ? 'Pokaži moj oblaček' : 'Pokaži izvirnik'}</button></div>` : ''}</div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { tried: [] });
+    a.tried = a.tried || [];
+    const fig = $('.pan', el);
+    const put = k => setOv(fig, esc(st.pre) + `<b>${esc(st.opts[k].t)}</b>` + esc(st.post));
+    if (a.last != null && !a.orig) put(a.last);
+    else if (!a.orig) setOv(fig, esc(st.pre) + ' … ' + esc(st.post), 1);
+    $$('.opt', el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (!a.tried.includes(k)) a.tried.push(k);
+      a.last = k; save();
+      if (st.opts[k].ok) { a.ok = 1; done(); save(); rerender(); return; }
+      b.classList.add('no'); put(k);
+      $('.fbw', el).innerHTML = fbBox(0, esc(st.opts[k].f));
+    });
+    const t = $('.tog', el); if (t) t.onclick = () => { a.orig = !a.orig; save(); rerender(); };
+  }
+};
+
+/* write + bubble */
+function levelOf(n, m) { return n >= m ? 'g' : (n > 0 ? 'y' : 'r'); }
+const LVMSG = {
+  g: 'Vaš odgovor izpolni vse kriterije. Za izpit ga povejte še na glas, brez zapiska.',
+  y: 'Na poti ste. Dopolnite odgovor s tem, kar manjka – zgled je zgoraj.',
+  r: 'Začenjate. Preberite zgled, ga zaprite in odgovor napišite znova s svojimi besedami.'
+};
+function writeTail(st, a, ch, i) {
+  if (!a.cmp) return '';
+  const chk = a.chk || [];
+  return `<p style="margin:4px 0 0"><b>Priznamo, če …</b> Odkljukajte, kar vaš odgovor izpolni.</p>
+    <div class="chk">${st.crit.map((c, k) => `<label><input type="checkbox" id="c-${ch.id}-${i}-${k}" data-k="${k}"${chk[k] ? ' checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>
+    ${st.no ? `<p style="margin:0"><b>Ne zadošča:</b> ${esc(st.no)}</p>` : ''}
+    ${st.lint ? `${speaker('naja', ch)}${lintText(a.txt)}</p></div>` : ''}
+    <div class="model"><b>Zgled</b><ul>${st.model.map(m => `<li>${esc(m)}</li>`).join('')}</ul>${st.note ? `<p style="margin:6px 0 0">${esc(st.note)}</p>` : ''}</div>
+    <div class="acts"><button class="btn sv">Shrani samovrednotenje</button></div>
+    <div class="fbw" aria-live="polite">${a.lv ? `<div class="fb ok lvl"><span class="dot ${a.lv}"></span><span>Moja raven: ${LVTXT[a.lv]}. ${LVMSG[a.lv]}</span></div>` : ''}</div>`;
+}
+R.write = {
+  html: (st, cs, i, ch) => {
+    const a = cs.a[i] || {};
+    return `<div class="act">${actHead(st)}
+      <div class="fld"><label for="w-${ch.id}-${i}">Vaš odgovor</label><textarea id="w-${ch.id}-${i}" placeholder="Napišite odgovor s svojimi besedami …">${esc(a.txt || '')}</textarea></div>
+      ${a.cmp ? '' : '<div class="acts"><button class="btn cmpb">Primerjaj z zgledom</button></div><p class="muted cmpm" style="color:#aeb2ba;margin:0"></p>'}
+      ${writeTail(st, a, ch, i)}</div>`;
+  },
+  bind: (el, st, cs, i, done, rerender, ch) => {
+    const a = cs.a[i] || (cs.a[i] = {});
+    const ta = $('textarea', el);
+    ta.oninput = () => { a.txt = ta.value; save(); if (st.t === 'bubble') setOv($('.pan', el), esc(ta.value) || '…', !ta.value); };
+    const c = $('.cmpb', el);
+    if (c) c.onclick = () => {
+      if ((a.txt || '').trim().length < 15) { $('.cmpm', el).textContent = 'Najprej zapišite svoj odgovor – vsaj en cel stavek. Priklic pred zgledom utrdi znanje.'; return; }
+      a.cmp = 1; save(); rerender();
+    };
+    $$('.chk input', el).forEach(x => x.onchange = () => { a.chk = a.chk || []; a.chk[+x.dataset.k] = x.checked; save(); });
+    const sv = $('.sv', el);
+    if (sv) sv.onclick = () => {
+      const n = (a.chk || []).filter(Boolean).length;
+      a.lv = levelOf(n, st.crit.length); cs.w[i] = a.lv; a.ok = 1; done(); save(); rerender();
+    };
+  }
+};
+R.bubble = {
+  html: (st, cs, i, ch) => {
+    const a = cs.a[i] || {};
+    return `<div class="act">${actHead(st)}
+      <div class="strip">${pan(st.img, { blank: !a.orig, alt: 'Sličica s praznim oblačkom' })}</div>
+      <div class="fld"><label for="w-${ch.id}-${i}">Vaše besedilo v oblačku</label><textarea id="w-${ch.id}-${i}" maxlength="180" placeholder="Zanka …">${esc(a.txt || '')}</textarea></div>
+      ${a.cmp ? `<div class="acts"><button class="btn sec tog">${a.orig ? 'Pokaži moj oblaček' : 'Pokaži Majin oblaček'}</button></div>` : '<div class="acts"><button class="btn cmpb">Primerjaj z Majo</button></div><p class="cmpm" style="color:#aeb2ba;margin:0"></p>'}
+      ${writeTail(st, a, ch, i)}</div>`;
+  },
+  bind: (el, st, cs, i, done, rerender, ch) => {
+    const a = cs.a[i] || (cs.a[i] = {});
+    R.write.bind(el, st, cs, i, done, rerender, ch);
+    if (!a.orig) setOv($('.pan', el), esc(a.txt || '') || '…', !a.txt);
+    const t = $('.tog', el); if (t) t.onclick = () => { a.orig = !a.orig; save(); rerender(); };
+  }
+};
+
+/* rubric (ključavnica 4) */
+function lint(f) {
+  const out = [];
+  const lv = [f.r1 || '', f.r2 || '', f.r3 || ''];
+  const all = [f.k || '', ...lv, f.n || ''].join(' ').toLowerCase();
+  if (!(f.k || '').trim()) out.push([1, 'Kriterij je prazen. Kaj presojate? Izpeljite ga iz cilja teme.']);
+  if (lv.some(x => x.replace(/^(s pomočjo|sam\/-a)/i, '').trim().length < 10)) out.push([0, 'Nekatere ravni so še prazne ali zelo kratke. Vsaka naj opiše dejanje.']);
+  if (/(^|[^a-zčšž])(znam|razumem|vem|obvladam|poznam)([^a-zčšž]|$)/.test(all)) out.push([3, 'Najdem »znam«, »razumem«, »vem« ali »poznam«. Tega se ne vidi – zapišite, kaj učenec naredi (zapišem, razložim, preverim).']);
+  if (/(^|[^a-zčšž])(lep[aoie]?|odlič\w*|super|dobro|slabo|zelo)([^a-zčšž]|$)/.test(all)) out.push([4, 'Najdem besedo, ki je lahko sodba (npr. »lepo«, »odlično«, »dobro«, »zelo«). Opišite dejanje.']);
+  if (/(^|[^a-zčšž])(učenec|učenka|ustrezno|neustrezno|implementira\w*)([^a-zčšž]|$)/.test(all)) out.push([5, 'Najdem jezik učitelja (»učenec«, »ustrezno«, »implementira«). Pišite v prvi osebi, s kratkimi stavki.']);
+  if (/vsaj\s+\d|\d+\s*ali več/.test(all)) out.push([2, '»Vsaj …« pogosto šteje količino. Preverite, ali opisujete kakovost.']);
+  if (lv.some(x => x.trim() && !/[a-zčšž]{2,}(am|em|im)([^a-zčšž]|$)/i.test(x))) out.push([3, 'V eni od ravni ne najdem glagola v prvi osebi (npr. zapišem, sestavim, preverim).']);
+  if (!/preveri/i.test(lv[2])) out.push([6, 'Raven »zmorem« naj pove, kako učenec sam preveri svoje delo (»… in preverim …«).']);
+  if ((f.n || '').trim().length < 10) out.push([6, 'Naslednji korak manjka ali je prekratek. Kaj točno naredi učenec, da pride višje?']);
+  return out;
+}
+const RULES = ['iz ciljev', 'kakovost, ne količina', 'opazno', 'opis namesto sodbe', 'jezik učenca', 'naslednji korak'];
+R.rubric = {
+  html: (st, cs, i, ch) => {
+    const a = cs.a[i] || {}, f = a.f || { r1: 'S pomočjo ', r2: 'Sam/-a ', r3: 'Sam/-a ' };
+    const th = st.themes.find(t => t.id === a.th);
+    const id = k => `rb-${k}`;
+    return `<div class="act">${actHead(st)}
+      <div class="cats" role="group" aria-label="Tema">${st.themes.map(t => `<button class="cat th" data-t="${t.id}" aria-pressed="${a.th === t.id}">${t.id} · ${esc(t.t)}</button>`).join('')}</div>
+      ${th ? `
+      <div class="fld"><label for="${id('k')}">Kriterij</label><input id="${id('k')}" data-f="k" value="${esc(f.k || '')}" placeholder="npr. ${esc(th.model.k)}"></div>
+      <div class="fld"><label for="${id('r1')}">1 · začenjam</label><input id="${id('r1')}" data-f="r1" value="${esc(f.r1 || '')}"></div>
+      <div class="fld"><label for="${id('r2')}">2 · na poti</label><input id="${id('r2')}" data-f="r2" value="${esc(f.r2 || '')}"></div>
+      <div class="fld"><label for="${id('r3')}">3 · zmorem</label><input id="${id('r3')}" data-f="r3" value="${esc(f.r3 || '')}"></div>
+      <div class="fld"><label for="${id('n')}">Moj naslednji korak</label><input id="${id('n')}" data-f="n" value="${esc(f.n || '')}"></div>
+      <div class="acts"><button class="btn lnt">Pokliči kritično prijateljico</button></div>
+      <div class="lntw" aria-live="polite">${a.lint ? R.rubric.lintHtml(a.lint, ch) : ''}</div>
+      ${a.lint ? `<p style="margin:0"><b>Zdaj preverite še sami.</b> Naja opazi le nekaj pogostih napak. Odkljukajte pravila, ki jih vaša vrstica izpolni:</p>
+      <div class="chk">${RULES.map((r, k) => `<label><input type="checkbox" id="rr-${k}" data-k="${k}"${(a.rr || [])[k] ? ' checked' : ''}><span>${k + 1} · ${esc(r)}</span></label>`).join('')}</div>
+      <div class="acts"><button class="btn mdl">${a.ok ? 'Zgled je spodaj' : 'Pokaži zgled in potrdi'}</button></div>` : ''}
+      ${a.ok ? `<div class="model"><b>Zgled za temo ${th.id} · ${esc(th.t)}</b><ul><li><b>Kriterij:</b> ${esc(th.model.k)}</li>${th.model.l.map((x, k) => `<li><b>${k + 1} · ${['začenjam', 'na poti', 'zmorem'][k]}:</b> »${esc(x)}«</li>`).join('')}<li><b>Naslednji korak:</b> »${esc(th.model.n)}«</li></ul><p style="margin:6px 0 0">Opazno, stopnjevano, v prvi osebi in z naslednjim korakom: tako naj bo videti rubrika v vaši nalogi.</p></div>
+      <div class="fb ok lvl"><span class="dot ${a.lv}"></span><span>Šest pravil: ${(a.rr || []).filter(Boolean).length} od 6. Moja raven: ${LVTXT[a.lv]}. ${a.lv === 'g' ? 'Vrstica je pripravljena za nalogo.' : 'Popravite vrstico po zgledu in jo dajte v pregled sošolcu.'}</span></div>` : ''}
+      ` : '<p style="margin:0">Najprej izberite temo.</p>'}</div>`;
+  },
+  lintHtml: (L, ch) => `${speaker('naja', ch)}${L.length ? `Nekaj sem opazila:<br>${L.map(x => `${x[0] ? `<b>Pravilo ${x[0]}:</b> ` : ''}${esc(x[1])}`).join('<br>')}` : 'Pri pogostih napakah ne najdem ničesar. Odlično izhodišče – zdaj vrstico preverite še sami po vseh šestih pravilih.'}</p></div>`,
+  bind: (el, st, cs, i, done, rerender, ch) => {
+    const a = cs.a[i] || (cs.a[i] = {});
+    a.f = a.f || { r1: 'S pomočjo ', r2: 'Sam/-a ', r3: 'Sam/-a ' };
+    $$('.th', el).forEach(b => b.onclick = () => { a.th = b.dataset.t; save(); rerender(); });
+    $$('.fld input', el).forEach(x => x.oninput = () => { a.f[x.dataset.f] = x.value; save(); });
+    const l = $('.lnt', el);
+    if (l) l.onclick = () => { a.lint = lint(a.f); save(); rerender(); };
+    $$('.chk input', el).forEach(x => x.onchange = () => { a.rr = a.rr || []; a.rr[+x.dataset.k] = x.checked; save(); });
+    const m = $('.mdl', el);
+    if (m) m.onclick = () => {
+      const n = (a.rr || []).filter(Boolean).length;
+      a.lv = n === 6 ? 'g' : (n >= 3 ? 'y' : 'r'); cs.w[i] = a.lv;
+      a.ok = 1; done(); save(); rerender();
+    };
+  }
+};
+
+/* unlock */
+const padlock = open => `<svg class="padl${open ? ' open' : ''}" viewBox="0 0 120 140" aria-hidden="true"><path class="shk" d="M30 62V40a30 30 0 0 1 60 0v22" fill="none" stroke="#c9ccd3" stroke-width="12"/><rect x="10" y="58" width="100" height="76" rx="14" fill="#e03127"/><circle cx="60" cy="90" r="11" fill="#fff"/><rect x="55" y="94" width="10" height="22" rx="4" fill="#fff"/></svg>`;
+R.unlock = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {};
+    const d = DIGITS[st.n - 1];
+    return `<div class="act"><span class="tag">Ključavnica ${st.n}</span>
+      <div class="lock">${st.img ? `<div style="width:min(260px,70vw)">${pan(st.img)}</div>` : padlock(a.ok)}
+      <div style="display:grid;gap:12px"><h2>${esc(st.q)}</h2>
+      ${st.bits ? '<div class="bulbs" aria-label="Tri prižgane lučke: 1 1 1"><span>1</span><span>1</span><span>1</span></div>' : ''}
+      ${a.ok ? '' : `<div class="row" style="margin:0"><label for="dg-${st.n}" class="muted" style="color:#aeb2ba">Števka</label><input id="dg-${st.n}" inputmode="numeric" maxlength="1" autocomplete="off"><button class="btn ul">Odkleni</button></div>`}
+      <div class="fbw" aria-live="polite">${a.ok ? `<div class="fb ok"><b>Klik! ${st.n}. števka: ${esc(d.d)}</b><br>${esc(d.m)}</div>` : (a.msg || '')}</div></div></div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = {});
+    const b = $('.ul', el), inp = $('input', el);
+    if (!b) return;
+    const go = () => {
+      const v = (inp.value || '').trim();
+      if (v === DIGITS[st.n - 1].d) { a.ok = 1; S.code[st.n] = v; drawCode(); done(); }
+      else a.msg = `<div class="fb" role="status"><b>Še ne.</b> ${esc(HINTS[st.n])}</div>`;
+      save(); rerender();
+    };
+    b.onclick = go;
+    inp.onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+};
+
+/* judge */
+R.judge = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {};
+    return `<div class="act">${actHead(st)}
+      <pre class="code-b">${esc(st.code)}</pre>
+      <p style="margin:0"><b>Preizkusni primeri</b> (daljava – kar lahko izmerimo):</p><ul style="margin:0">${st.tests.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${st.extra ? `<p class="model" style="margin:0">${esc(st.extra)}</p>` : ''}
+      <p style="margin:0"><b>Opisniki za ocene</b> (slog – kar presodimo). Izberite oceno:</p>
+      <div class="opts">${st.desc.map(d => `<button class="opt${a.g === d.g ? (d.g === st.ok ? ' ok' : ' no') : ''}" data-g="${d.g}"><b>${d.g}</b> · ${esc(d.t)}</button>`).join('')}</div>
+      <div class="fbw" aria-live="polite">${a.g ? fbBox(a.g === st.ok, esc(st.f[a.g])) : ''}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = {});
+    $$('.opt', el).forEach(b => b.onclick = () => { a.g = +b.dataset.g; a.tried = a.tried || []; if (!a.tried.includes(a.g)) a.tried.push(a.g); if (a.g === st.ok) { a.ok = 1; done(); } save(); rerender(); });
+  }
+};
+
+/* agree */
+const POS = ['Se strinjam', 'Ne vem', 'Se ne strinjam'];
+R.agree = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, p = a.p || {};
+    const all = st.items.every((x, k) => p[k] != null);
+    return `<div class="act">${actHead(st)}
+      <div class="items">${st.items.map((x, k) => `<div class="it" data-k="${k}"><p><b>${k + 1}</b> · ${esc(x.t)}</p>
+        <div class="cats">${POS.map((t, j) => `<button class="cat" data-j="${j}" aria-pressed="${p[k] === j}">${t}</button>`).join('')}</div>
+        ${a.ok ? `<p class="h" style="color:#cdeed9">${esc(x.a)}</p>` : ''}</div>`).join('')}</div>
+      ${a.ok ? '<div class="fb ok"><b>Primerjajte.</b> Se vaše stališče ujema? Kjer se ne, si zapomnite predpis ali raziskavo – na izpitu z njim utemeljite stališče.</div>' : `<div class="acts"><button class="btn rv"${all ? '' : ' disabled'}>Kaj pravijo predpisi in raziskave?</button></div>`}</div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { p: {} });
+    a.p = a.p || {};
+    $$('.it', el).forEach(row => $$('.cat', row).forEach(b => b.onclick = () => { a.p[+row.dataset.k] = +b.dataset.j; save(); rerender(); }));
+    const r = $('.rv', el); if (r) r.onclick = () => { a.ok = 1; done(); save(); rerender(); };
+  }
+};
+
+/* reflect */
+R.reflect = {
+  html: (st, cs, i, ch) => `<div class="rfl"><div class="card"><h2>Kako naprej?</h2><p style="margin:0">Pri vsakem kriteriju presodite, kje ste. Dobite naslednji korak, ki se shrani v mapo dokazov.</p></div>
+    ${ch.crit.map((c, k) => `<div class="card"><p style="margin:0"><b>Uspešen/-na sem, ko</b> ${esc(c.t.replace(/,$/, '.'))}</p>
+      <div class="sem" role="group">${LV.map((l, j) => `<button data-k="${k}" data-l="${l.id}" aria-pressed="${cs.lv[k] === l.id}"><span class="dot ${l.id}"></span>${l.t}</button>`).join('')}</div>
+      ${cs.lv[k] ? `<p class="ns"><b>Moj naslednji korak:</b> ${esc(c.ns[LV.findIndex(l => l.id === cs.lv[k])])}</p>` : ''}</div>`).join('')}</div>`,
+  bind: (el, st, cs, i, done, rerender, ch) => {
+    $$('.sem button', el).forEach(b => b.onclick = () => {
+      cs.lv[+b.dataset.k] = b.dataset.l;
+      if (ch.crit.every((c, k) => cs.lv[k])) done();
+      save(); rerender();
+    });
+  }
+};
+
+/* oral */
+/* oral: povej na glas, prepis, samopreverjanje */
+const SRC = window.SpeechRecognition || window.webkitSpeechRecognition;
+const CANREC = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+let REC = null;
+const AUD = {};
+const STOPW = new Set('tudi zato nato kateri katera katero katere lahko tega temu tako kako kadar kjer koliko vsak vsaka vsako svoje svoj svojo zelo samo mora morajo nekaj tisto takrat preden šele'.split(' '));
+const norm = s => (s || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-zčšžćđ0-9 ]+/g, ' ');
+const stemOf = w => w.slice(0, 5);
+const stems = s => [...new Set(norm(s).split(/\s+/).filter(w => w.length >= 4 && !STOPW.has(w)).map(stemOf))];
+const micSvg = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+function recErr(e) {
+  const M = {
+    'not-allowed': 'Dostop do mikrofona ali prepoznave govora ni dovoljen. Odgovor lahko zapišete.',
+    'service-not-allowed': 'Prepoznava govora tu ni na voljo. Odgovor lahko zapišete.',
+    'audio-capture': 'Mikrofona ni mogoče uporabiti. Ustavite snemanje in odgovor zapišite.',
+    network: 'Prepoznava govora potrebuje internetno povezavo. Po koncu odgovor zapišite sami.',
+    nosr: 'Ta brskalnik ne pretvarja govora v besedilo (to zmoreta Chrome in Edge). Posnetek se vseeno naredi, odgovor pa lahko zapišete.'
+  };
+  return M[e] || ('Prepoznava govora se je ustavila (' + e + '). Odgovor lahko dopišete.');
+}
+function recPaint() {
+  const o = REC; if (!o) return;
+  const box = document.getElementById('live-' + o.key), tm = document.getElementById('tm-' + o.key), er = document.getElementById('er-' + o.key);
+  const sec = Math.floor((Date.now() - o.t0) / 1000);
+  if (tm) tm.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  if (box) box.innerHTML = (o.fin || o.int) ? esc(o.fin) + (o.int ? ` <span class="int">${esc(o.int)}</span>` : '') : '<span class="int">Govorite … besedilo se bo izpisovalo tukaj.</span>';
+  if (er) er.textContent = o.err ? recErr(o.err) : (o.micErr && !SRC ? 'Mikrofona ni mogoče uporabiti.' : '');
+}
+function recStart(key) {
+  if (REC) recStop(() => {});
+  const o = REC = { key, fin: '', int: '', t0: Date.now(), stopped: false };
+  try { sessionStorage.setItem('dira-rec', location.hash); } catch (_) {}
+  if (SRC) {
+    try {
+      const r = new SRC();
+      r.lang = 'sl-SI'; r.continuous = true; r.interimResults = true;
+      r.onresult = e => {
+        let it = '';
+        for (let j = e.resultIndex; j < e.results.length; j++) {
+          const x = e.results[j];
+          if (x.isFinal) o.fin += (o.fin ? ' ' : '') + x[0].transcript.trim(); else it += x[0].transcript;
+        }
+        o.int = it; recPaint();
+      };
+      r.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') { o.err = e.error; recPaint(); } };
+      r.onend = () => { if (!o.stopped && !o.err) { try { r.start(); } catch (_) {} } };
+      r.start(); o.sr = r;
+    } catch (e) { o.err = 'service-not-allowed'; }
+  } else o.err = 'nosr';
+  if (CANREC) {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(s => {
+      if (o.stopped) { s.getTracks().forEach(t => t.stop()); return; }
+      o.stream = s;
+      const mr = new MediaRecorder(s); o.chunks = [];
+      mr.ondataavailable = e => { if (e.data && e.data.size) o.chunks.push(e.data); };
+      mr.onstop = () => { s.getTracks().forEach(t => t.stop()); if (o.chunks.length) AUD[o.key] = URL.createObjectURL(new Blob(o.chunks, { type: mr.mimeType || 'audio/webm' })); };
+      mr.start(); o.mr = mr;
+    }).catch(e => { o.micErr = e.name; recPaint(); });
+  }
+  o.timer = setInterval(recPaint, 400);
+  recPaint();
+}
+function recStop(cb) {
+  const o = REC; if (!o) return;
+  o.stopped = true; clearInterval(o.timer);
+  try { sessionStorage.removeItem('dira-rec'); } catch (_) {}
+  try { if (o.sr) o.sr.stop(); } catch (_) {}
+  if (o.mr && o.mr.state !== 'inactive') o.mr.stop(); else if (o.stream) o.stream.getTracks().forEach(t => t.stop());
+  REC = null;
+  const dur = Math.round((Date.now() - o.t0) / 1000);
+  setTimeout(() => cb({ txt: (o.fin + (o.int ? ' ' + o.int : '')).trim(), dur, err: o.err }), 800);
+}
+function markTx(tx, ps) {
+  const all = new Set(ps.flatMap(stems));
+  return esc(tx).split(/(\s+)/).map(w => { const k = norm(w).trim(); return k.length >= 4 && all.has(stemOf(k)) ? `<mark>${w}</mark>` : w; }).join('');
+}
+function hits(tx, p) {
+  const T = new Set(norm(tx).split(/\s+/).filter(w => w.length >= 4).map(stemOf));
+  const ws = norm(tx).split(/\s+/);
+  const ps = stems(p), m = ps.filter(s => T.has(s));
+  const words = [...new Set(ws.filter(w => w.length >= 4 && m.includes(stemOf(w))))].slice(0, 6);
+  return { m, n: ps.length, words, likely: m.length >= Math.min(2, Math.max(1, Math.ceil(ps.length * 0.3))) };
+}
+R.oral = {
+  html: (st, cs, i, ch) => `<div class="oral"><div class="card"><h2>Za ustni izpit</h2>
+    <p style="margin:0">Pri vsakem vprašanju kliknite <b>Povej na glas</b> in odgovorite kot na izpitu, brez zapiskov. Med govorjenjem se vam odgovor izpisuje. Nato ga primerjate s ključnimi točkami in se umestite.</p>
+    <p class="muted" style="margin:8px 0 0;font-size:14px">Mikrofon se vklopi šele ob kliku. Govor v besedilo pretvori brskalnik (v Chromu in Edgu prek spletne storitve ponudnika brskalnika). Zvočni posnetek ostane le v tem zavihku; shrani se samo prepis, in to v tem brskalniku.</p></div>
+    ${ch.oral.map((o, k) => R.oral.card(o, k, cs, ch)).join('')}
+    <div class="card myth"><p style="margin:0"><b>Pogosta zmota</b><br>${esc(ch.myth)}</p><p class="muted" style="margin:6px 0 0">V gradivu: ${esc(ch.ref)}</p></div></div>`,
+  card: (o, k, cs, ch) => {
+    const r = cs.oral[k] || {}, key = ch.id + '-' + k, live = REC && REC.key === key;
+    let body = '';
+    if (live) body = `<div class="rec"><span class="pulse" aria-hidden="true"></span><b>Snemam</b> · <span id="tm-${key}">0:00</span><button class="btn stp" data-k="${k}">Ustavi</button></div>
+      <div class="live" id="live-${key}" aria-live="polite"></div><p class="er" id="er-${key}"></p>`;
+    else {
+      body = `<div class="acts">${SRC || CANREC ? `<button class="btn rc" data-k="${k}">${micSvg}${r.tx != null ? 'Posnemi znova' : 'Povej na glas'}</button>` : ''}
+        ${r.tx == null ? `<button class="btn sec wr" data-k="${k}">Zapišem odgovor</button>` : ''}</div>`;
+      if (r.tx != null) {
+        body += `${r.err ? `<p class="er">${esc(recErr(r.err))}</p>` : ''}
+          ${AUD[key] ? `<audio controls src="${AUD[key]}" style="width:100%"></audio>` : ''}
+          <div class="fld"><label for="ot-${key}">Vaš odgovor${r.dur ? ` · ${r.dur} s` : ''} · ${(r.tx.match(/\S+/g) || []).length} besed <span class="muted">(prepis lahko popravite)</span></label>
+          <textarea id="ot-${key}" data-k="${k}" class="otx" style="background:var(--bg);color:var(--ink);border-color:var(--line)">${esc(r.tx)}</textarea></div>
+          ${r.chk ? '' : `<div class="acts"><button class="btn chk2" data-k="${k}">Preveri s ključnimi točkami</button></div>`}`;
+      } else if (!SRC && !CANREC) body += '<p class="muted" style="margin:0">Snemanje v tem brskalniku ni na voljo. Odgovor povejte na glas in ga na kratko zapišite.</p>';
+      if (r.chk) {
+        const H = o.p.map(p => hits(r.tx || '', p));
+        const pc = r.pc || [];
+        const n = pc.filter(Boolean).length, sug = n >= o.p.length ? 'g' : (n > 0 ? 'y' : 'r');
+        body += `<div class="chkp"><p style="margin:0"><b>Ključne točke.</b> Odkljukajte, kar ste v odgovoru res povedali. Namig pod točko pove, katere ključne besede sem našel v prepisu.</p>
+          <div class="chk light">${o.p.map((p, j) => `<label><input type="checkbox" data-k="${k}" data-j="${j}" id="pc-${key}-${j}"${pc[j] ? ' checked' : ''}><span>${esc(p)}<span class="auto${H[j].likely ? '' : ' no'}">${H[j].words.length ? 'V odgovoru: ' + H[j].words.map(esc).join(', ') : 'Ključnih besed ne najdem'}</span></span></label>`).join('')}</div>
+          ${r.tx ? `<details><summary>Prepis z označenimi strokovnimi izrazi</summary><p class="hl">${markTx(r.tx, o.p)}</p></details>` : ''}
+          <p style="margin:0">Pokrili ste ${n} od ${o.p.length} točk. Predlog: <span class="lvl" style="display:inline-flex"><span class="dot ${sug}"></span>${LVTXT[sug]}</span>. Umestite se:</p></div>`;
+      } else if (r.tx == null) body += `<button class="lnk op" data-k="${k}">${r.open ? 'Skrij ključne točke' : 'Brez snemanja: pokaži ključne točke'}</button>${r.open ? `<ul>${o.p.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}`;
+    }
+    return `<div class="card oq" id="oq-${key}"><h3>${k + 1} · ${esc(o.q)}</h3>${body}
+      <div class="sem" role="group" aria-label="Kje sem pri tem vprašanju">${LV.map(l => `<button data-k="${k}" data-l="${l.id}" aria-pressed="${r.lv === l.id}"><span class="dot ${l.id}"></span>${l.t}</button>`).join('')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender, ch) => {
+    const set = (k, v) => { cs.oral[k] = Object.assign({}, cs.oral[k], v); save(); };
+    $$('.op', el).forEach(b => b.onclick = () => { const k = +b.dataset.k; set(k, { open: !(cs.oral[k] || {}).open }); rerender(); });
+    $$('.sem button', el).forEach(b => b.onclick = () => { set(+b.dataset.k, { lv: b.dataset.l }); rerender(); });
+    $$('.wr', el).forEach(b => b.onclick = () => { set(+b.dataset.k, { tx: '', chk: 0, pc: [] }); rerender(); });
+    $$('.rc', el).forEach(b => b.onclick = () => { const k = +b.dataset.k; recStart(ch.id + '-' + k); rerender(); });
+    $$('.stp', el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; b.disabled = true; b.textContent = 'Zaključujem …';
+      recStop(res => { set(k, { tx: res.txt, dur: res.dur, err: res.err && res.err !== 'nosr' && !res.txt ? res.err : '', chk: 0, pc: [] }); rerender(); });
+    });
+    $$('.otx', el).forEach(t => t.oninput = () => set(+t.dataset.k, { tx: t.value }));
+    $$('.chk2', el).forEach(b => b.onclick = () => { set(+b.dataset.k, { chk: 1 }); rerender(); });
+    $$('.chkp input', el).forEach(x => x.onchange = () => { const k = +x.dataset.k, pc = ((cs.oral[k] || {}).pc || []).slice(); pc[+x.dataset.j] = x.checked; set(k, { pc }); rerender(); });
+    recPaint();
+  }
+};
+
+/* fin */
+const piece = n => { const k = n - 1, c = k % 3, r = Math.floor(k / 3); return `background-image:url(img/5-11.webp);background-position:${c * 50}% ${r * 100}%`; };
+R.fin = {
+  html: (st, cs, i, ch) => {
+    const nx = chap(ch.id + 1);
+    const d = DIGITS.find(x => x.ch === ch.id);
+    return `<div class="act" style="text-align:left"><span class="tag">${esc(ch.day)} je za vami</span>
+      <h2>Košček zemljevida ${ch.id} od 6 je vaš.</h2>
+      <div style="width:min(300px,80vw);aspect-ratio:3584/2016;border:3px solid #000;border-radius:6px;${piece(ch.id)};background-size:300% 200%"></div>
+      ${d ? `<p style="margin:0">V kodi imate števko <b>${esc(d.d)}</b>: ${esc(d.m)}</p>` : ''}
+      <p style="margin:0">Dokaz o tem dnevu je v mapi dokazov.</p>
+      <p style="margin:0">Želite več? <b>Mojstrski izzivi</b> preverijo isto znanje na novih primerih in na višjih ravneh.</p>
+      <div class="acts"><a class="btn" href="#izzivi-${ch.id}">Mojstrski izzivi</a>${nx ? `<a class="btn sec" style="color:#f2f2f4;border-color:#555a64" href="#dan-${nx.id}">Naprej: ${esc(nx.day)}</a>` : '<a class="btn sec" style="color:#f2f2f4;border-color:#555a64" href="#vrata">Na vrata pred izpitom</a>'}<a class="btn sec" style="color:#f2f2f4;border-color:#555a64" href="#znanje">Zemljevid znanja</a></div></div>`;
+  }
+};
+
+/* ---------- novi tipi izzivov ---------- */
+function lintText(t) {
+  const s = (t || '').toLowerCase(), L = [];
+  if (/(^|[^a-zčšž])(znam|razumem|vem|obvladam|poznam)([^a-zčšž]|$)/.test(s)) L.push([3, 'Najdem »znam«, »razumem« ali »vem« – zapišite dejanje, ki ga učenec pokaže.']);
+  if (/(^|[^a-zčšž])(lep[aoie]?|odlič\w*|super|dobro|slabo|zelo|pregleden|pregledno)([^a-zčšž]|$)/.test(s)) L.push([4, 'Najdem besedo, ki je lahko sodba. Opišite, kaj izdelek naredi.']);
+  if (/(^|[^a-zčšž])(učenec|učenka|ustrezno|neustrezno|implementira\w*)([^a-zčšž]|$)/.test(s)) L.push([5, 'Najdem jezik učitelja. Pišite v prvi osebi, s kratkimi stavki.']);
+  if (/vsaj\s+\d|\d+\s*ali več/.test(s)) L.push([2, '»Vsaj …« šteje količino. Preverite, ali opisujete kakovost.']);
+  if (!/[a-zčšž]{2,}(am|em|im)([^a-zčšž]|$)/.test(s)) L.push([3, 'Ne najdem glagola v prvi osebi (npr. izberem, zapišem, preberem).']);
+  return L.length ? 'Nekaj sem opazila:<br>' + L.map(x => `<b>Pravilo ${x[0]}:</b> ${esc(x[1])}`).join('<br>') : 'Pri pogostih napakah ne najdem ničesar. Zdaj kriterije primerjajte še z zgledom.';
+}
+
+/* hot: klik na napačne dele */
+R.hot = {
+  keys: st => st.rows ? st.rows.flatMap((r, ri) => r.cells.map((c, ci) => ({ k: ri + '-' + ci, bad: !!c.bad }))) : st.segs.map((s, k) => ({ k: '' + k, bad: !!s.bad })),
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, sel = a.sel || {}, mk = a.mk || {};
+    const btn = (k, t) => `<button class="hs${mk[k] ? ' ' + mk[k] : ''}" data-k="${k}" aria-pressed="${!!sel[k]}">${esc(t)}</button>`;
+    const body = st.rows
+      ? `<div class="tblw"><table class="rub hot"><thead><tr><th></th>${st.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${st.rows.map((r, ri) => `<tr><th>${esc(r.k)}</th>${r.cells.map((c, ci) => `<td>${btn(ri + '-' + ci, c.t)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : `<div class="hsw">${st.segs.map((s, k) => btn(k, s.t)).join(' ')}</div>`;
+    return `<div class="act">${actHead(st)}<p style="margin:0">Kliknite, da označite. Ponovni klik oznako odstrani.</p>${body}
+      <div class="acts"><button class="btn chk1"${a.ok ? ' disabled' : ''}>Preveri</button>${(a.tries || 0) >= 2 && !a.ok ? '<button class="btn sec shw">Pokaži rešitev</button>' : ''}</div>
+      <div class="fbw" aria-live="polite">${a.ok ? R.hot.win(st) : (a.msg || '')}</div></div>`;
+  },
+  win: st => {
+    const es = st.rows ? st.rows.filter(r => r.e).map(r => r.e) : st.segs.filter(s => s.bad).map(s => `»${s.t}« – ${s.e}`);
+    return `<div class="fb ok" role="status"><b>Drži.</b> ${esc(st.done || '')}<ul>${es.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { sel: {}, mk: {}, tries: 0 });
+    a.sel = a.sel || {}; a.mk = a.mk || {};
+    if (a.ok) return;
+    const K = R.hot.keys(st);
+    $$('.hs', el).forEach(b => b.onclick = () => { const k = b.dataset.k; a.sel[k] = !a.sel[k]; a.mk[k] = ''; b.className = 'hs'; b.setAttribute('aria-pressed', !!a.sel[k]); save(); });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      const nb = K.filter(x => x.bad).length;
+      let hit = 0, fa = 0;
+      K.forEach(x => { if (a.sel[x.k]) { if (x.bad) { hit++; a.mk[x.k] = 'hit'; } else { fa++; a.mk[x.k] = 'fa'; } } else a.mk[x.k] = ''; });
+      if (hit === nb && !fa) { a.ok = 1; a.msg = ''; done(); }
+      else a.msg = `<div class="fb" role="status"><b>Še ne.</b> Najdenih: ${hit} od ${nb}.${fa ? ` Rumeno označeni deli (${fa}) niso napaka.` : ''}${hit < nb ? ' Nekaj jih še manjka.' : ''}</div>`;
+      save(); rerender();
+    };
+    const sb = $('.shw', el);
+    if (sb) sb.onclick = () => { K.forEach(x => { a.sel[x.k] = x.bad; a.mk[x.k] = x.bad ? 'hit' : ''; }); a.ok = 1; a.help = 1; save(); done(); rerender(); };
+  }
+};
+
+/* grid: preglednica specifikacij */
+R.grid = {
+  html: (st, cs, i) => {
+    const a = cs.a[i] || {}, pl = a.pl || {}, mk = a.mk || {};
+    const card = k => `<button class="gc${a.sel === k ? ' sel' : ''}${mk[k] ? ' ' + mk[k] : ''}" data-k="${k}" aria-pressed="${a.sel === k}">${esc(st.cards[k].t)}${mk[k] === 'no' ? `<span class="h">Še ne: ${esc(st.cards[k].h)}</span>` : ''}</button>`;
+    const ids = st.cards.map((c, k) => k), tray = ids.filter(k => pl[k] == null);
+    return `<div class="act">${actHead(st)}<p style="margin:0">Kliknite nalogo, nato glavo stolpca. Klik na postavljeno nalogo jo vrne.</p>
+      <div class="tray">${tray.length ? tray.map(card).join('') : '<span style="color:#aeb2ba">Vse naloge so v preglednici.</span>'}</div>
+      <div class="boardw"><div class="board">${BLOOM.map((b, ci) => `<div class="gcol"><button class="gh" data-c="${ci}"${a.sel == null || a.ok ? ' disabled' : ''}><b>${ci + 1}</b> ${b}</button>${ids.filter(k => pl[k] === ci).map(card).join('')}</div>`).join('')}</div></div>
+      <div class="acts"><button class="btn chk1"${tray.length || a.ok ? ' disabled' : ''}>Preveri</button>${(a.tries || 0) >= 2 && !a.ok ? '<button class="btn sec shw">Pokaži rešitev</button>' : ''}</div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { pl: {}, mk: {}, tries: 0, sel: null });
+    a.pl = a.pl || {}; a.mk = a.mk || {};
+    if (a.ok) return;
+    $$('.gc', el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (a.pl[k] != null) { delete a.pl[k]; a.mk[k] = ''; a.sel = null; }
+      else a.sel = a.sel === k ? null : k;
+      save(); rerender();
+    });
+    $$('.gh', el).forEach(b => b.onclick = () => { if (a.sel == null) return; a.pl[a.sel] = +b.dataset.c; a.mk[a.sel] = ''; a.sel = null; a.msg = ''; save(); rerender(); });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      let good = 0;
+      st.cards.forEach((c, k) => { a.mk[k] = a.pl[k] === c.c ? 'ok' : 'no'; if (a.mk[k] === 'ok') good++; });
+      if (good === st.cards.length) { a.ok = 1; done(); }
+      else a.msg = `<div class="fb" role="status"><b>Še ne.</b> Na pravi ravni: ${good} od ${st.cards.length}. Pri označenih preberite namig in jih premaknite.</div>`;
+      save(); rerender();
+    };
+    const sb = $('.shw', el);
+    if (sb) sb.onclick = () => { st.cards.forEach((c, k) => { a.pl[k] = c.c; a.mk[k] = 'ok'; }); a.ok = 1; a.help = 1; save(); done(); rerender(); };
+  }
+};
+
+/* compose: sestavljalnik povratne informacije */
+R.compose = {
+  html: (st, cs, i, ch) => {
+    const a = cs.a[i] || {}, p = a.p || {}, mk = a.mk || {};
+    const msg = st.slots.map((s, k) => p[k] != null ? s.opts[p[k]].t : '…').join(' ');
+    return `<div class="act">${actHead(st)}
+      ${st.slots.map((s, k) => `<div class="slot"><p style="margin:0"><b>${k + 1} · ${esc(s.h)}</b></p><div class="opts">${s.opts.map((o, j) => `<button class="opt${p[k] === j && mk[k] ? ' ' + mk[k] : ''}" data-s="${k}" data-j="${j}" aria-pressed="${p[k] === j}">${esc(o.t)}</button>`).join('')}</div>${mk[k] === 'no' ? `<p class="h" style="margin:0;color:#f6dd8c">Še ne: ${esc(s.opts[p[k]].f)}</p>` : ''}</div>`).join('')}
+      <p style="margin:0"><b>Vaša povratna informacija</b></p>${speaker('maja', ch)}${esc(msg)}</p></div>
+      <div class="acts"><button class="btn chk1"${Object.keys(p).length < st.slots.length || a.ok ? ' disabled' : ''}>Preveri</button></div>
+      <div class="fbw" aria-live="polite">${a.ok ? fbBox(1, esc(st.done)) : (a.msg || '')}</div></div>`;
+  },
+  bind: (el, st, cs, i, done, rerender) => {
+    const a = cs.a[i] || (cs.a[i] = { p: {}, mk: {}, tries: 0 });
+    a.p = a.p || {}; a.mk = a.mk || {};
+    if (a.ok) return;
+    $$('.opt', el).forEach(b => b.onclick = () => { const s = +b.dataset.s; a.p[s] = +b.dataset.j; a.mk[s] = ''; a.msg = ''; save(); rerender(); });
+    $('.chk1', el).onclick = () => {
+      a.tries = (a.tries || 0) + 1;
+      let good = 0;
+      st.slots.forEach((s, k) => { a.mk[k] = s.opts[a.p[k]].ok ? 'ok' : 'no'; if (a.mk[k] === 'ok') good++; });
+      if (good === st.slots.length) { a.ok = 1; done(); }
+      else a.msg = `<div class="fb" role="status"><b>Še ne.</b> Ustreznih delov: ${good} od ${st.slots.length}.</div>`;
+      save(); rerender();
+    };
+  }
+};
+
+/* uvod in konec mojstrskih izzivov */
+R.plusintro = {
+  html: (st, cs, i, ch) => `<div class="act"><span class="tag">Mojstrski izzivi</span><h2>Nov primer, višja raven</h2>
+    <p style="margin:0">Trije izzivi na novih primerih iz drugih sklopov učnega načrta. Vsak opravljen izziv prižge zvezdo v zunanjih obročih vašega zemljevida znanja.</p>
+    <div class="roles">${ch.plus.map(p => { const r = ROLES[p.bl]; return `<div class="role"><span class="rb">${p.bl}</span><div><b>${esc(r.r)}</b> · ${esc(r.t)}<br><span style="color:#c9ccd3">${esc(r.d)}</span></div></div>`; }).join('')}</div></div>`
+};
+R.plusfin = {
+  html: (st, cs, i, ch) => {
+    const nx = chap(ch.id + 1);
+    return `<div class="act"><span class="tag">Mojstrski izzivi so opravljeni</span><h2>Zvezde v zunanjih obročih so prižgane.</h2>
+      <p style="margin:0">Na zemljevidu znanja preverite, kje ste že močni in kje še ne.</p>
+      <div class="acts"><a class="btn" href="#znanje">Zemljevid znanja</a>${nx ? `<a class="btn sec" style="color:#f2f2f4;border-color:#555a64" href="#izzivi-${nx.id}">Izzivi: ${esc(nx.day)}</a>` : ''}<a class="btn sec" style="color:#f2f2f4;border-color:#555a64" href="#zemljevid">Zemljevid prakse</a></div></div>`;
+  }
+};
+
+/* ---------- zemljevid znanja ---------- */
+function resOf(st, a, ok) {
+  if (!ok) return null;
+  if (st.t === 'write' || st.t === 'bubble' || st.t === 'rubric') return (a && a.lv) || 'y';
+  if (a && a.help) return 'r';
+  const n = a ? (a.tries || (a.tried ? a.tried.length : 1)) : 1;
+  return n <= 1 ? 'g' : 'y';
+}
+function evidence() {
+  const E = [];
+  CH.forEach((c, s) => {
+    const cs = S.ch[c.id] || {}, px = S.px[c.id] || {}, F = flow(c), P = pflow(c);
+    F.forEach((st, i) => { if (st.bl) E.push({ s, ch: c.id, m: 'dan', i, bl: st.bl, tag: st.tag, q: st.q, r: resOf(st, (cs.a || {})[i], (cs.ok || {})[i]) }); });
+    c.oral.forEach((o, k) => E.push({ s, ch: c.id, m: 'dan', i: F.length - 2, bl: 2, tag: 'Izpitno vprašanje ' + (k + 1), q: o.q, r: ((cs.oral || {})[k] || {}).lv || null }));
+    P.forEach((st, i) => { if (st.bl) E.push({ s, ch: c.id, m: 'izzivi', i, bl: st.bl, tag: st.tag, q: st.q, r: resOf(st, (px.a || {})[i], (px.ok || {})[i]) }); });
+  });
+  return E;
+}
+const shortQ = q => { q = String(q || '').replace(/\s+/g, ' '); if (q.length <= 72) return q; const c = q.slice(0, 72); return c.slice(0, c.lastIndexOf(' ')) + ' …'; };
+const RC = { g: '#5ccf8c', y: '#f2a900', r: '#ff6a5e' };
+const SHORT = ['Preverjanje', 'Ravni nalog', 'Kriteriji', 'Rubrika', 'Povratna informacija', 'Ocenjevanje'];
+function viewZnanje() {
+  const E = evidence();
+  const cx = 500, cy = 500, gap = 0.62, span = (2 * Math.PI - gap) / 6, a0 = -Math.PI / 2 + gap / 2;
+  const rr = l => 122 + (l - 1) * 57;
+  const P = [], G = {};
+  E.forEach((e, n) => { (G[e.s + '-' + e.bl] = G[e.s + '-' + e.bl] || []).push(n); });
+  Object.keys(G).forEach(key => {
+    const [s, l] = key.split('-').map(Number), st = a0 + s * span, pad = span * 0.09, w = span - 2 * pad;
+    G[key].forEach((n, j) => { const an = st + pad + w * (j + 0.5) / G[key].length; P[n] = [cx + rr(l) * Math.cos(an), cy + rr(l) * Math.sin(an)]; });
+  });
+  const pt = (r, an) => [cx + r * Math.cos(an), cy + r * Math.sin(an)].map(v => v.toFixed(1)).join(' ');
+  const arc = (r, a1, a2) => `M ${pt(r, a1)} A ${r} ${r} 0 ${a2 - a1 > Math.PI ? 1 : 0} 1 ${pt(r, a2)}`;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const stars = Array.from({ length: 90 }, () => { const r = 40 + rnd() * 440, an = rnd() * 6.283; return `<circle cx="${(cx + r * Math.cos(an)).toFixed(1)}" cy="${(cy + r * Math.sin(an)).toFixed(1)}" r="${(0.6 + rnd() * 1.3).toFixed(1)}" fill="#fff" opacity="${(0.08 + rnd() * 0.3).toFixed(2)}"/>`; }).join('');
+  const lit = E.filter(e => e.r).length;
+  const per = CH.map((c, s) => { const es = E.filter(e => e.s === s); return { t: es.length, l: es.filter(e => e.r).length, g: es.filter(e => e.r === 'g').length, y: es.filter(e => e.r === 'y').length, r: es.filter(e => e.r === 'r').length }; });
+  const svg = `<svg viewBox="0 0 1000 1000" class="kmap" role="img" aria-label="Zemljevid znanja: ${lit} od ${E.length} dokazov">
+    <defs><radialGradient id="zbg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2b2618"/><stop offset=".5" stop-color="#191a1f"/><stop offset="1" stop-color="#0e0f12"/></radialGradient>
+    <filter id="zgl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    <circle cx="500" cy="500" r="496" fill="url(#zbg)"/>${stars}
+    ${[1, 2, 3, 4, 5, 6].map(l => `<circle cx="500" cy="500" r="${rr(l)}" fill="none" stroke="${l >= 4 ? 'rgba(242,169,0,.22)' : 'rgba(255,255,255,.09)'}" stroke-width="${l >= 4 ? 1.6 : 1}"${l >= 4 ? ' stroke-dasharray="3 7"' : ''}/>`).join('')}
+    ${CH.map((c, s) => `<line x1="${pt(96, a0 + s * span).split(' ')[0]}" y1="${pt(96, a0 + s * span).split(' ')[1]}" x2="${pt(448, a0 + s * span).split(' ')[0]}" y2="${pt(448, a0 + s * span).split(' ')[1]}" stroke="rgba(255,255,255,.07)"/>`).join('')}
+    <line x1="${pt(96, a0 + 6 * span).split(' ')[0]}" y1="${pt(96, a0 + 6 * span).split(' ')[1]}" x2="${pt(448, a0 + 6 * span).split(' ')[0]}" y2="${pt(448, a0 + 6 * span).split(' ')[1]}" stroke="rgba(255,255,255,.07)"/>
+    ${CH.map((c, s) => { const a1 = a0 + s * span + 0.04, a2 = a0 + (s + 1) * span - 0.04, f = per[s].t ? per[s].l / per[s].t : 0; return `<path d="${arc(462, a1, a2)}" stroke="rgba(255,255,255,.1)" stroke-width="7" fill="none" stroke-linecap="round"/>${f > 0 ? `<path d="${arc(462, a1, a1 + (a2 - a1) * f)}" stroke="#f2a900" stroke-width="7" fill="none" stroke-linecap="round"/>` : ''}`; }).join('')}
+    ${CH.map((c, s) => { const an = a0 + (s + 0.5) * span, [x, y] = pt(462, an).split(' '); return `<g><circle cx="${x}" cy="${y}" r="21" fill="#1b1d23" stroke="#f2a900" stroke-width="2"/><text x="${x}" y="${(+y + 8).toFixed(1)}" text-anchor="middle" font-size="24" font-weight="700" fill="#f2f2f4" font-family="Rubik,Inter,sans-serif">${c.id}</text></g>`; }).join('')}
+    ${CH.map((c, s) => { const ns = E.map((e, n) => n).filter(n => E[n].s === s && E[n].r); return ns.length > 1 ? `<polyline points="${ns.map(n => P[n].map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="rgba(242,169,0,.3)" stroke-width="1.4"/>` : ''; }).join('')}
+    ${E.map((e, n) => { const [x, y] = P[n].map(v => v.toFixed(1)); const lab = `${CH[e.s].day}, ${BLOOM[e.bl - 1]}: ${e.tag}${e.r ? ', ' + LVTXT[e.r] : ', še ni opravljeno'}`; return `<g class="nd" tabindex="0" role="button" data-n="${n}" aria-label="${esc(lab)}">${e.r ? `<circle cx="${x}" cy="${y}" r="13" fill="${RC[e.r]}" opacity=".55" filter="url(#zgl)"/><circle cx="${x}" cy="${y}" r="${e.r === 'g' ? 8 : 7}" fill="${RC[e.r]}"/><circle cx="${x}" cy="${y}" r="2.6" fill="#fff" opacity=".85"/>` : `<circle cx="${x}" cy="${y}" r="5.5" fill="#15161a" stroke="rgba(255,255,255,.38)" stroke-width="1.5"/>`}<circle cx="${x}" cy="${y}" r="16" fill="transparent"/></g>`; }).join('')}
+    ${[1, 2, 3, 4, 5, 6].map(l => `<text class="rl" x="500" y="${cy - rr(l) + 6}" text-anchor="middle" font-size="17" fill="${l >= 4 ? '#f6d27a' : 'rgba(255,255,255,.62)'}" font-family="Inter,sans-serif" paint-order="stroke" stroke="#121317" stroke-width="5">${BLOOM[l - 1]}</text>`).join('')}
+    <circle cx="500" cy="500" r="92" fill="#1a1c22" stroke="rgba(242,169,0,.55)" stroke-width="2"/>
+    <text x="500" y="503" text-anchor="middle" font-size="58" font-weight="700" fill="#f2f2f4" font-family="Rubik,Inter,sans-serif">${lit}</text>
+    <text x="500" y="537" text-anchor="middle" font-size="19" fill="#c9ccd3" font-family="Inter,sans-serif">od ${E.length} zvezd</text>
+  </svg>`;
+  const rank = per.map((p, s) => ({ s, f: p.t ? p.l / p.t : 0 })).sort((x, y) => x.f - y.f);
+  let sug = null;
+  for (const d of rank) { const c = E.find(e => e.s === d.s && !e.r && e.m === 'dan') || E.find(e => e.s === d.s && !e.r); if (c) { sug = c; break; } }
+  const weak = E.filter(e => e.r === 'r').concat(E.filter(e => e.r === 'y')).slice(0, 6);
+  const hi = E.filter(e => e.bl >= 4), hiL = hi.filter(e => e.r === 'g').length;
+  $('#v-dyn').innerHTML = `<div class="kband"><div class="wrap kgrid">
+    <div class="kfig">${svg}</div>
+    <div class="kside"><h1>Zemljevid znanja</h1>
+      <p>Vsaka zvezda je en dokaz o vašem znanju. Šest izsekov so dnevi prakse, obroči pa ravni revidirane Bloomove taksonomije – od zapomniti v sredini do ustvariti na robu. Zunanji, črtkani obroči so višje ravni.</p>
+      <div class="kleg"><span><i style="background:${RC.g}"></i>zmorem · v prvem poskusu</span><span><i style="background:${RC.y}"></i>na poti · z namigi</span><span><i style="background:${RC.r}"></i>začenjam · z rešitvijo</span><span><i class="o"></i>še ne</span></div>
+      <div class="kstat"><div><b>${lit}</b><span>prižganih zvezd od ${E.length}</span></div><div><b>${hiL}</b><span>zelenih na višjih ravneh od ${hi.length}</span></div></div>
+      <div id="kd" class="kd" aria-live="polite"><p style="margin:0;color:#c9ccd3">Kliknite zvezdo za podrobnosti.</p></div>
+    </div></div></div>
+    <div class="wrap">
+      <div class="kdays">${CH.map((c, s) => { const p = per[s]; return `<div class="kday"><span class="kn">${c.id}</span><div><b>${esc(SHORT[s])}</b><div class="kbar">${['g', 'y', 'r'].map(k => p[k] ? `<i style="flex:${p[k]};background:${RC[k]}"></i>` : '').join('')}${p.t - p.l ? `<i style="flex:${p.t - p.l}" class="o"></i>` : ''}</div><span class="muted">${p.l} od ${p.t} · <a href="#dan-${c.id}">dan</a> · <a href="#izzivi-${c.id}">mojstrski izzivi</a></span></div></div>`; }).join('')}</div>
+      ${sug ? `<div class="card ksug"><h2>Predlog za naslednji korak</h2><p style="margin:0">Najmanj dokazov imate pri temi <b>${esc(SHORT[sug.s])}</b>. Nadaljujte z izzivom <b>${esc(sug.tag)}</b> (${BLOOM[sug.bl - 1]}).</p><div class="acts" style="margin-top:10px"><button class="btn go" data-n="${E.indexOf(sug)}">Pojdi na izziv</button></div></div>` : '<div class="card ksug"><h2>Vse zvezde so prižgane</h2><p style="margin:0">Vrnite se k rumenim in rdečim zvezdam ter vprašanja povejte na glas še enkrat.</p></div>'}
+      ${weak.length ? `<div class="card"><h2>Za ponovitev</h2><ul class="kw">${weak.map(e => `<li><span class="dot ${e.r}"></span><button class="lnk go" data-n="${E.indexOf(e)}">${esc(CH[e.s].day)} · ${esc(e.tag)}: ${esc(shortQ(e.q))}</button></li>`).join('')}</ul></div>` : ''}
+    </div>`;
+  const kd = $('#kd');
+  const go = n => {
+    const e = E[n];
+    if (e.m === 'izzivi') { pxs(e.ch).i = e.i; save(); location.hash = '#izzivi-' + e.ch; }
+    else { chs(e.ch).i = e.i; save(); location.hash = '#dan-' + e.ch; }
+  };
+  const show = n => {
+    const e = E[n];
+    $$('.nd').forEach(g => g.classList.toggle('on', +g.dataset.n === n));
+    kd.innerHTML = `<p style="margin:0 0 4px;color:#f6d27a;font-weight:600">${esc(CH[e.s].day)} · ${BLOOM[e.bl - 1]}</p><p style="margin:0 0 6px"><b>${esc(e.tag)}</b></p><p style="margin:0 0 10px;color:#d5d7dc">${esc((e.q || '').length > 160 ? e.q.slice(0, 157) + '…' : e.q)}</p>
+      <p class="lvl" style="margin:0 0 10px">${e.r ? `<span class="dot ${e.r}"></span>${LVTXT[e.r]}` : '<span class="dot"></span>še ni opravljeno'}</p><button class="btn go" data-n="${n}">${e.r ? 'Ponovi' : 'Pojdi na izziv'}</button>`;
+    $('.go', kd).onclick = () => go(n);
+  };
+  $$('.nd').forEach(g => { g.onclick = () => show(+g.dataset.n); g.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); show(+g.dataset.n); } }; });
+  $$('#v-dyn .go').forEach(b => { if (!kd.contains(b)) b.onclick = () => go(+b.dataset.n); });
+}
+
+/* ---------- pogled poglavja ---------- */
+function viewChapter(id, mode) {
+  const ch = chap(id); if (!ch) return viewMap();
+  const plus = mode === 'plus';
+  const cs = plus ? pxs(ch.id) : chs(ch.id), F = plus ? pflow(ch) : flow(ch);
+  if (cs.i >= F.length) cs.i = F.length - 1;
+  const st = F[cs.i];
+  if ((st.t === 'fin' || st.t === 'plusfin') && !cs.fin) { cs.fin = true; save(); }
+  const okNow = () => PASSIVE[st.t] || cs.ok[cs.i];
+  const el = $('#v-dyn');
+  el.innerHTML = `<div class="wrap"><div class="chh"><span class="day-n">${esc(ch.day)}</span><h1>${plus ? 'Mojstrski izzivi · ' : ''}${esc(ch.title)}</h1></div>
+    <div class="steps" aria-label="Napredek: korak ${cs.i + 1} od ${F.length}">${F.map((s, k) => `<i class="${k === cs.i ? 'c' : (k < cs.i || cs.ok[k] ? 'd' : '')}"></i>`).join('')}</div>
+    <div class="stage" id="stg">${R[st.t].html(st, cs, cs.i, ch)}</div>
+    <div class="navb"><button class="btn sec" id="prv"${cs.i ? '' : ' disabled'}>Nazaj</button>
+    ${st.t === 'fin' || st.t === 'plusfin' ? '' : `<button class="btn" id="nxt"${okNow() ? '' : ' disabled'}>${cs.i === F.length - 2 ? (plus ? 'Zaključi izzive' : 'Zaključi dan') : 'Naprej'}</button>`}</div></div>`;
+  const stg = $('#stg');
+  const done = () => { cs.ok[cs.i] = 1; save(); const n = $('#nxt'); if (n) n.disabled = false; };
+  const rerender = () => { const y = window.scrollY; viewChapter(id, mode); window.scrollTo(0, y); };
+  if (R[st.t].bind) R[st.t].bind(stg, st, cs, cs.i, done, rerender, ch);
+  $$('.ov span', stg).forEach(sp => { fit(sp); fitRO.observe(sp.closest('.pan')); });
+  $('#prv').onclick = () => { if (REC) return; cs.i--; save(); viewChapter(id, mode); scrollTo(0, 0); };
+  const n = $('#nxt'); if (n) n.onclick = () => { if (n.disabled || REC) return; cs.i++; save(); viewChapter(id, mode); scrollTo(0, 0); };
+}
+
+/* ---------- zemljevid ---------- */
+function status(ch) {
+  const cs = S.ch[ch.id];
+  if (!cs || (!cs.i && !Object.keys(cs.ok).length)) return '<span class="chip">Še ni začet</span>';
+  if (cs.fin) return '<span class="chip g">Opravljen</span>';
+  const n = flow(ch).length;
+  return `<span class="chip y">Korak ${cs.i + 1} od ${n}</span>`;
+}
+const finished = () => CH.filter(c => (S.ch[c.id] || {}).fin).length;
+function piecesHtml() { return `<div class="pcs" aria-label="Koščki zemljevida">${CH.map(c => `<i${(S.ch[c.id] || {}).fin ? ` style="${piece(c.id)};background-size:300% 200%"` : ''}></i>`).join('')}</div>`; }
+function viewMap() {
+  const f = finished();
+  $('#v-dyn').innerHTML = `<div class="wrap"><div class="vh"><h1>${S.name ? esc(S.name) + ', vaša' : 'Vaša'} pot skozi prakso</h1>
+    <p class="muted" style="max-width:70ch">Dneve lahko rešujete po vrsti ali se vrnete k temi, ki jo morate utrditi. Vsak dan ima izzive, samovrednotenje in izpitna vprašanja.</p>
+    <div class="pbar" style="max-width:420px"><b style="width:${f / 6 * 100}%"></b></div><p class="muted" style="margin:0">Opravljeni dnevi: ${f} od 6</p></div>
+    <div class="map">${CH.map(c => { const px = S.px[c.id] || { ok: {} }, pd = pflow(c).filter((s, k) => s.bl && px.ok[k]).length; return `<div class="day"><a class="dl" href="#dan-${c.id}"><div class="im"><img src="img/${c.thumb}.webp" alt="" loading="lazy"><span class="n">${esc(c.day)}</span></div>
+      <div class="tx"><h3>${esc(c.title)}</h3><div class="st">${status(c)}<span class="muted">Strip ${esc(c.strip)}</span>${DIGITS.find(d => d.ch === c.id) ? `<span class="muted">· števka ${S.code[c.id] != null ? esc(S.code[c.id]) : '?'}</span>` : ''}</div></div></a>
+      <a class="mx" href="#izzivi-${c.id}"><span class="stars">${c.plus.map((p, k) => `<i class="${px.ok[k + 1] ? 'on' : ''}"></i>`).join('')}</span>Mojstrski izzivi ${pd}/${c.plus.length}</a></div>`; }).join('')}
+    <a class="gate" href="#vrata">${padlock(f === 6)}<div><h3>Vrata pred izpitom</h3><p style="margin:0">${f === 6 ? 'Vseh šest koščkov je vaših. Sestavite zemljevid in vpišite kodo.' : `Odprejo se, ko zberete vseh šest koščkov zemljevida. Manjka še ${6 - f}.`}</p></div>${piecesHtml()}</a></div></div>`;
+}
+
+/* ---------- kam grem: začetna samoocena ---------- */
+function goalsHtml(key) {
+  return `<div class="goals">${GOALS.map(g => `<div class="goal"><span>${esc(g.t)}</span><div class="sem" role="group">${LV.map(l => `<button data-g="${g.id}" data-l="${l.id}" aria-pressed="${S[key][g.id] === l.id}"><span class="dot ${l.id}"></span>${l.t}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+function bindGoals(key, after) {
+  $$('.goals .sem button').forEach(b => b.onclick = () => { S[key][b.dataset.g] = b.dataset.l; save(); after(); });
+}
+function viewKam() {
+  $('#v-dyn').innerHTML = `<div class="wrap"><div class="vh"><h1>Kam grem?</h1>
+    <p style="max-width:70ch">Pred prakso se umestite pri šestih ciljih: <b>začenjam</b>, <b>na poti</b> ali <b>zmorem</b>. To ni ocena – je izhodišče. Na vratih pred izpitom se umestite znova in primerjate.</p></div>
+    ${goalsHtml('pre')}<div class="row"><a class="btn" href="#dan-1">Na prvi dan prakse</a><a class="btn sec" href="#zemljevid">Na zemljevid</a></div></div>`;
+  bindGoals('pre', viewKam);
+}
+
+/* ---------- vrata ---------- */
+const GATE_SORT = {
+  tag: 'Koda', q: 'Vsaki števki kode 2027 pripišite, kaj pomeni.',
+  cats: ['dve fazi vrednotenja', 'noben cilj brez naloge', 'dva kontrastna primera', 'tri ravni: 111 = 7'],
+  items: [
+    { t: '2 · prva števka', c: [0, 2], h: 'Prvi dan: preverjanje in ocenjevanje.', e: '2 – dve fazi vrednotenja.' },
+    { t: '0 · druga števka', c: [1], h: 'Preglednica specifikacij.', e: '0 – noben cilj brez naloge.' },
+    { t: '2 · tretja števka', c: [2, 0], h: 'Primerjali ste primer A in B.', e: '2 – dva kontrastna primera.' },
+    { t: '7 · četrta števka', c: [3], h: 'Lučke 1 1 1.', e: '7 – tri ravni: 111 = 7.' }
+  ],
+  done: 'Koda 2027 je zgodba P11 v štirih števkah.'
+};
+function planText() {
+  const L = [];
+  L.push('MOJ NAČRT ZA USTNI IZPIT · Didaktika računalništva s prakso' + (S.name ? ' · ' + S.name : ''));
+  L.push('');
+  L.push('Cilji (pred → po):');
+  GOALS.forEach(g => L.push(`- ${g.t} ${S.pre[g.id] ? LVTXT[S.pre[g.id]] : '—'} → ${S.post[g.id] ? LVTXT[S.post[g.id]] : '—'}`));
+  CH.forEach(c => {
+    const cs = S.ch[c.id]; if (!cs) return;
+    L.push(''); L.push(`${c.day}: ${c.title}`);
+    c.crit.forEach((k, j) => { if (cs.lv[j]) L.push(`  · ${LVTXT[cs.lv[j]]} – naslednji korak: ${k.ns[LV.findIndex(l => l.id === cs.lv[j])]}`); });
+    c.oral.forEach((o, j) => { const r = cs.oral[j]; if (!r || r.lv !== 'g') L.push(`  ? ponovi: ${o.q}${r && r.lv ? ' (' + LVTXT[r.lv] + ')' : ''}`); });
+  });
+  return L.join('\n');
+}
+function viewGate() {
+  const f = finished();
+  const el = $('#v-dyn');
+  if (f < 6) {
+    el.innerHTML = `<div class="wrap"><div class="vh"><h1>Vrata pred izpitom so še zaklenjena</h1><p>Odprejo se, ko opravite vseh šest dni. Manjka še: ${CH.filter(c => !(S.ch[c.id] || {}).fin).map(c => `<a href="#dan-${c.id}">${esc(c.day)}</a>`).join(', ')}.</p></div>${padlock(0)}</div>`;
+    return;
+  }
+  S.jig = S.jig || { o: [4, 2, 5, 0, 3, 1], s: null, ok: 0 };
+  S.gate = S.gate || {};
+  const J = S.jig;
+  const gs = S.gate.cs || (S.gate.cs = { i: 0, ok: {}, a: {}, lv: {}, w: {}, oral: {} });
+  el.innerHTML = `<div class="wrap"><div class="vh"><h1>Vrata pred izpitom</h1><p style="max-width:70ch">Zadnji preizkus pred počitnicami: sestavite zemljevid in razložite kodo.</p></div>
+    <div class="stage">
+    <div class="act"><span class="tag">Sestavljanka zemljevida</span><h2>${J.ok ? 'Zemljevid je cel.' : 'Kliknite dva koščka, da ju zamenjate. Sestavite zemljevid poti do ocene.'}</h2>
+      <div class="jig${J.ok ? ' done' : ''}" id="jig">${J.o.map((p, k) => `<button aria-label="Košček ${p + 1}" aria-pressed="${J.s === k}" data-k="${k}" style="background-position:${(p % 3) * 50}% ${Math.floor(p / 3) * 100}%"></button>`).join('')}</div>
+      ${J.ok ? '<div class="fb ok"><b>Pot do ocene:</b> 1. Kam grem? → 2. Kje sem zdaj? → 3. Kako naprej? → šele nato ocenjevanje. Točke in lestvice so le embalaža – učenje poganja dokaz.</div>' : ''}</div>
+    ${J.ok ? `<div id="gsort">${R.sort.html(GATE_SORT, gs, 0)}</div>` : ''}
+    ${gs.ok[0] ? `<div class="act"><span class="tag">Vrata so odprta</span><h2>${S.name ? esc(S.name) + ', kje' : 'Kje'} ste zdaj?</h2><p style="margin:0">Umestite se znova pri šestih ciljih in primerjajte z začetkom prakse.</p></div>
+      <div id="post">${goalsHtml('post')}</div>
+      <div class="card"><h2>Pred in po</h2><div class="cmp">${GOALS.map(g => `<div class="goal"><span>${esc(g.t)}</span><span class="lvl"><span class="dot ${S.pre[g.id] || ''}"></span>${S.pre[g.id] ? LVTXT[S.pre[g.id]] : '—'}</span><span class="lvl">→ <span class="dot ${S.post[g.id] || ''}"></span>${S.post[g.id] ? LVTXT[S.post[g.id]] : '—'}</span></div>`).join('')}</div></div>
+      <div class="card"><h2>Moj načrt za izpit</h2><p class="muted">Vprašanja, pri katerih še niste »zmorem«, in vaši naslednji koraki.</p><div class="plan" id="plan">${esc(planText())}</div><div class="row"><button class="btn" id="cp">Kopiraj načrt</button><span id="cpm" class="muted"></span></div></div>
+      <div class="card"><h2>Zemljevid znanja</h2><p style="margin:0 0 10px">Poglejte, kje svetijo vaše zvezde in kje še ne.</p><a class="btn" href="#znanje">Odpri zemljevid znanja</a></div>
+      <div class="card"><h2>Srečno na izpitu!</h2><p style="margin:0">Na izpitu boste odgovarjali brez zapiskov. Vrnite se k dnevom, kjer ste »začenjam« ali »na poti«, in vprašanja povejte na glas.</p></div>` : ''}
+    </div></div>`;
+  $$('#jig button').forEach(b => b.onclick = () => {
+    if (J.ok) return;
+    const k = +b.dataset.k;
+    if (J.s == null) J.s = k;
+    else { const t = J.o[J.s]; J.o[J.s] = J.o[k]; J.o[k] = t; J.s = null; if (J.o.every((p, q) => p === q)) J.ok = 1; }
+    save(); const y = scrollY; viewGate(); scrollTo(0, y);
+  });
+  if (J.ok) R.sort.bind($('#gsort'), GATE_SORT, gs, 0, () => { gs.ok[0] = 1; save(); }, () => { const y = scrollY; viewGate(); scrollTo(0, y); });
+  if (gs.ok[0]) {
+    bindGoals('post', () => { const y = scrollY; viewGate(); scrollTo(0, y); });
+    $('#cp').onclick = async () => {
+      try { await navigator.clipboard.writeText(planText()); $('#cpm').textContent = 'Kopirano.'; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents($('#plan')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#cpm').textContent = 'Besedilo je označeno – kopirajte ga s Ctrl+C.'; }
+    };
+  }
+  const chk = $('#gsort .chk1');
+  if (chk) { const old = chk.onclick; chk.onclick = () => { old(); if (gs.a[0] && gs.a[0].ok) { gs.ok[0] = 1; save(); const y = scrollY; viewGate(); scrollTo(0, y); } }; }
+}
+
+/* ---------- mapa dokazov ---------- */
+function viewMapa() {
+  $('#v-dyn').innerHTML = `<div class="wrap"><div class="vh"><h1>Mapa dokazov</h1><p style="max-width:70ch">Dokazi o vašem učenju: kje ste se umestili, kaj je vaš naslednji korak in katera izpitna vprašanja še ponoviti.</p></div>
+    <div class="ev">${CH.map(c => {
+      const cs = S.ch[c.id];
+      const wl = cs ? Object.values(cs.w || {}) : [];
+      const orl = cs ? c.oral.map((o, j) => (cs.oral[j] || {}).lv) : [];
+      return `<div class="card"><h2 style="font-size:20px">${esc(c.day)} · ${esc(c.title)}</h2><div class="st">${status(c)}</div>
+        ${cs && c.crit.some((x, j) => cs.lv[j]) ? `<ol>${c.crit.map((x, j) => cs.lv[j] ? `<li class="lvl" style="font-weight:400"><span class="dot ${cs.lv[j]}"></span><span>${esc(x.ns[LV.findIndex(l => l.id === cs.lv[j])])}</span></li>` : '').join('')}</ol>` : '<p class="muted" style="margin:0">Samovrednotenje še čaka na koncu dneva.</p>'}
+        ${wl.length ? `<p style="margin:0">Pisni izzivi: ${wl.map(l => `<span class="dot ${l}" title="${LVTXT[l]}"></span>`).join(' ')}</p>` : ''}
+        ${orl.some(Boolean) ? `<p style="margin:0">Izpitna vprašanja: ${orl.map((l, j) => `<span class="dot ${l || ''}" title="${j + 1}"></span>`).join(' ')}</p>` : ''}
+        <a href="#dan-${c.id}">${cs && cs.fin ? 'Ponovi dan' : 'Na ta dan'}</a></div>`;
+    }).join('')}</div>
+    <div class="card"><h2>Moj načrt za izpit</h2><div class="plan" id="plan">${esc(planText())}</div><div class="row"><button class="btn" id="cp">Kopiraj načrt</button><span id="cpm" class="muted"></span></div></div>
+    <div class="row" style="margin-top:24px"><button class="btn sec" id="rst">Izbriši napredek</button><span id="rsm" class="muted"></span></div></div>`;
+  $('#cp').onclick = async () => {
+    try { await navigator.clipboard.writeText(planText()); $('#cpm').textContent = 'Kopirano.'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#plan')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); $('#cpm').textContent = 'Besedilo je označeno – kopirajte ga s Ctrl+C.'; }
+  };
+  let arm = false;
+  $('#rst').onclick = () => {
+    if (!arm) { arm = true; $('#rst').textContent = 'Res izbrišem vse?'; $('#rsm').textContent = 'Kliknite še enkrat za potrditev.'; return; }
+    S = blank(); save(); drawCode(); location.hash = '#zacetek';
+  };
+}
+
+/* ---------- o igri ---------- */
+function viewAbout() {
+  $('#v-dyn').innerHTML = `<div class="wrap about"><div class="vh"><h1>Zakaj je igra takšna?</h1>
+    <p>Igra uporablja isto didaktiko, ki jo načrtujete za svoje učence. Kar tu doživite, lahko prenesete v pouk.</p></div>
+    <ul>
+      <li><b>Tri vprašanja učenca.</b> Vsak dan se začne s »Kam grem?« (namen in kriteriji uspešnosti), izzivi dajo »Kje sem zdaj?«, konec dneva pa »Kako naprej?« s samovrednotenjem in naslednjim korakom (Sadler, 1989; Hattie in Timperley, 2007).</li>
+      <li><b>Dve fazi.</b> Začetna in končna samoocena pri šestih ciljih pokažeta napredek, brez ocene. Izpit je 2. faza.</li>
+      <li><b>Povratna informacija o nalogi.</b> »Še ne« z namigom, nikoli pohvala ali graja osebe. Po več poskusih je na voljo rešitev, da ne obtičite.</li>
+      <li><b>Brez točk in lestvice.</b> Števke kode in koščki zemljevida so embalaža; dokaz o učenju je odgovor (Butler, 1988).</li>
+      <li><b>Priklic pred zgledom.</b> Pri pisnih izzivih najprej napišete svoj odgovor, šele nato vidite zgled in kriterije »Priznamo, če …«.</li>
+      <li><b>Povej na glas.</b> Izpitna vprašanja študent odgovori na glas; brskalnik govor sproti pretvarja v besedilo, nato študent prepis primerja s ključnimi točkami in se umesti.</li>
+      <li><b>Mojstrski izzivi.</b> Za vsak dan trije novi primeri iz drugih sklopov UN na ravneh analizirati, vrednotiti in ustvariti (detektiv, sodnik, arhitekt).</li>
+      <li><b>Zemljevid znanja.</b> Vsaka opravljena dejavnost je zvezda: izseki so teme, obroči ravni revidirane Bloomove taksonomije, barva pa pove, kako je šlo.</li>
+      <li><b>Naloge na različnih ravneh.</b> Razvrščanje, urejanje, Parsonsov problem, popravljanje rubrike, presoja programa – kot v vaši ocenjeni nalogi.</li>
+    </ul>
+    <h2 style="margin-top:24px">Viri</h2>
+    <p class="muted">Anderson in Krathwohl (2001); Biggs (1996); Brookhart (2013); Brookhart idr. (2016); Butler (1988); Fluckiger (2010); Gluga idr. (2012); Guskey in Bailey (2010); Hattie in Timperley (2007); Holcar Brunauer idr. (2016); Jonsson in Svingby (2007); Malouff in Thorsteinsson (2016); MVI (2025, 2026); MVI in ZRSŠ (2025), UN z DP Računalništvo; Panadero in Jonsson (2013); Pravilnik o ocenjevanju znanja in napredovanju učencev v OŠ (Ur. l. RS, št. 80/2025); Sadler (1989, 2013); Thompson idr. (2008); Wiliam (2011); Wisniewski, Zierer in Hattie (2020). Celotni zapisi so v predavanjih P11 in P12.</p>
+    <div class="row"><a class="btn" href="#zemljevid">Na zemljevid</a></div></div>`;
+}
+
+/* ---------- usmerjanje ---------- */
+function route() {
+  const h = (location.hash || '').slice(1);
+  const st = $('#v-start'), dy = $('#v-dyn');
+  $$('.nav a').forEach(a => a.removeAttribute('aria-current'));
+  const cur = { zemljevid: 'zemljevid', mapa: 'mapa', 'o-igri': 'o-igri', znanje: 'znanje' }[h];
+  if (cur) $(`.nav a[data-v="${cur}"]`).setAttribute('aria-current', 'page');
+  drawCode();
+  if (!h || h === 'zacetek') { st.hidden = false; dy.hidden = true; $('#pname').value = S.name || ''; return; }
+  st.hidden = true; dy.hidden = false;
+  if (REC) recStop(() => {});
+  const m = h.match(/^dan-(\d)$/), mp = h.match(/^izzivi-(\d)$/);
+  if (m) viewChapter(+m[1]);
+  else if (mp) viewChapter(+mp[1], 'plus');
+  else if (h === 'znanje') viewZnanje();
+  else if (h === 'kam-grem') viewKam();
+  else if (h === 'mapa') viewMapa();
+  else if (h === 'vrata') viewGate();
+  else if (h === 'o-igri') viewAbout();
+  else viewMap();
+}
+
+function start(d) {
+  S = (d && d.v === 1) ? Object.assign(blank(), d) : load();
+  $('#pname').oninput = e => { S.name = e.target.value.trim().slice(0, 40); save(); };
+  addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+  /* po dovoljenju za mikrofon se stran znova naloži: vrnemo študenta na isto vprašanje */
+  try { const h = sessionStorage.getItem('dira-rec'); sessionStorage.removeItem('dira-rec'); if (h && !location.hash) { history.replaceState(null, '', h); } } catch (_) {}
+  route();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+window.__G = { get S() { return S; }, CH, R, viewChapter, route };
+}
+
+</script>
+</body>
+</html>
